@@ -12,6 +12,7 @@
 ## 최근 다이제스트
 
 <!-- digests:start -->
+- [2026-12-01](digests/2026-12-01.md)
 <!-- digests:end -->
 
 전체 목록은 [digests](digests/) 폴더에서 볼 수 있습니다.
