@@ -1,0 +1,17 @@
+# security-news
+
+국내외 보안 취약점 뉴스 모음
+
+국내외 출처에서 새로 공개된 보안 취약점 소식을 매일 09:00 (KST)에 모아 `digests/YYYY-MM-DD.md` 파일로 정리합니다.
+
+## 출처
+
+- 국내: [KISA 보호나라 보안공지](https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&bbsId=B0000133)
+- 해외: [CISA Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+
+## 최근 다이제스트
+
+<!-- digests:start -->
+<!-- digests:end -->
+
+전체 목록은 [digests](digests/) 폴더에서 볼 수 있습니다.
