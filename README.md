@@ -4,6 +4,10 @@
 
 국내외 출처에서 새로 공개된 보안 취약점 소식을 매일 09:00 (KST)에 모아 `digests/YYYY-MM-DD.md` 파일로 정리합니다.
 
+## 뉴스레터 구독
+
+- [이메일로 매일 받아보기](https://buttondown.com/BUTTONDOWN_USERNAME)
+
 ## 출처
 
 - 국내: [KISA 보호나라 보안공지](https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&bbsId=B0000133)
