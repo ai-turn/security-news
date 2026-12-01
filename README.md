@@ -12,6 +12,11 @@
 
 - 국내: [KISA 보호나라 보안공지](https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&bbsId=B0000133)
 - 해외: [CISA Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- 해외: [CISA Cybersecurity Advisories](https://www.cisa.gov/news-events/cybersecurity-advisories)
+- 오픈소스: [GitHub Advisory Database](https://github.com/advisories) (high·critical)
+- 일본: [JVN iPedia](https://jvndb.jvn.jp/en/)
+
+여러 출처가 같은 CVE를 다루면 한 항목으로 합쳐 싣고, 다른 출처는 "관련:" 링크로 함께 표시합니다.
 
 ## 최근 다이제스트
 
