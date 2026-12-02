@@ -12,16 +12,16 @@ KISA 보호나라, CISA, GitHub Advisory Database, JVN iPedia에 새로 공개�
 ## 오늘의 소식
 
 <!-- latest:start -->
-**[2026년 12월 2일 소식 읽기](digests/2026-12-02.md)**
+**[2026년 12월 2일 소식 읽기](news/2026-12-02.md)**
 <!-- latest:end -->
 
 ## 지난 소식
 
-<!-- digests:start -->
-- [2026년 12월 1일](digests/2026-12-01.md)
-<!-- digests:end -->
+<!-- news:start -->
+- [2026년 12월 1일](news/2026-12-01.md)
+<!-- news:end -->
 
-더 지난 소식은 [digests](digests/) 폴더에서 모두 볼 수 있습니다.
+더 지난 소식은 [news](news/) 폴더에서 모두 볼 수 있습니다.
 
 ## 출처
 
