@@ -3,7 +3,7 @@
 <img src="assets/banner.svg" alt="보안 취약점 소식: 국내외 공개 취약점을 매일 아침 한국어로 정리합니다" width="100%">
 
 <!-- badges:start -->
-[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-47%EA%B1%B4-2f81f7?style=flat-square&labelColor=161b22)](news/2026-12-02.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-6e7681?style=flat-square&labelColor=161b22)](news/2026-12-02.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-71%EA%B1%B4-2f81f7?style=flat-square&labelColor=161b22)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--02%2016%3A29%20KST-2f81f7?style=flat-square&labelColor=161b22)](https://github.com/ai-turn/security-news/commits/main)
+[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-47%EA%B1%B4-2f81f7?style=flat-square&labelColor=161b22)](news/2026-12-02.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-6e7681?style=flat-square&labelColor=161b22)](news/2026-12-02.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-71%EA%B1%B4-2f81f7?style=flat-square&labelColor=161b22)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--02%2016%3A32%20KST-2f81f7?style=flat-square&labelColor=161b22)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 </div>
@@ -18,12 +18,12 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 12월 2일 새 취약점 47건 중 5건 · [전체 목록](news/2026-12-02.md)
 
 <table>
-<tr><th>점수</th><th>CVE</th><th>대상</th><th>요약</th><th>출처</th></tr>
-<tr><td nowrap>🔴 9.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89633">CVE-2026-89633</a></td><td>Linux</td><td>커널 메모리 범위 밖 읽기와 쓰기</td><td nowrap><a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72338" title="KISA">↗</a></td></tr>
-<tr><td nowrap>🔴 9.3</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128050">CVE-2026-128050</a></td><td>Nextgen Healthcare Mirth Connect</td><td>기본 관리자 계정으로 스크립트 실행</td><td nowrap><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01" title="CISA 권고">↗</a></td></tr>
-<tr><td nowrap>🔴 9.1</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140016">CVE-2026-140016</a></td><td>websocket-driver</td><td>조작한 연결 메시지로 서버 중단</td><td nowrap><a href="https://github.com/advisories/GHSA-pf93-24xc-xgxc" title="GitHub Advisory">↗</a></td></tr>
-<tr><td nowrap>🟠 8.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125130">CVE-2026-125130</a></td><td>OFFIS DCMTK</td><td>읽기 전용 저장소의 객체 삭제와 교체</td><td nowrap><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02" title="CISA 권고">↗</a></td></tr>
-<tr><td nowrap>🟠 8.7</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80466">CVE-2026-80466</a></td><td>WAGO OS Linux</td><td>라우팅 명령 삽입과 장치 설정 변경</td><td nowrap><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01" title="CISA 권고">↗</a></td></tr>
+<tr><th nowrap>점수</th><th nowrap>CVE</th><th>대상</th><th width="40%">요약</th><th nowrap>출처</th></tr>
+<tr><td nowrap>🔴 9.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89633">CVE-2026-89633</a></td><td>Linux</td><td>커널에서 범위 밖 메모리 읽기와 쓰기</td><td nowrap><a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72338" title="KISA">↗</a></td></tr>
+<tr><td nowrap>🔴 9.3</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128050">CVE-2026-128050</a></td><td>Nextgen Healthcare Mirth Connect</td><td>기본 관리자 암호로 임의 스크립트 실행</td><td nowrap><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01" title="CISA 권고">↗</a></td></tr>
+<tr><td nowrap>🔴 9.1</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140016">CVE-2026-140016</a></td><td>websocket-driver</td><td>구형 웹소켓 메시지로 서버 중단 가능</td><td nowrap><a href="https://github.com/advisories/GHSA-pf93-24xc-xgxc" title="GitHub Advisory">↗</a></td></tr>
+<tr><td nowrap>🟠 8.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125130">CVE-2026-125130</a></td><td>OFFIS DCMTK</td><td>읽기 전용 저장 영역에서 객체 삭제와 교체</td><td nowrap><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02" title="CISA 권고">↗</a></td></tr>
+<tr><td nowrap>🟠 8.7</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80466">CVE-2026-80466</a></td><td>WAGO OS Linux</td><td>라우팅 설정에 셸 명령 삽입 가능</td><td nowrap><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01" title="CISA 권고">↗</a></td></tr>
 </table>
 <!-- top:end -->
 
