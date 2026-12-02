@@ -17,11 +17,11 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 
 | 점수 | CVE | 대상 | 요약 | 출처 |
 |---|---|---|---|---|
-| 🔴 9.3 | [CVE-2026-128050](https://nvd.nist.gov/vuln/detail/CVE-2026-128050) | [Nextgen Healthcare Mirth Connect](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01) | 기본 관리자 계정 등으로 스크립트 실행과 서버 사칭 가능 | CISA 권고 |
-| 🔴 9.1 | [CVE-2026-140016](https://nvd.nist.gov/vuln/detail/CVE-2026-140016) | [websocket-driver](https://github.com/advisories/GHSA-pf93-24xc-xgxc) | draft75·draft76 연결에 조작된 메시지를 보내면 메시지… | GitHub Advisory |
-| 🟠 8.8 | [CVE-2026-125130](https://nvd.nist.gov/vuln/detail/CVE-2026-125130) | [OFFIS DCMTK (DICOM Toolkit)](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02) | 읽기 전용 저장소 객체를 인증 없이 삭제·교체해 무결성과 가용성 저해… | CISA 권고 |
-| 🟠 8.7 | [CVE-2026-80466](https://nvd.nist.gov/vuln/detail/CVE-2026-80466) | [WAGO OS Linux](https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01) | 낮은 권한으로 셸 명령 주입 및 PROFIBUS 설정 변경 가능 | CISA 권고 |
-| 🟠 8.7 | [CVE-2026-140095](https://nvd.nist.gov/vuln/detail/CVE-2026-140095) | [semver](https://github.com/advisories/GHSA-3qgw-g8j9-rcg4) | 긴 숫자 없는 빌드 메타데이터 처리 시 정규식 역추적으로 서비스 지연… | GitHub Advisory |
+| 🔴 9.3 | [CVE-2026-128050](https://nvd.nist.gov/vuln/detail/CVE-2026-128050) | [Nextgen Healthcare Mirth Connect](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01) | 기본 관리자 계정으로 임의 스크립트 실행 | CISA 권고 |
+| 🔴 9.1 | [CVE-2026-140016](https://nvd.nist.gov/vuln/detail/CVE-2026-140016) | [websocket-driver](https://github.com/advisories/GHSA-pf93-24xc-xgxc) | 구형 연결의 메시지 처리 오류로 서버 충돌 | GitHub Advisory |
+| 🟠 8.8 | [CVE-2026-125130](https://nvd.nist.gov/vuln/detail/CVE-2026-125130) | [OFFIS DCMTK (DICOM Toolkit)](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02) | 읽기 전용 저장소 객체 삭제 및 교체 | CISA 권고 |
+| 🟠 8.7 | [CVE-2026-80466](https://nvd.nist.gov/vuln/detail/CVE-2026-80466) | [WAGO OS Linux](https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01) | 셸 명령 주입 및 장치 설정 변경 | CISA 권고 |
+| 🟠 8.7 | [CVE-2026-140095](https://nvd.nist.gov/vuln/detail/CVE-2026-140095) | [semver](https://github.com/advisories/GHSA-3qgw-g8j9-rcg4) | 긴 버전 문자열로 정규식 처리 지연 | GitHub Advisory |
 <!-- top:end -->
 
 순서: 실제 악용 확인(CISA KEV) → CVSS 점수 높은 순
