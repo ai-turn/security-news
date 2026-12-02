@@ -8,62 +8,64 @@
 
 </div>
 
-KISA 보호나라, CISA, GitHub Advisory Database, JVN iPedia에 새로 공개된 취약점을 매일 모아 짧은 한국어 요약과 함께 싣습니다. 여러 곳에서 다룬 취약점은 CVE 번호를 기준으로 하나로 합칩니다.
+KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 한 페이지로 모읍니다.
 
 ## 오늘 주목할 취약점
 
 <!-- top:start -->
-12월 2일에 새로 공개된 46건 가운데 먼저 확인할 항목입니다. [전체 목록 보기](news/2026-12-02.md)
+12월 2일 공개 46건 중 상위 5건 · [전체 보기](news/2026-12-02.md)
 
-| CVE | 대상 | 한 줄 요약 | 출처 |
-|---|---|---|---|
-| [CVE-2026-140016](https://nvd.nist.gov/vuln/detail/CVE-2026-140016) | [websocket-driver](https://github.com/advisories/GHSA-pf93-24xc-xgxc) | Ruby용 websocket-driver에서 인증되지 않은 원격 공격자가 draft75 또는 draft76 WebSocket… | GitHub Advisory |
-| [CVE-2026-128050](https://nvd.nist.gov/vuln/detail/CVE-2026-128050) | [Nextgen Healthcare Mirth Connect](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01) | Nextgen Healthcare Mirth Connect 4.7.0 미만과 BridgeLink 26.3.1 미만에서… | CISA 권고 |
-| [CVE-2026-125130](https://nvd.nist.gov/vuln/detail/CVE-2026-125130) | [OFFIS DCMTK (DICOM Toolkit)](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02) | OFFIS DCMTK Toolkit 3.5.4부터 3.7.0까지에서 인증되지 않은 공격자가 저장된 객체를 삭제하거나 교체해… | CISA 권고 |
-| [CVE-2026-80466](https://nvd.nist.gov/vuln/detail/CVE-2026-80466) | [WAGO OS Linux](https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01) | CC100, Edge Controller, PFC100 G2, PFC200 G2, TP600, WP400에 설치된 WAGO… | CISA 권고 |
-| [CVE-2026-140234](https://nvd.nist.gov/vuln/detail/CVE-2026-140234) | [tar](https://github.com/advisories/GHSA-wpwg-r92p-fjjh) | node-tar 7.5.22에서 NUL 바이트가 포함된 이름을 불완전하게 처리해 비동기 압축 해제 중 프로세스가 중단되거나… | GitHub Advisory |
+| 점수 | CVE | 대상 | 요약 | 출처 |
+|---|---|---|---|---|
+| 🔴 9.3 | [CVE-2026-128050](https://nvd.nist.gov/vuln/detail/CVE-2026-128050) | [Nextgen Healthcare Mirth Connect](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01) | 기본 관리자 계정 등으로 스크립트 실행과 서버 사칭 가능 | CISA 권고 |
+| 🔴 9.1 | [CVE-2026-140016](https://nvd.nist.gov/vuln/detail/CVE-2026-140016) | [websocket-driver](https://github.com/advisories/GHSA-pf93-24xc-xgxc) | draft75·draft76 연결에 조작된 메시지를 보내면 메시지… | GitHub Advisory |
+| 🟠 8.8 | [CVE-2026-125130](https://nvd.nist.gov/vuln/detail/CVE-2026-125130) | [OFFIS DCMTK (DICOM Toolkit)](https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02) | 읽기 전용 저장소 객체를 인증 없이 삭제·교체해 무결성과 가용성 저해… | CISA 권고 |
+| 🟠 8.7 | [CVE-2026-80466](https://nvd.nist.gov/vuln/detail/CVE-2026-80466) | [WAGO OS Linux](https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01) | 낮은 권한으로 셸 명령 주입 및 PROFIBUS 설정 변경 가능 | CISA 권고 |
+| 🟠 8.7 | [CVE-2026-140095](https://nvd.nist.gov/vuln/detail/CVE-2026-140095) | [semver](https://github.com/advisories/GHSA-3qgw-g8j9-rcg4) | 긴 숫자 없는 빌드 메타데이터 처리 시 정규식 역추적으로 서비스 지연… | GitHub Advisory |
 <!-- top:end -->
 
-실제 악용이 확인된 취약점(CISA KEV)을 가장 먼저 싣고, 이어서 심각도 critical, KISA 공지 순으로 고릅니다.
+순서: 실제 악용 확인(CISA KEV) → CVSS 점수 높은 순
+
+## 읽는 법
+
+| 표시 | 뜻 |
+|---|---|
+| 🔴 | Critical, CVSS 9.0 이상 |
+| 🟠 | High, 7.0 이상 |
+| 🟡 | Medium, 4.0 이상 |
+| ⚪ | Low 또는 점수 없음 |
+
+- 점수: CVSS 기본 점수(v4.0 우선, 없으면 v3.1·v3.0). 출처 피드, CVE.org, NVD 순으로 찾습니다.
+- CVE가 여러 개인 항목은 가장 높은 점수를 씁니다.
+- 날짜별 파일 안에서는 출처별로 나누고 출처마다 점수 높은 순으로 15건까지 싣습니다.
+- 여러 출처에 같은 CVE가 나오면 한 항목으로 합칩니다. 이미 실린 취약점은 다시 싣지 않습니다.
+- 갱신: 매일 오전 8시 30분쯤(한국 시간)
 
 ## 지난 소식
 
 <!-- news:start -->
 ### 2026년 12월
 
-- [12월 2일](news/2026-12-02.md): websocket-driver 외 45건
-- [12월 1일](news/2026-12-01.md): TYPO3 CMS 외 23건
+- [12월 2일](news/2026-12-02.md): 🔴 3 · 🟠 15 · 총 46건 · 대표 Nextgen Healthcare Mirth Connect
+- [12월 1일](news/2026-12-01.md): 총 24건 · 대표 TYPO3 CMS
 <!-- news:end -->
 
-날짜별 파일은 [news](news/) 폴더에 모두 있습니다.
+전체 파일: [news](news/)
 
 ## 출처
 
-| 출처 | 다루는 내용 |
+| 출처 | 범위 |
 |---|---|
-| [KISA 보호나라](https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&bbsId=B0000133) | 국내에서 널리 쓰는 제품의 보안 업데이트 권고 |
-| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | 실제 공격에 악용된 것으로 확인된 취약점 |
-| [CISA 보안 권고](https://www.cisa.gov/news-events/cybersecurity-advisories) | 미국 CISA의 보안 권고(산업제어시스템, 의료기기 포함) |
-| [GitHub Advisory](https://github.com/advisories) | 심각도 high 이상인 오픈소스 패키지 취약점 |
-| [JVN iPedia](https://jvndb.jvn.jp/en/) | 일본 제품을 주로 다루는 취약점 데이터베이스 |
+| [KISA 보호나라](https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&bbsId=B0000133) | 국내 보안 업데이트 권고 |
+| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | 실제 공격에 쓰인 취약점 |
+| [CISA 보안 권고](https://www.cisa.gov/news-events/cybersecurity-advisories) | 미국 CISA 권고(산업제어시스템, 의료기기 포함) |
+| [GitHub Advisory](https://github.com/advisories) | 오픈소스 패키지, high 이상 |
+| [JVN iPedia](https://jvndb.jvn.jp/en/) | 일본 제품 중심 |
 
-## 읽는 법
+## 뉴스레터
 
-매일 오전 8시 30분쯤(한국 시간) 그날의 파일이 올라옵니다. 파일 안에서는 출처별로 나누어 심각도가 높은 것부터 15건까지 싣습니다.
+이메일 구독 준비 중: [Buttondown](https://buttondown.com/ai-turn)
 
-- **제목**: 누르면 원문 권고로 이동합니다.
-- **CVE**: 누르면 NVD 상세 페이지로 이동합니다.
-- **요약**: 영향받는 제품과 대응 방법을 한두 문장으로 정리했습니다.
-- **관련 출처**: 같은 취약점을 다룬 다른 출처의 링크입니다.
+## 주의
 
-지난 소식에 이미 실린 취약점은 다시 싣지 않습니다.
-
-## 뉴스레터 구독
-
-**준비 중**: 이메일 구독은 아직 열리지 않았습니다.
-
-- [이메일로 매일 받아보기 (준비 중)](https://buttondown.com/ai-turn)
-
-## 알려 드립니다
-
-공개된 출처의 정보를 자동으로 모으고 요약도 자동으로 만들기 때문에 틀리거나 빠진 내용이 있을 수 있습니다. 조치하기 전에 반드시 원문 권고를 확인해 주세요.
+자동 수집·요약이라 틀리거나 빠진 내용이 있을 수 있습니다. 조치 전에 원문 권고를 확인하세요.
