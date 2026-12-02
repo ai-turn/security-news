@@ -3,7 +3,7 @@
 <img src="assets/banner.svg" alt="보안 취약점 소식: 국내외 공개 취약점을 매일 아침 한국어로 정리합니다" width="100%">
 
 <!-- badges:start -->
-[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-52%EA%B1%B4-2f81f7?style=flat-square&labelColor=161b22)](news/2026-12-02.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-6e7681?style=flat-square&labelColor=161b22)](news/2026-12-02.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-76%EA%B1%B4-2f81f7?style=flat-square&labelColor=161b22)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--02%2020%3A30%20KST-2f81f7?style=flat-square&labelColor=161b22)](https://github.com/ai-turn/security-news/commits/main)
+[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-52%EA%B1%B4-2f81f7?style=flat-square&labelColor=161b22)](news/2026-12-02.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-6e7681?style=flat-square&labelColor=161b22)](news/2026-12-02.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-76%EA%B1%B4-2f81f7?style=flat-square&labelColor=161b22)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--02%2020%3A37%20KST-2f81f7?style=flat-square&labelColor=161b22)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 <a href="https://buttondown.com/ai-turn"><img src="https://img.shields.io/badge/%F0%9F%93%AC%20%EB%A9%94%EC%9D%BC%EB%A1%9C%20%EB%B0%9B%EA%B8%B0-2f81f7?style=for-the-badge" alt="📬 메일로 받기"></a>
@@ -23,11 +23,11 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 
 <table>
 <tr><th nowrap>점수</th><th nowrap>CVE</th><th>대상</th><th width="40%">요약</th><th nowrap>출처</th></tr>
-<tr><td nowrap>🔴 10.0</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137285">CVE-2026-137285</a></td><td>HPE</td><td>고정 인증 정보와 명령 주입 취약점</td><td nowrap><a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72339" title="KISA">↗</a></td></tr>
-<tr><td nowrap>🔴 9.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89633">CVE-2026-89633</a></td><td>Linux</td><td>커널 메모리 범위 밖 읽기와 쓰기</td><td nowrap><a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72338" title="KISA">↗</a></td></tr>
-<tr><td nowrap>🔴 9.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136666">CVE-2026-136666</a></td><td>WTW-NEKO uses hard-coded credentials</td><td>카메라에 고정된 인증 정보 사용</td><td nowrap><a href="https://jvndb.jvn.jp/en/contents/2026/JVNDB-2026-000187.html" title="JVN">↗</a></td></tr>
+<tr><td nowrap>🔴 10.0</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137285">CVE-2026-137285</a></td><td>HPE</td><td>고정 인증 정보와 명령 주입 취약점 발견</td><td nowrap><a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72339" title="KISA">↗</a></td></tr>
+<tr><td nowrap>🔴 9.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89633">CVE-2026-89633</a></td><td>Linux</td><td>커널 메모리 범위 밖 읽기 취약점 발견</td><td nowrap><a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72338" title="KISA">↗</a></td></tr>
+<tr><td nowrap>🔴 9.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136666">CVE-2026-136666</a></td><td>WTW-NEKO uses hard-coded credentials</td><td>카메라에 고정된 인증 정보 포함</td><td nowrap><a href="https://jvndb.jvn.jp/en/contents/2026/JVNDB-2026-000187.html" title="JVN">↗</a></td></tr>
 <tr><td nowrap>🔴 9.3</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128050">CVE-2026-128050</a></td><td>Nextgen Healthcare Mirth Connect</td><td>기본 관리자 암호로 임의 스크립트 실행</td><td nowrap><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01" title="CISA 권고">↗</a></td></tr>
-<tr><td nowrap>🔴 9.1</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140016">CVE-2026-140016</a></td><td>websocket-driver</td><td>초안 연결에 짧은 메시지로 서버 중단</td><td nowrap><a href="https://github.com/advisories/GHSA-pf93-24xc-xgxc" title="GitHub Advisory">↗</a></td></tr>
+<tr><td nowrap>🔴 9.1</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140016">CVE-2026-140016</a></td><td>websocket-driver</td><td>짧은 메시지로 중복 발생 또는 서버 중단</td><td nowrap><a href="https://github.com/advisories/GHSA-pf93-24xc-xgxc" title="GitHub Advisory">↗</a></td></tr>
 </table>
 <!-- top:end -->
 
@@ -42,10 +42,8 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 
 모든 파일은 [news 폴더](news/)에 있습니다.
 
-## 수집 출처
-
 <details>
-<summary>수집 출처 5곳 보기</summary>
+<summary><h2>수집 출처</h2></summary>
 
 <!-- sources:start -->
 <table>
