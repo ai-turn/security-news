@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f6f3">
 <title>보안 취약점 소식</title>
 <meta name="description" content="국내외 공개 취약점을 매일 아침 한국어로 정리합니다.">
 <link rel="canonical" href="https://ai-turn.github.io/security-news/">
@@ -17,127 +18,192 @@
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="보안 취약점 소식: 국내외 공개 취약점을 매일 아침 한국어로 정리합니다">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/cobe@2.1.0/dist/index.esm.js" crossorigin>
 <style>
 :root {
-  --bg: #fff; --soft: #f6f8fa; --card: #fff; --line: #d0d7de; --text: #1f2328; --muted: #57606a;
-  --link: #0969da; --btn: #1f6feb; --btn-text: #fff;
-  --c: #cf222e; --h: #e16f24; --m: #d4a72c; --n: #afb8c1;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1117; --soft: #161b22; --card: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e;
-    --link: #4493f8; --btn: #1f6feb; --n: #6e7681;
-  }
+  --bg: #f7f6f3; --fg: #111; --mut: #5c5c5c; --mut2: #8f8f8f; --line: #e3e1db; --line2: #eeece7;
+  --card: #fff; --hl: #d92d20; --live: #16a34a;
+  --cbg: #fee4e2; --cfg: #b42318; --hbg: #ffead5; --hfg: #b54708; --nbg: #f2f0eb; --nfg: #5c5c5c;
+  --shadow: 0 1px 0 #e3e1db, 0 24px 60px -24px rgba(0, 0, 0, .18);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  margin: 0; background: var(--bg); color: var(--fg); word-break: keep-all; overflow-wrap: anywhere;
+  font: 16px/1.6 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; }
-a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
-header { background: var(--soft); border-bottom: 1px solid var(--line); padding: 48px 0 32px; }
-.repo { font: 14px Consolas, "SF Mono", Menlo, monospace; color: var(--muted); }
-h1 { margin: 8px 0 4px; font-size: 36px; line-height: 1.25; font-weight: 800; letter-spacing: -0.5px; }
-.tagline { margin: 0 0 24px; color: var(--muted); font-size: 18px; }
-form { display: flex; gap: 8px; max-width: 480px; }
-input[type=email] {
-  flex: 1; min-width: 0; padding: 10px 12px; font: inherit; color: var(--text);
-  background: var(--card); border: 1px solid var(--line); border-radius: 6px;
-}
-button {
-  padding: 10px 18px; font: inherit; font-weight: 600; color: var(--btn-text); background: var(--btn);
-  border: 0; border-radius: 6px; cursor: pointer; white-space: nowrap;
-}
-button:hover { filter: brightness(1.08); }
-.note { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
-main { padding: 8px 0 24px; }
-h2 { margin: 40px 0 8px; font-size: 22px; }
-h3 { margin: 24px 0 8px; font-size: 16px; }
-.meta, .lead { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
-.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
-.card .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 14px; }
-.card h3 { margin: 6px 0 2px; font-size: 17px; }
-.card p { margin: 0; color: var(--muted); font-size: 15px; }
-.score { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; background: var(--n); }
-.dot.c { background: var(--c); } .dot.h { background: var(--h); } .dot.m { background: var(--m); }
-.id { font-family: Consolas, "SF Mono", Menlo, monospace; white-space: nowrap; }
-.src { margin-left: auto; white-space: nowrap; }
-.days, .sources { list-style: none; margin: 0; padding: 0; }
-.days li, .sources li { padding: 8px 0; border-bottom: 1px solid var(--line); }
-.days li:last-child, .sources li:last-child { border-bottom: 0; }
-.days a { display: inline-block; min-width: 4.5em; font-weight: 600; }
-.days span, .sources span { color: var(--muted); font-size: 15px; }
-.sources a { font-weight: 600; margin-right: 6px; }
-footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 14px; }
-footer p { margin: 0 0 6px; }
+a { color: inherit; }
+a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 480px) {
-  header { padding: 32px 0 24px; }
-  h1 { font-size: 28px; }
-  .tagline { font-size: 16px; }
-  .src { margin-left: 0; }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1120px; margin: 0 auto; padding: 18px 40px; font-size: 14px; position: relative; z-index: 2; }
+nav .brand { color: var(--fg); font-weight: 650; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; text-decoration: none; white-space: nowrap; }
+nav .brand i { width: 8px; height: 8px; border-radius: 2px; background: var(--fg); }
+nav div { display: flex; gap: 22px; }
+nav div a { color: var(--mut); text-decoration: none; white-space: nowrap; }
+nav div a:hover { color: var(--fg); }
+
+.hero { position: relative; overflow: hidden; text-align: center; padding: 50px 24px 0; border-bottom: 1px solid var(--line); }
+.hero > *:not(.stage) { position: relative; z-index: 1; }
+.eyebrow { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; color: var(--mut); background: #fff; }
+.eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--live); }
+h1 { font-size: 52px; line-height: 1.1; letter-spacing: -.045em; font-weight: 750; margin: 20px auto 16px; max-width: 640px; }
+h1 em { font-style: normal; color: var(--hl); }
+.sub { color: var(--mut); font-size: 17px; line-height: 1.6; max-width: 480px; text-wrap: balance; margin: 0 auto 26px; }
+form { display: flex; gap: 8px; justify-content: center; max-width: 420px; margin: 0 auto; }
+input[type=email] {
+  flex: 1; min-width: 0; height: 46px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--fg);
+  padding: 0 18px; font: inherit; font-size: 14.5px;
+}
+input[type=email]::placeholder { color: var(--mut2); }
+button {
+  height: 46px; border-radius: 999px; border: 0; background: var(--fg); color: #fff; font: inherit; font-weight: 650;
+  font-size: 14.5px; padding: 0 20px; cursor: pointer; white-space: nowrap;
+}
+button:hover { background: #333; }
+.note { font-size: 12.5px; color: var(--mut2); margin: 12px 0 0; }
+
+/* the globe sits in .stage behind the mail card: absolutely placed, so it never shifts layout */
+.stage { position: relative; max-width: 700px; margin: 40px auto 0; }
+.globe { position: absolute; left: 50%; top: -160px; width: 1040px; aspect-ratio: 1; transform: translateX(-50%); pointer-events: none; }
+.globe canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.globe canvas.on { opacity: 1; }
+.shot { position: relative; z-index: 1; border: 1px solid var(--line); border-bottom: 0; border-radius: 16px 16px 0 0; background: var(--card); box-shadow: var(--shadow); overflow: hidden; text-align: left; }
+.mailbar { display: flex; gap: 12px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line2); }
+.av { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--fg); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.from { font-size: 13.5px; line-height: 1.45; }
+.from b { display: block; font-weight: 650; }
+.from span { color: var(--mut2); font-size: 12.5px; }
+.mailbody { padding: 18px 22px 8px; }
+.mailbody h2 { margin: 0 0 4px; font-size: 19px; letter-spacing: -.02em; line-height: 1.4; }
+.mailbody h2 a { text-decoration: none; }
+.mailbody h2 a:hover { text-decoration: underline; }
+.mailbody .m { color: var(--mut2); font-size: 13px; margin: 0 0 10px; }
+.mailbody > p:not(.m) { color: var(--mut); font-size: 14.5px; margin: 0 0 18px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.it { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line2); }
+.sc { font: 700 13px/1.5 var(--mono); border-radius: 6px; text-align: center; padding: 4px 0; height: fit-content; background: var(--nbg); color: var(--nfg); }
+.sc.crit { background: var(--cbg); color: var(--cfg); }
+.sc.high { background: var(--hbg); color: var(--hfg); }
+.it b { font-size: 14.5px; font-weight: 650; }
+.it small { color: var(--mut2); font: 12px var(--mono); margin-left: 6px; white-space: nowrap; }
+.it small a { text-decoration: none; }
+.it small a:hover { text-decoration: underline; }
+.it p { margin: 3px 0 0; color: var(--mut); font-size: 13.5px; line-height: 1.5; }
+
+main { max-width: 760px; margin: 0 auto; padding: 24px 24px 8px; }
+section { padding: 48px 0 8px; scroll-margin-top: 16px; }
+section > h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.03em; line-height: 1.3; font-weight: 750; }
+.lead { margin: 0 0 20px; color: var(--mut); font-size: 15px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
+h3 { margin: 16px 0 2px; font-size: 13px; font-weight: 650; color: var(--mut2); letter-spacing: .01em; }
+.days, .sources { list-style: none; margin: 0; padding: 0; }
+.days li, .sources li { display: flex; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line2); font-size: 15px; }
+.days li:last-child, .sources li:last-child { border-bottom: 0; }
+.days a, .sources a { flex: none; font-weight: 650; text-decoration: none; }
+.days a { min-width: 4.6em; }
+.sources a { min-width: 9.5em; }
+.days a:hover, .sources a:hover { text-decoration: underline; }
+.days span, .sources span { color: var(--mut); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 5px 1px 2px; background: #c4c2bc; }
+.dot.c { background: var(--hl); } .dot.h { background: #f79009; } .dot.m { background: #eab308; }
+details { border-bottom: 1px solid var(--line2); }
+details:last-child { border-bottom: 0; }
+summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 650; font-size: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--mut2); font-weight: 400; font-size: 20px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { margin: -4px 0 16px; color: var(--mut); font-size: 15px; }
+.cta { margin: 64px 0 0; padding: 44px 24px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+.cta h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.035em; line-height: 1.25; font-weight: 750; }
+.cta > p:first-of-type { margin: 0 0 22px; color: var(--mut); font-size: 15px; }
+footer { max-width: 760px; margin: 0 auto; padding: 40px 24px 48px; color: var(--mut2); font-size: 13px; }
+footer p { margin: 0 0 6px; }
+footer a { color: var(--mut); }
+
+@media (max-width: 720px) {
+  .globe { width: 720px; top: -118px; }
+}
+@media (max-width: 560px) {
+  nav { padding: 14px 16px; font-size: 13.5px; }
+  nav div { gap: 14px; }
+  .hero { padding: 36px 16px 0; }
+  h1 { font-size: 36px; margin: 16px auto 12px; }
+  .sub { font-size: 15.5px; margin-bottom: 22px; }
+  form { flex-direction: column; }
+  input[type=email] { flex: none; }
+  .stage { margin-top: 44px; }
+  .globe { width: 560px; top: -100px; }
+  .mailbar { padding: 12px 16px; }
+  .mailbody { padding: 16px 16px 6px; }
+  .it { grid-template-columns: 44px 1fr; gap: 10px; }
+  .it small { display: block; margin: 1px 0 0; }
+  main { padding: 8px 16px; }
+  section { padding-top: 40px; }
+  section > h2 { font-size: 22px; }
+  .box { padding: 2px 16px; }
+  .days li, .sources li { flex-direction: column; gap: 0; }
+  .cta { margin-top: 48px; padding: 32px 18px; }
+  .cta h2 { font-size: 23px; }
+  footer { padding: 32px 16px 40px; }
 }
 </style>
 </head>
 <body>
-<header>
-<div class="wrap">
-<a class="repo" href="https://github.com/ai-turn/security-news">ai-turn / security-news</a>
-<h1>보안 취약점 소식</h1>
-<p class="tagline">국내외 공개 취약점을 매일 아침 한국어로 정리합니다.</p>
+<nav>
+<a class="brand" href="#top"><i></i>보안 취약점 소식</a>
+<div><a href="#archive">지난 소식</a><a href="#sources">수집 출처</a><a href="https://github.com/ai-turn/security-news">GitHub</a></div>
+</nav>
+<header class="hero" id="top">
+<span class="eyebrow"><i></i>오늘 20:37 발행 · 새 취약점 41건</span>
+<h1>보안 취약점,<br><em>매일 아침</em> 메일함으로.</h1>
+<p class="sub">KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 점수 순으로 골라 한국어로 짧게 정리해 드립니다.</p>
 <form id="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post" class="embeddable-buttondown-form">
 <label class="sr" for="bd-email">이메일 주소</label>
 <input type="email" name="email" id="bd-email" placeholder="이메일 주소" autocomplete="email" required>
 <input type="hidden" name="embed" value="1">
-<button type="submit">구독하기</button>
+<button type="submit">무료로 구독</button>
 </form>
-<p class="note">하루 한 통, 새 취약점이 있는 날에만 보냅니다.</p>
+<p class="note">하루 한 통 · 새 취약점이 있는 날에만 · 언제든 해지</p>
+<div class="stage">
+<div class="globe" aria-hidden="true"><canvas></canvas></div>
+<article class="shot" aria-label="오늘 메일 미리 보기">
+<div class="mailbar"><div class="av" aria-hidden="true">보</div><div class="from"><b>보안 취약점 소식</b><span>[보안 취약점 소식] 12월 3일 · 오후 8:37</span></div></div>
+<div class="mailbody">
+<h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일 취약점 목록</a></h2>
+<p class="m">새 취약점 41건 · Critical 2 · High 14</p>
+<ol class="items">
+<li class="it"><span class="sc crit" title="Critical">9.4</span><div><b>Spring</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a></small><p>경로 탐색, 중요 기능 인증 누락과 고정 인증정보 사용 취약점. 제품과 사용 버전에 맞는 수정 버전으로 업데이트.</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.1</span><div><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small><p>미완료 세션을 재개하면 클라이언트 인증서 검증 우회 가능. v3는 3.1.14, v4는 4.0.0-rc.6으로 업데이트, v2는 수정 버전 미공개.</p></div></li>
+<li class="it"><span class="sc high" title="High">8.8</span><div><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small><p>악성 웹페이지에서 WebSocket 출처 검증을 우회해 터미널 명령 실행 가능. 1.73.0으로 업데이트.</p></div></li>
+</ol>
+</div>
+</article>
 </div>
 </header>
-<main class="wrap">
-<h2>최근 취약점 목록</h2>
-<p class="lead">실제 악용이 확인된 취약점(CISA KEV)이 먼저 나오고, 나머지는 CVSS 점수가 높은 순서로 나옵니다.</p>
-<p class="meta">12월 3일 새 취약점 41건 중 5건 · <a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">전체 목록</a></p>
-<ol class="cards">
-<li class="card">
-<div class="row"><span class="score" title="Critical"><i class="dot c"></i>9.4</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a></span><a class="src" href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72341">KISA ↗</a></div>
-<h3>Spring</h3>
-<p>경로 이탈, 중요 기능 인증 누락과 고정 인증정보 사용 취약점. 제품과 버전별 수정 버전으로 업데이트.</p>
-</li>
-<li class="card">
-<div class="row"><span class="score" title="Critical"><i class="dot c"></i>9.1</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></span><a class="src" href="https://github.com/advisories/GHSA-hhpj-h56m-9f2p">GitHub Advisory ↗</a></div>
-<h3>github.com/pion/dtls/v2</h3>
-<p>미완료 세션을 재개하면 클라이언트 인증서 검증 우회 가능. v3는 3.1.14, v4는 4.0.0-rc.6으로 업데이트, v2 수정 버전 미공개.</p>
-</li>
-<li class="card">
-<div class="row"><span class="score" title="High"><i class="dot h"></i>8.8</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></span><a class="src" href="https://github.com/advisories/GHSA-78g8-vm3p-97c6">GitHub Advisory ↗</a></div>
-<h3>@theia/core</h3>
-<p>악성 웹페이지에서 WebSocket 출처 검증을 우회해 터미널 명령 실행 가능. 1.73.0으로 업데이트.</p>
-</li>
-<li class="card">
-<div class="row"><span class="score" title="High"><i class="dot h"></i>8.7</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135392">CVE-2026-135392</a></span><a class="src" href="https://github.com/advisories/GHSA-jm57-r6vj-mwg9">GitHub Advisory ↗</a></div>
-<h3>github.com/pion/dtls/v3</h3>
-<p>DTLS 핸드셰이크 메시지가 무제한으로 쌓여 메모리 고갈 가능. v3는 3.1.13으로 업데이트, v2 수정 버전 미공개.</p>
-</li>
-<li class="card">
-<div class="row"><span class="score" title="High"><i class="dot h"></i>8.6</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-69180">CVE-2026-69180</a></span><a class="src" href="https://github.com/advisories/GHSA-v7c9-gjc9-fv7g">GitHub Advisory ↗</a></div>
-<h3>tastyigniter/ti-ext-payregister</h3>
-<p>웹훅 비밀키가 없으면 위조 요청으로 미결제 주문을 결제 완료로 변경 가능. 웹훅 비밀키 설정.</p>
-</li>
-</ol>
+<main>
+<section id="archive">
 <h2>날짜별 목록</h2>
+<p class="lead">날짜를 누르면 그날 공개된 취약점 전체를 볼 수 있습니다.</p>
+<div class="box">
 <h3>2026년 12월</h3>
 <ul class="days">
 <li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일</a> <span>Spring 등 41건 · <i class="dot c"></i>Critical 2 · <i class="dot h"></i>High 14</span></li>
 <li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-02.md">12월 2일</a> <span>HPE 등 52건 · <i class="dot c"></i>Critical 6 · <i class="dot h"></i>High 16</span></li>
 <li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-01.md">12월 1일</a> <span>TYPO3 CMS 등 24건</span></li>
 </ul>
+</div>
+</section>
+<section id="sources">
 <h2>수집 출처</h2>
+<p class="lead">국내외 공개 출처 5곳에서 매일 수집합니다.</p>
+<div class="box">
 <ul class="sources">
 <li><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133">KISA 보호나라</a> <span>한국 · 보안 업데이트 권고 · 오늘 4건</span></li>
 <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> <span>미국 · 실제 악용 확인 · 오늘 0건</span></li>
@@ -145,12 +211,80 @@ footer p { margin: 0 0 6px; }
 <li><a href="https://github.com/advisories">GitHub Advisory</a> <span>오픈소스 · 심각도 High 이상 · 오늘 38건</span></li>
 <li><a href="https://jvndb.jvn.jp/index.html">JVN iPedia</a> <span>일본 · 일본 제품 중심 · 오늘 4건</span></li>
 </ul>
+</div>
+</section>
+<section id="faq">
+<h2>자주 묻는 질문</h2>
+<div class="box">
+<details open>
+<summary>무엇을 보내나요</summary>
+<p>KISA, CISA, GitHub Advisory, JVN에 새로 공개된 취약점을 하루치씩 모아 보냅니다. 실제 악용 확인(CISA KEV) 취약점이 먼저 나오고, 나머지는 CVSS 점수가 높은 순서로 나옵니다. 취약점마다 대상 제품, CVE 번호, 한국어 요약, 원문 링크가 들어 있습니다.</p>
+</details>
+<details>
+<summary>언제 보내나요</summary>
+<p>한국 시간으로 아침에 하루 한 통 보냅니다. 새 취약점이 없는 날에는 보내지 않습니다.</p>
+</details>
+<details>
+<summary>해지는 어떻게 하나요</summary>
+<p>메일 맨 아래에 있는 구독 해지 링크를 누르면 됩니다. 따로 연락하지 않아도 바로 해지됩니다.</p>
+</details>
+</div>
+</section>
+<section class="cta">
+<h2>내일 아침부터 메일로 받기</h2>
+<p>새 취약점이 있는 날에만 하루 한 통 보냅니다.</p>
+<form action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post" class="embeddable-buttondown-form">
+<label class="sr" for="bd-email-2">이메일 주소</label>
+<input type="email" name="email" id="bd-email-2" placeholder="이메일 주소" autocomplete="email" required>
+<input type="hidden" name="embed" value="1">
+<button type="submit">무료로 구독</button>
+</form>
+<p class="note">언제든 해지할 수 있습니다.</p>
+</section>
 </main>
 <footer>
-<div class="wrap">
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치하기 전에 원문 권고를 확인하세요.</p>
-<p>마지막 갱신: 2026-12-03 19:46 KST · <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a></p>
-</div>
+<p>마지막 갱신: 2026-12-03 20:37 KST · <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a></p>
 </footer>
+<script type="module">
+// Decorative globe behind the mail card. No WebGL, a blocked CDN or an error: the canvas stays transparent.
+const box = document.querySelector(".globe");
+const canvas = box.querySelector("canvas");
+const probe = document.createElement("canvas");
+if (probe.getContext("webgl2") || probe.getContext("webgl")) {
+  try {
+    const { default: createGlobe } = await import("https://cdn.jsdelivr.net/npm/cobe@2.1.0/dist/index.esm.js");
+    const red = [0.851, 0.176, 0.125];
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let size = box.offsetWidth, phi = 2.3, visible = false, frame = 0;
+    const globe = createGlobe(canvas, {
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      width: size, height: size, phi: phi, theta: 0.2, dark: 0, diffuse: 1.2, opacity: 0.8,
+      mapSamples: 16000, mapBrightness: 2.2, mapBaseBrightness: 0,
+      baseColor: [0.97, 0.965, 0.953], markerColor: red, glowColor: [0.97, 0.965, 0.953],
+      markers: [
+        { location: [37.5665, 126.978], size: 0.05 },   // Seoul: KISA
+        { location: [38.9072, -77.0369], size: 0.05 },  // Washington DC: CISA
+        { location: [37.7749, -122.4194], size: 0.04 }, // San Francisco: GitHub
+        { location: [35.6762, 139.6503], size: 0.04 },  // Tokyo: JVN
+      ],
+    });
+    const tick = () => {
+      phi += 0.0016;
+      globe.update({ phi: phi });
+      frame = visible && !still.matches ? requestAnimationFrame(tick) : 0;
+    };
+    const run = () => { if (visible && !still.matches && !frame) frame = requestAnimationFrame(tick); };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(box);
+    still.addEventListener("change", run);
+    addEventListener("resize", () => {
+      if (box.offsetWidth !== size) { size = box.offsetWidth; globe.update({ width: size, height: size }); }
+    });
+    requestAnimationFrame(() => canvas.classList.add("on"));
+  } catch (err) {
+    canvas.remove();
+  }
+}
+</script>
 </body>
 </html>
