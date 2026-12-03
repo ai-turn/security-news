@@ -70,20 +70,20 @@ button:hover { background: var(--fg2); }
 button:active { transform: translateY(1px); }
 button:disabled { background: var(--line); color: var(--mut); cursor: not-allowed; }
 
-/* the globe sits behind the nav and masthead and fades out above today's list; absolutely placed, so it never shifts layout.
-   background texture, not a feature: big, faded and slightly blurred so the eye stays on the words */
+/* the globe: a whole sphere on the right half of a tall masthead, the form over its lower left, fading out above
+   today's list; absolutely placed, so it never shifts layout. Soft (faded, slightly blurred) but read as a globe */
 .top { position: relative; }
 .top > :not(.globe) { position: relative; }
+.masthead { min-height: 576px; padding-bottom: 104px; isolation: isolate; }
 .globe { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(black 60%, transparent); mask-image: linear-gradient(black 60%, transparent); }
-.globe canvas { position: absolute; left: 50%; top: -160px; width: 1430px; aspect-ratio: 1; transform: translateX(-50%);
-  opacity: 0; transition: opacity 1.2s ease; filter: blur(1.5px); }
-.globe canvas.on { opacity: .5; }
-/* paper-colored haze over the globe, behind the headline: dots fade out where the words are */
-.masthead { isolation: isolate; }
-.masthead > div { position: relative; }
-.masthead > div::before { content: ""; position: absolute; inset: -64px -120px; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 90%, transparent) 55%, transparent); }
+  -webkit-mask-image: linear-gradient(black 72%, transparent); mask-image: linear-gradient(black 72%, transparent); }
+.globe canvas { position: absolute; left: calc(50% + 350px); top: -50px; width: 880px; aspect-ratio: 1; transform: translateX(-50%);
+  opacity: 0; transition: opacity 1.2s ease; filter: blur(1.2px); }
+.globe canvas.on { opacity: .6; }
+/* paper-colored haze behind the words that sit on the sphere: dots fade out right where the text is */
+.signup { position: relative; }
+.signup::before { content: ""; position: absolute; inset: -32px -40px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 85%, transparent) 60%, transparent); }
 
 /* today's list: the issue itself, under a heavy rule */
 #today h2 { font-size: 40px; line-height: 1.25; letter-spacing: -.035em; font-weight: 750; margin: 0 0 4px; }
@@ -144,7 +144,12 @@ footer a { color: var(--mut); }
 
 @media (max-width: 900px) {
   .masthead { grid-template-columns: 1fr; gap: 28px; align-items: start; }
-  .globe canvas { width: 1170px; }
+  /* one column: the sphere centered behind the title and form, the words on a light paper haze */
+  .masthead { min-height: 0; padding-bottom: 200px; }
+  .globe canvas { left: 50%; top: 40px; width: 760px; }
+  .masthead > div { position: relative; }
+  .masthead > div::before { content: ""; position: absolute; inset: -16px -8px; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 55%, transparent) 70%, transparent); }
   .it { grid-template-columns: 44px minmax(0, 1fr); }
   .why { grid-column: 2; }
   #faq { grid-template-columns: 1fr; }
@@ -154,12 +159,11 @@ footer a { color: var(--mut); }
   nav { padding-top: 16px; padding-bottom: 16px; font-size: 13.5px; }
   nav div { gap: 16px; }
   nav .x { display: none; }
-  .masthead { padding-top: 24px; padding-bottom: 40px; scroll-margin-top: 64px; }
+  .masthead { padding-top: 24px; padding-bottom: 140px; scroll-margin-top: 64px; }
   h1 { font-size: 30px; margin-bottom: 12px; }
-  /* the text runs the full width here: no haze, a smaller sphere that is gone before the form */
-  .globe canvas { width: 780px; top: -90px; }
-  .globe { -webkit-mask-image: linear-gradient(black 40%, transparent 70%); mask-image: linear-gradient(black 40%, transparent 70%); }
-  .masthead > div::before { display: none; }
+  /* a smaller whole sphere, crisper so its land dots and markers still read */
+  .globe canvas { left: 50%; top: 110px; width: 470px; filter: blur(.6px); }
+  .globe canvas.on { opacity: .8; }
   .sub { font-size: 16px; }
   #today h2 { font-size: 28px; }
   section > h2, .band h2 { font-size: 26px; }
@@ -199,22 +203,22 @@ footer a { color: var(--mut); }
 <h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일 취약점 목록</a></h2>
 <p class="m">새 취약점 39건, 그중 Critical 2건과 High 12건</p>
 <ol class="items">
-<li class="it"><span class="sc crit" title="Critical">9.4</span><div class="what"><b>Spring</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a> 외 2건</small></div><div class="why"><p>제품 2개에서 취약점 3건이 나왔으며 경로 탐색과 주요 기능 인증 누락, 하드코딩된 인증 정보 사용이 확인됐지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: Spring Boot 4.1.3, 4.1.2.1 Enterprise, 4.0.10 <a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72341">외 11개</a></p></div></li>
-<li class="it"><span class="sc crit" title="Critical">9.1</span><div class="what"><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small></div><div class="why"><p>클라이언트 인증이 끝나기 전에 세션을 저장해 미완료 세션을 재개하면 인증서 검사가 생략된다.</p><p class="fx">수정 버전: v3 3.1.14, v4 4.0.0-rc.6</p></div></li>
-<li class="it"><span class="sc high" title="High">8.8</span><div class="what"><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small></div><div class="why"><p>사용자가 악성 웹페이지를 열면 WebSocket 출처 검사를 우회해 터미널 명령을 실행할 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
-<li class="it"><span class="sc high" title="High">8.7</span><div class="what"><b>pion/dtls/v3</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135392">CVE-2026-135392</a></small></div><div class="why"><p>연결에 핸드셰이크 메시지를 계속 보내면 크기 제한이 없는 캐시가 메모리를 소진해 서비스가 멈춘다.</p><p class="fx">수정 버전: v3 3.1.13</p></div></li>
-<li class="it"><span class="sc high" title="High">8.6</span><div class="what"><b>tastyigniter/ti-ext-payregister</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-69180">CVE-2026-69180</a></small></div><div class="why"><p>웹훅 비밀키를 설정하지 않으면 서명 검증 없이 결제 성공 요청을 받아 실제 결제 없이 주문을 결제 완료로 표시할 수 있다.</p><p class="fx">조치: 웹훅 비밀키를 설정한다</p></div></li>
-<li class="it"><span class="sc high" title="High">8.5</span><div class="what"><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10055">CVE-2026-10055</a></small></div><div class="why"><p>서비스 연결에 접근할 수 있는 사용자가 임의 URL을 지정해 서버 내부로 HTTP 요청을 보내고 응답을 읽을 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
-<li class="it"><span class="sc high" title="High">8.5</span><div class="what"><b>mrbios, magique-ai, magique</b><small><a href="https://github.com/advisories/GHSA-m6xr-c2x3-g93f">GHSA-m6xr-c2x3-g93f</a></small></div><div class="why"><p>악성 패키지를 불러오면 JavaScript 코드가 인증 정보를 수집해 외부로 보내고 자체 전파를 시도한다.</p><p class="fx">수정 버전 없음</p></div></li>
-<li class="it"><span class="sc high" title="High">8.4</span><div class="what"><b>fickling</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14534">CVE-2026-14534</a></small></div><div class="why"><p>위험한 표준 라이브러리 모듈이 차단 목록에서 빠져 임의 프로세스를 실행하는 코드도 안전하다고 판정한다.</p><p class="fx">수정 버전: 0.1.11</p></div></li>
-<li class="it"><span class="sc high" title="High">8.4</span><div class="what"><b>fickling</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14535">CVE-2026-14535</a></small></div><div class="why"><p>같은 분석 환경에서 다른 검사 뒤에 MLAllowlist를 실행하면 허용 목록에 없는 모듈 불러오기를 놓친다.</p><p class="fx">수정 버전: 0.1.12</p></div></li>
-<li class="it"><span class="sc high" title="High">8.1</span><div class="what"><b>vapor/jwt-kit</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142551">CVE-2026-142551</a></small></div><div class="why"><p>ID 토큰의 aud 값을 검증하지 않아 다른 클라이언트에 발급된 토큰도 로그인 토큰으로 받아들인다.</p><p class="fx">수정 버전: 5.8.0</p></div></li>
-<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>websocket-driver</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140000">CVE-2026-140000</a></small></div><div class="why"><p>큰 TCP 입력에 작은 조각 프레임을 넣어 보내면 원본 버퍼가 메모리에 오래 남아 서버가 메모리 부족으로 멈출 수 있다.</p><p class="fx">수정 버전: 0.8.2</p></div></li>
-<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>laravel/framework</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142612">CVE-2026-142612</a></small></div><div class="why"><p>조작한 JSON 요청 몇 개만 보내도 CPU와 메모리를 과도하게 사용해 PHP 작업자가 모두 점유되고 서비스가 멈춘다.</p><p class="fx">수정 버전: 13.38.0, 12.74.0</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.4</span><div class="what"><b>Spring</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a> 외 2건</small></div><div class="why"><p>제품 2개에서 취약점 3건이 나왔고, 그중 하나는 중요 기능에서 인증을 확인하지 않지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: Spring Boot 4.1.3, Enterprise 4.1.2.1, 4.0.10 <a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72341">외 11개</a></p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.1</span><div class="what"><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small></div><div class="why"><p>클라이언트 인증 전에 저장된 미완료 세션을 재개하면 인증서 검사를 우회한다.</p><p class="fx">수정 버전: v3 3.1.14, v4 4.0.0-rc.6</p></div></li>
+<li class="it"><span class="sc high" title="High">8.8</span><div class="what"><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small></div><div class="why"><p>사용자가 악성 웹페이지를 열면 검증이 허술한 WebSocket 연결로 터미널 명령을 실행하고 결과를 읽을 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
+<li class="it"><span class="sc high" title="High">8.7</span><div class="what"><b>pion/dtls/v3</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135392">CVE-2026-135392</a></small></div><div class="why"><p>DTLS 핸드셰이크 메시지가 제한 없이 캐시에 쌓여 애플리케이션 메모리를 고갈시킬 수 있다.</p><p class="fx">수정 버전: v3 3.1.13</p></div></li>
+<li class="it"><span class="sc high" title="High">8.6</span><div class="what"><b>tastyigniter/ti-ext-payregister</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-69180">CVE-2026-69180</a></small></div><div class="why"><p>웹훅 비밀키를 설정하지 않으면 위조된 결제 알림으로 실제 결제 없이 주문을 결제 완료로 바꿀 수 있다.</p><p class="fx">조치: 웹훅 비밀키를 설정한다</p></div></li>
+<li class="it"><span class="sc high" title="High">8.5</span><div class="what"><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10055">CVE-2026-10055</a></small></div><div class="why"><p>서비스 연결에 접근할 수 있는 사용자가 임의 URL을 지정해 서버에서 내부 주소로 요청하고 응답을 읽을 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
+<li class="it"><span class="sc high" title="High">8.5</span><div class="what"><b>mrbios, magique-ai, magique</b><small><a href="https://github.com/advisories/GHSA-m6xr-c2x3-g93f">GHSA-m6xr-c2x3-g93f</a></small></div><div class="why"><p>악성 버전을 불러오면 자바스크립트가 인증 정보를 수집해 외부로 보내고 자체 전파를 시도한다.</p><p class="fx">수정 버전 없음</p></div></li>
+<li class="it"><span class="sc high" title="High">8.4</span><div class="what"><b>fickling</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14534">CVE-2026-14534</a></small></div><div class="why"><p>안전성 검사가 일부 위험한 표준 라이브러리 가져오기를 놓쳐 임의 프로세스를 실행하는 코드도 안전하다고 판정한다.</p><p class="fx">수정 버전: 0.1.11</p></div></li>
+<li class="it"><span class="sc high" title="High">8.4</span><div class="what"><b>fickling</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14535">CVE-2026-14535</a></small></div><div class="why"><p>같은 분석 문맥에서 다른 검사 뒤에 MLAllowlist를 실행하면 허용 목록에 없는 가져오기를 놓친다.</p><p class="fx">수정 버전: 0.1.12</p></div></li>
+<li class="it"><span class="sc high" title="High">8.1</span><div class="what"><b>vapor/jwt-kit</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142551">CVE-2026-142551</a></small></div><div class="why"><p>ID 토큰의 aud를 확인하지 않아 다른 클라이언트에 발급된 토큰을 유효한 로그인 토큰으로 받아들인다.</p><p class="fx">수정 버전: 5.8.0</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>websocket-driver</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140000">CVE-2026-140000</a></small></div><div class="why"><p>큰 TCP 입력에 작은 조각 프레임을 넣어 보내면 서버가 큰 버퍼를 오래 보관해 메모리가 고갈되고 멈출 수 있다.</p><p class="fx">수정 버전: 0.8.2</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>laravel/framework</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142612">CVE-2026-142612</a></small></div><div class="why"><p>조작된 JSON 요청 몇 개로 CPU와 메모리를 소모해 PHP 작업자를 모두 점유하고 애플리케이션을 멈출 수 있다.</p><p class="fx">수정 버전: 13.38.0, 12.74.0</p></div></li>
 <li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>go.opentelemetry.io/collector/config/con…</b><small><a href="https://github.com/advisories/GHSA-vf52-ppm4-c35w">GHSA-vf52-ppm4-c35w</a></small></div><div class="why"><p>작은 zstd 압축 요청을 반복하면 디코더가 큰 메모리를 할당해 수집기가 멈출 수 있으며 gRPC는 인증 전에도 요청을 받는다.</p><p class="fx">수정 버전: 1.71.0</p></div></li>
-<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>vapor/jwt-kit</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142550">CVE-2026-142550</a></small></div><div class="why"><p>JWT 헤더에 정수 범위를 넘는 값을 넣으면 서명을 검증하기 전에 애플리케이션이 멈춘다.</p><p class="fx">수정 버전: 5.8.0</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>vapor/jwt-kit</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142550">CVE-2026-142550</a></small></div><div class="why"><p>매우 큰 정수가 든 JWT 헤더를 서명 검증 전에 읽다가 정수 변환 오류로 애플리케이션이 멈춘다.</p><p class="fx">수정 버전: 5.8.0</p></div></li>
 <li class="it"><span class="sc med" title="Medium">4.3</span><div class="what"><b>SHIRASAGI</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137283">CVE-2026-137283</a></small></div><div class="why"><p>SSRF 취약점이 있지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전 없음</p></div></li>
-<li class="it"><span class="sc low" title="점수 없음">없음</span><div class="what"><b>Defense Critical Infrastructure…</b><small>CVE 없음</small></div><div class="why"><p>군 시설과 기반시설 운영자 등이 위기 전에 의존 관계를 파악하고 복원력 계획을 수립하도록 5단계 준비 지침을 제시한다.</p></div></li>
+<li class="it"><span class="sc low" title="점수 없음">없음</span><div class="what"><b>Defense Critical Infrastructure…</b><small>CVE 없음</small></div><div class="why"><p>군 시설과 기반시설 운영기관이 위기 전에 협력하고 복원력을 높이도록 5단계 준비 체계를 안내한다.</p></div></li>
 </ol>
 <p class="more">이 밖에 23건은 생략했습니다.</p>
 </section>
@@ -264,7 +268,7 @@ footer a { color: var(--mut); }
 </main>
 <footer class="wrap">
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치하기 전에 원문 권고를 확인하세요.</p>
-<p>마지막 갱신은 2026-12-03 22:41(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-03 22:49(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </footer>
 <script type="module">
 // Decorative globe behind the masthead. No WebGL, a blocked CDN or an error: the canvas stays transparent.
@@ -277,13 +281,13 @@ if (probe.getContext("webgl2") || probe.getContext("webgl")) {
     // base a shade darker than the paper: cobe lights the sphere, so its lit face lands on the paper tone
     const red = [0.851, 0.176, 0.125], paper = [0.969, 0.965, 0.953], base = [0.92, 0.915, 0.9];
     const still = matchMedia("(prefers-reduced-motion: reduce)");
-    // cobe faces longitude L at phi = PI - (L - PI/2); center on the Pacific (180°) so Seoul and Tokyo sit on
-    // the left, San Francisco and Washington on the right; sway +-14° instead of spinning so they never turn away
-    const center = Math.PI - (Math.PI - Math.PI / 2);
+    // cobe faces longitude L at phi = PI - (L - PI/2); center on the North Pacific (205°) so Seoul and Tokyo sit on
+    // the left, San Francisco and Washington on the right, all four facing the viewer; sway +-7° instead of spinning
+    const center = Math.PI - (205 * Math.PI / 180 - Math.PI / 2);
     let size = canvas.offsetWidth, t = 0, visible = false, frame = 0;
     const globe = createGlobe(canvas, {
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-      width: size, height: size, phi: center, theta: 0.1, dark: 0, diffuse: 0.1, opacity: 0.8,
+      width: size, height: size, phi: center, theta: 0.3, dark: 0, diffuse: 0.1, opacity: 0.8,
       mapSamples: 20000, mapBrightness: 3.2, mapBaseBrightness: 0,
       baseColor: base, markerColor: red, glowColor: paper,
       markers: [
@@ -295,7 +299,7 @@ if (probe.getContext("webgl2") || probe.getContext("webgl")) {
     });
     const tick = () => {
       t += 0.0025;
-      globe.update({ phi: center + 0.25 * Math.sin(t) });
+      globe.update({ phi: center + 0.12 * Math.sin(t) });
       frame = visible && !still.matches ? requestAnimationFrame(tick) : 0;
     };
     const run = () => { if (visible && !still.matches && !frame) frame = requestAnimationFrame(tick); };
