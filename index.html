@@ -166,7 +166,7 @@ footer a { color: var(--mut); }
 </nav>
 <header class="hero" id="top">
 <div class="globe" aria-hidden="true"><canvas></canvas></div>
-<span class="eyebrow"><i></i>오늘 발행 · 새 취약점 38건</span>
+<span class="eyebrow"><i></i>오늘 발행 · 새 취약점 39건</span>
 <h1>보안 취약점,<br><em>매일 아침</em> 메일함으로.</h1>
 <p class="sub">KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 점수 순으로 골라 한국어로 짧게 정리해 드립니다.</p>
 <form id="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post" class="embeddable-buttondown-form">
@@ -179,11 +179,11 @@ footer a { color: var(--mut); }
 <article class="shot" aria-label="오늘 취약점 목록">
 <div class="mailbody">
 <h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일 취약점 목록</a></h2>
-<p class="m">새 취약점 38건, 그중 Critical 1건과 High 12건</p>
+<p class="m">새 취약점 39건, 그중 Critical 2건과 High 12건</p>
 <ol class="items">
-<li class="it"><span class="sc crit" title="Critical">9.1</span><div><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small><p>클라이언트 인증이 끝나기 전에 저장된 세션을 재개하면 인증서 검사를 우회한다.</p><p class="fx">수정 버전: v3 3.1.14, v4 4.0.0-rc.6</p></div></li>
-<li class="it"><span class="sc high" title="High">8.8</span><div><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small><p>사용자가 악성 웹페이지를 열면 WebSocket 출처 검사 허점을 이용해 터미널에서 임의 명령을 실행할 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
-<li class="it"><span class="sc high" title="High">8.7</span><div><b>pion/dtls/v3</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135392">CVE-2026-135392</a></small><p>DTLS 핸드셰이크 메시지가 제한 없이 캐시에 쌓여 애플리케이션 메모리가 고갈될 수 있다.</p><p class="fx">수정 버전: v3 3.1.13</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.4</span><div><b>Spring</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a> 외 2건</small><p>제품 2개에서 취약점 3건이 나왔으며 경로 탐색과 중요 기능 인증 누락, 하드코딩된 인증 정보 사용이 확인됐지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: Spring Boot 4.1.3, 4.1.2.1 Enterprise, 4.0.10 <a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72341">외 11개</a></p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.1</span><div><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small><p>클라이언트 인증 전에 저장된 미완료 세션을 재개하면 인증서 검사가 이뤄지지 않는다.</p><p class="fx">수정 버전: v3 3.1.14, v4 4.0.0-rc.6</p></div></li>
+<li class="it"><span class="sc high" title="High">8.8</span><div><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small><p>사용자가 악성 웹페이지를 열면 WebSocket 출처 검사를 우회해 터미널에서 임의 명령을 실행할 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
 </ol>
 </div>
 </article>
@@ -196,7 +196,7 @@ footer a { color: var(--mut); }
 <div class="box">
 <h3>2026년 12월</h3>
 <ul class="days">
-<li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일</a> <span>github.com/pion/dtls/v2 등 38건, 그중 Critical 1건과 High 12건</span></li>
+<li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일</a> <span>Spring 등 39건, 그중 Critical 2건과 High 12건</span></li>
 <li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-02.md">12월 2일</a> <span>HPE 등 52건, 그중 Critical 6건과 High 16건</span></li>
 <li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-01.md">12월 1일</a> <span>TYPO3 CMS 등 24건</span></li>
 </ul>
@@ -209,7 +209,7 @@ footer a { color: var(--mut); }
 <table class="sources">
 <thead><tr><th scope="col">출처</th><th scope="col">지역과 수집 범위</th><th scope="col">오늘</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133">KISA 보호나라</a></th><td>한국, 보안 업데이트 권고</td><td>수집 실패</td></tr>
+<tr><th scope="row"><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133">KISA 보호나라</a></th><td>한국, 보안 업데이트 권고</td><td>4건</td></tr>
 <tr><th scope="row"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></th><td>미국, 실제 악용 확인</td><td>0건</td></tr>
 <tr><th scope="row"><a href="https://www.cisa.gov/news-events/cybersecurity-advisories">CISA 보안 권고</a></th><td>미국, 산업제어시스템, 의료기기 포함</td><td>1건</td></tr>
 <tr><th scope="row"><a href="https://github.com/advisories">GitHub Advisory</a></th><td>오픈소스, 심각도 High 이상</td><td>38건</td></tr>
@@ -247,7 +247,7 @@ footer a { color: var(--mut); }
 </main>
 <footer>
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치하기 전에 원문 권고를 확인하세요.</p>
-<p>마지막 갱신은 2026-12-03 22:08(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-03 22:15(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </footer>
 <script type="module">
 // Decorative globe behind the mail card. No WebGL, a blocked CDN or an error: the canvas stays transparent.
