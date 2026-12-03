@@ -20,15 +20,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/cobe@2.1.0/dist/index.esm.js" crossorigin>
 <style>
 :root {
-  /* --mut2 is the lightest text gray: 4.9:1 on the paper, 5.3:1 on the card (WCAG AA 4.5:1) */
-  --bg: #f7f6f3; --fg: #111; --mut: #5c5c5c; --mut2: #6b6b6b; --line: #e3e1db; --line2: #eeece7; --field: #8c8a84;
-  --card: #fff; --hl: #d92d20; --live: #16a34a;
-  --shadow: 0 1px 0 #e3e1db, 0 24px 60px -24px rgba(0, 0, 0, .18);
+  /* --mut2 is the lightest text gray: 4.9:1 on the paper, 4.5:1 on the band (WCAG AA) */
+  --bg: #f7f6f3; --band: #efede8; --fg: #111; --fg2: #3a3936; --on-fg: #faf9f6; --mut: #5c5c5c; --mut2: #6b6b6b;
+  --line: #dcd9d1; --line2: #e8e6e0; --field: #8c8a84; --field-bg: #fcfbf9; --dot: #c2bdb2; --hl: #c4321c;
 }
 * { box-sizing: border-box; }
+html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
@@ -37,179 +36,208 @@ body {
     "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--fg); color: var(--on-fg); }
 a { color: inherit; }
 a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; }
+h1, h2 { text-wrap: balance; }
 
-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1120px; margin: 0 auto; padding: 18px 40px; font-size: 14px; position: relative; z-index: 2; }
-nav .brand { color: var(--fg); font-weight: 650; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; text-decoration: none; white-space: nowrap; }
-nav .brand i { width: 8px; height: 8px; border-radius: 2px; background: var(--fg); }
-nav div { display: flex; gap: 22px; }
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; font-size: 14px; }
+nav .brand { font-weight: 700; text-decoration: none; white-space: nowrap; }
+nav div { display: flex; gap: 24px; }
 nav div a { color: var(--mut); text-decoration: none; white-space: nowrap; }
 nav div a:hover { color: var(--fg); }
 
-.hero { position: relative; overflow: hidden; text-align: center; padding: 50px 24px 0; border-bottom: 1px solid var(--line); }
-.hero > *:not(.globe) { position: relative; z-index: 1; }
-/* paper-colored haze over the globe, behind the hero text: dots fade out where the words are */
-.hero::after { content: ""; position: absolute; left: 50%; top: 72px; width: 860px; height: 340px; transform: translateX(-50%); pointer-events: none;
-  background: radial-gradient(closest-side, rgba(247, 246, 243, .9) 55%, rgba(247, 246, 243, 0)); }
-.eyebrow { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; color: var(--mut); background: #fff; }
-.eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--live); }
-h1 { font-size: 52px; line-height: 1.1; letter-spacing: -.045em; font-weight: 750; margin: 20px auto 16px; max-width: 640px; }
-h1 em { font-style: normal; color: var(--hl); }
-.sub { color: var(--mut); font-size: 17px; line-height: 1.6; max-width: 480px; text-wrap: balance; margin: 0 auto 26px; }
-form { display: flex; gap: 8px; justify-content: center; max-width: 420px; margin: 0 auto; }
+/* masthead: the README's 메일로 받기 button lands here; the margin keeps the nav in view, so the page opens at its top */
+.masthead { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: end;
+  padding-top: 48px; padding-bottom: 56px; scroll-margin-top: 80px; }
+h1 { font-size: 48px; line-height: 1.2; letter-spacing: -.04em; font-weight: 750; margin: 0 0 16px; max-width: 640px; }
+.sub { color: var(--mut); font-size: 17px; margin: 0; max-width: 560px; }
+.signup label { display: block; font-weight: 650; font-size: 15px; margin-bottom: 8px; }
+.signup div { display: flex; gap: 8px; }
 input[type=email] {
-  flex: 1; min-width: 0; height: 46px; border-radius: 999px; border: 1px solid var(--field); background: #fff; color: var(--fg);
-  padding: 0 18px; font: inherit; font-size: 14.5px;
+  flex: 1; min-width: 0; height: 44px; border-radius: 8px; border: 1px solid var(--field); background: var(--field-bg); color: var(--fg);
+  padding: 0 16px; font: inherit; font-size: 15px;
 }
 input[type=email]::placeholder { color: var(--mut2); }
 button {
-  height: 46px; border-radius: 999px; border: 0; background: var(--fg); color: #fff; font: inherit; font-weight: 650;
-  font-size: 14.5px; padding: 0 20px; cursor: pointer; white-space: nowrap;
+  height: 44px; border-radius: 8px; border: 0; background: var(--fg); color: var(--on-fg); font: inherit; font-weight: 650;
+  font-size: 15px; padding: 0 20px; cursor: pointer; white-space: nowrap;
 }
-button:hover { background: #333; }
+button:hover { background: var(--fg2); }
+button:active { transform: translateY(1px); }
+button:disabled { background: var(--line); color: var(--mut); cursor: not-allowed; }
 
-/* the globe sits behind the hero text, the mail card covering its lower half; absolutely placed, so it never shifts layout */
-.stage { max-width: 700px; margin: 40px auto 0; }
-/* background texture, not a feature: big, faded and slightly blurred so the eye stays on the words */
-.globe { position: absolute; left: 50%; top: -20px; width: 1430px; aspect-ratio: 1; transform: translateX(-50%); pointer-events: none; }
-.globe canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; filter: blur(1.5px); }
-.globe canvas.on { opacity: .5; }
-.shot { position: relative; z-index: 1; border: 1px solid var(--line); border-bottom: 0; border-radius: 16px 16px 0 0; background: var(--card); box-shadow: var(--shadow); overflow: hidden; text-align: left; }
-.mailbody { padding: 20px 22px 8px; }
-.mailbody h2 { margin: 0 0 4px; font-size: 19px; letter-spacing: -.02em; line-height: 1.4; }
-.mailbody h2 a { text-decoration: none; }
-.mailbody h2 a:hover { text-decoration: underline; }
-.mailbody .m { color: var(--mut2); font-size: 13px; margin: 0 0 10px; }
-.mailbody > p:not(.m) { color: var(--mut); font-size: 14.5px; margin: 0 0 18px; }
-.items { list-style: none; margin: 0; padding: 0; }
-.it { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line2); }
+/* today's list: the issue itself, under a heavy rule */
+#today h2 { font-size: 40px; line-height: 1.25; letter-spacing: -.035em; font-weight: 750; margin: 0 0 4px; }
+#today h2 a { text-decoration: none; }
+#today h2 a:hover { text-decoration: underline; }
+#today .m { color: var(--mut); font-size: 15px; margin: 0 0 24px; }
+.items { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg); }
+.it { display: grid; grid-template-columns: 48px minmax(0, 17rem) minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 /* the score is a plain number: the signal red for Critical only, the text color for High, gray below */
-.sc { font-size: 16px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--mut); }
+.sc { font-size: 17px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--mut); }
 .sc.crit { color: var(--hl); }
 .sc.high { color: var(--fg); }
-.it b { font-size: 14.5px; font-weight: 650; }
-.it small { color: var(--mut2); font-size: 13px; font-variant-numeric: tabular-nums; margin-left: 6px; white-space: nowrap; }
-.it small a { text-decoration: none; }
-.it small a:hover { text-decoration: underline; }
-.it p { margin: 3px 0 0; color: var(--mut); font-size: 13.5px; line-height: 1.5; text-wrap: pretty; }
-.it p.fx { margin-top: 2px; color: var(--mut2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.what b { display: block; font-size: 16px; font-weight: 650; line-height: 1.45; }
+.what small { display: block; color: var(--mut2); font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.it a { text-decoration: none; }
+.it a:hover { text-decoration: underline; }
+.why p { margin: 0; color: var(--fg2); font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+#today .more { margin: 16px 0 0; color: var(--mut); font-size: 15px; }
+.why p.fx { margin-top: 4px; color: var(--mut); font-size: 13px; font-variant-numeric: tabular-nums; }
 
-main { max-width: 760px; margin: 0 auto; padding: 24px 24px 8px; }
-section { padding: 48px 0 8px; scroll-margin-top: 16px; }
-section > h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.03em; line-height: 1.3; font-weight: 750; }
-.lead { margin: 0 0 20px; color: var(--mut); font-size: 15px; }
-.box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
-h3 { margin: 16px 0 2px; font-size: 13px; font-weight: 650; color: var(--mut2); letter-spacing: .01em; }
-.days { list-style: none; margin: 0; padding: 0; }
-.days li { display: flex; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line2); font-size: 15px; }
-.days li:last-child { border-bottom: 0; }
-.days a, .sources a { flex: none; font-weight: 650; text-decoration: none; }
-.days a { min-width: 4.6em; }
+main section { scroll-margin-top: 16px; }
+main > section + section { margin-top: 120px; }
+section > h2, .band h2 { margin: 0 0 8px; font-size: 40px; letter-spacing: -.03em; line-height: 1.3; font-weight: 750; }
+.lead { margin: 0 0 24px; color: var(--mut); font-size: 15px; }
+
+/* archive: a plain table, month by month */
+h3 { margin: 0 0 4px; font-size: 14px; font-weight: 650; color: var(--mut); }
+.days { width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 32px; }
+.days th, .days td { text-align: left; vertical-align: top; padding: 12px 0; border-top: 1px solid var(--line); }
+.days th { width: 6em; padding-right: 16px; font-weight: 650; white-space: nowrap; }
+.days td { color: var(--mut); }
+.days a, .sources a { text-decoration: none; }
 .days a:hover, .sources a:hover { text-decoration: underline; }
-.days span { color: var(--mut); }
+
+/* sources: a full-width band with the map of where they publish */
+.band { background: var(--band); padding: 80px 0; margin-top: 120px; }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 56px; align-items: start; }
+.band .map, .band .sources { margin-top: 24px; }
+.band h2, .band .lead { grid-column: 1 / -1; }
+.band .lead { margin-bottom: 8px; }
+.map { position: relative; margin: 0; }
+.map svg { display: block; width: 100%; height: auto; }
+.map path { stroke: var(--dot); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.map li { position: absolute; width: 0; height: 0; list-style: none; }
+.map li::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 0 2px var(--band); }
+.map span { position: absolute; bottom: 8px; white-space: nowrap; font-size: 13px; line-height: 1.3; color: var(--mut); }
+.map span b { color: var(--fg); font-weight: 650; }
+.map .end span { right: -4px; }
+.map .start span { left: -4px; }
+.map .below span { bottom: auto; top: 8px; }
+.map ul { margin: 0; padding: 0; }
 .sources { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-.sources th, .sources td { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line2); vertical-align: top; }
-.sources thead th { font-size: 13px; font-weight: 650; color: var(--mut2); padding-top: 14px; }
+.sources th, .sources td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sources thead th { font-size: 13px; font-weight: 650; color: var(--mut2); padding-top: 0; }
 .sources tbody th { font-weight: 650; white-space: nowrap; }
 .sources thead th, .sources td:nth-child(3) { white-space: nowrap; }
 .sources td { color: var(--mut); }
 .sources tr > :last-child { padding-right: 0; }
 .sources tbody tr:last-child > * { border-bottom: 0; }
-details { border-bottom: 1px solid var(--line2); }
-details:last-child { border-bottom: 0; }
-summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 650; font-size: 16px; }
+
+/* FAQ: hairlines only, the questions beside their heading */
+#faq { margin-top: 120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 56px; align-items: start; }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 650; font-size: 17px; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--mut2); font-weight: 400; font-size: 20px; line-height: 1; }
+summary::after { content: "+"; color: var(--mut); font-weight: 400; font-size: 20px; line-height: 1; }
 details[open] summary::after { content: "−"; }
 details p { margin: -4px 0 16px; color: var(--mut); font-size: 15px; }
-.cta { margin: 64px 0 0; padding: 44px 24px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
-.cta h2 { margin: 0 0 22px; font-size: 28px; letter-spacing: -.035em; line-height: 1.25; font-weight: 750; }
-footer { max-width: 760px; margin: 0 auto; padding: 40px 24px 48px; color: var(--mut2); font-size: 13px; }
-footer p { margin: 0 0 6px; }
+footer { padding-top: 120px; padding-bottom: 48px; color: var(--mut2); font-size: 13px; }
+footer p { margin: 0 0 4px; }
 footer a { color: var(--mut); }
 
-@media (max-width: 720px) {
-  .globe { width: 1170px; top: 25px; }
+@media (max-width: 900px) {
+  .masthead { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+  .it { grid-template-columns: 44px minmax(0, 1fr); }
+  .why { grid-column: 2; }
+  .band .wrap, #faq { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  nav { padding: 14px 16px; font-size: 13.5px; }
-  nav div { gap: 14px; }
-  .hero { padding: 36px 16px 0; }
-  h1 { font-size: 36px; margin: 16px auto 12px; }
-  .sub { font-size: 15.5px; margin-bottom: 22px; }
-  form { flex-direction: column; }
-  input[type=email] { flex: none; }
-  .stage { margin-top: 64px; }
-  .globe { width: 780px; top: 285px; } /* sphere starts below the note line */
-  .hero::after { top: 60px; width: 480px; height: 400px; }
-  .mailbody { padding: 16px 16px 6px; }
-  .it { grid-template-columns: 44px 1fr; gap: 10px; }
-  .it small { display: block; margin: 1px 0 0; }
-  main { padding: 8px 16px; }
-  section { padding-top: 40px; }
-  section > h2 { font-size: 22px; }
-  .box { padding: 2px 16px; }
-  .days li { flex-direction: column; gap: 0; }
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  nav { padding-top: 16px; padding-bottom: 16px; font-size: 13.5px; }
+  nav div { gap: 16px; }
+  nav .x { display: none; }
+  .masthead { padding-top: 24px; padding-bottom: 40px; scroll-margin-top: 64px; }
+  h1 { font-size: 30px; margin-bottom: 12px; }
+  .sub { font-size: 16px; }
+  #today h2 { font-size: 28px; }
+  section > h2, .band h2 { font-size: 26px; }
+  .it { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; }
+  .why p { font-size: 14.5px; }
+  main > section + section, .band, #faq { margin-top: 96px; }
+  .band { padding: 56px 0; }
+  .map span { font-size: 12px; }
   .sources { font-size: 14px; }
-  .cta { margin-top: 48px; padding: 32px 18px; }
-  .cta h2 { font-size: 23px; }
-  footer { padding: 32px 16px 40px; }
+  footer { padding-top: 64px; padding-bottom: 40px; }
 }
 </style>
 </head>
 <body>
-<nav>
-<a class="brand" href="#top"><i></i>보안 취약점 소식</a>
-<div><a href="#archive">날짜별 목록</a><a href="#sources">수집 출처</a><a href="https://github.com/ai-turn/security-news">GitHub</a></div>
+<nav class="wrap" id="top">
+<a class="brand" href="#top">보안 취약점 소식</a>
+<div><a href="#today">오늘 목록</a><a href="#archive">날짜별 목록</a><a class="x" href="#sources">수집 출처</a><a href="https://github.com/ai-turn/security-news">GitHub</a></div>
 </nav>
-<header class="hero" id="top">
-<div class="globe" aria-hidden="true"><canvas></canvas></div>
-<span class="eyebrow"><i></i>오늘 발행 · 새 취약점 39건</span>
-<h1>보안 취약점,<br><em>매일 아침</em> 메일함으로.</h1>
-<p class="sub">KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 점수 순으로 골라 한국어로 짧게 정리해 드립니다.</p>
-<form id="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post" class="embeddable-buttondown-form">
-<label class="sr" for="bd-email">이메일 주소</label>
+<header class="masthead wrap" id="subscribe">
+<div>
+<h1>매일 아침 한국어로 정리하는 국내외 보안 취약점</h1>
+<p class="sub">KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 점수 순으로 골라 한 문장으로 요약합니다.</p>
+</div>
+<form class="signup embeddable-buttondown-form" action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post">
+<label for="bd-email">메일로 받기</label>
+<div>
 <input type="email" name="email" id="bd-email" placeholder="이메일 주소" autocomplete="email" required>
 <input type="hidden" name="embed" value="1">
 <button type="submit">무료로 구독</button>
+</div>
 </form>
-<div class="stage">
-<article class="shot" aria-label="오늘 취약점 목록">
-<div class="mailbody">
+</header>
+<main>
+<section id="today" class="wrap">
 <h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일 취약점 목록</a></h2>
 <p class="m">새 취약점 39건, 그중 Critical 2건과 High 12건</p>
 <ol class="items">
-<li class="it"><span class="sc crit" title="Critical">9.4</span><div><b>Spring</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a> 외 2건</small><p>제품 2개에서 취약점 3건이 나왔으며 경로 탐색과 중요 기능 인증 누락, 하드코딩된 인증 정보 사용이 확인됐지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: Spring Boot 4.1.3, 4.1.2.1 Enterprise, 4.0.10 <a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72341">외 11개</a></p></div></li>
-<li class="it"><span class="sc crit" title="Critical">9.1</span><div><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small><p>클라이언트 인증 전에 저장된 미완료 세션을 재개하면 인증서 검사가 이뤄지지 않는다.</p><p class="fx">수정 버전: v3 3.1.14, v4 4.0.0-rc.6</p></div></li>
-<li class="it"><span class="sc high" title="High">8.8</span><div><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small><p>사용자가 악성 웹페이지를 열면 WebSocket 출처 검사를 우회해 터미널에서 임의 명령을 실행할 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.4</span><div class="what"><b>Spring</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a> 외 2건</small></div><div class="why"><p>제품 2개에서 취약점 3건이 나왔으며 경로 탐색과 중요 기능 인증 누락, 하드코딩된 인증 정보 사용이 확인됐지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: Spring Boot 4.1.3, 4.1.2.1 Enterprise, 4.0.10 <a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72341">외 11개</a></p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.1</span><div class="what"><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small></div><div class="why"><p>클라이언트 인증이 끝나기 전에 저장된 세션을 재개하면 클라이언트 인증서 검사를 우회할 수 있다.</p><p class="fx">수정 버전: v3 3.1.14, v4 4.0.0-rc.6</p></div></li>
+<li class="it"><span class="sc high" title="High">8.8</span><div class="what"><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small></div><div class="why"><p>사용자가 악성 웹페이지를 열면 WebSocket 출처 검사를 우회해 터미널 명령을 실행하고 결과를 읽을 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
+<li class="it"><span class="sc high" title="High">8.7</span><div class="what"><b>pion/dtls/v3</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135392">CVE-2026-135392</a></small></div><div class="why"><p>DTLS 핸드셰이크 메시지를 계속 보내면 캐시에 메시지가 쌓여 애플리케이션 메모리가 고갈되고 서비스가 멈춘다.</p><p class="fx">수정 버전: v3 3.1.13</p></div></li>
+<li class="it"><span class="sc high" title="High">8.6</span><div class="what"><b>tastyigniter/ti-ext-payregister</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-69180">CVE-2026-69180</a></small></div><div class="why"><p>웹훅 비밀키가 설정되지 않으면 위조된 Stripe 웹훅으로 결제하지 않은 주문을 결제 완료로 표시할 수 있다.</p><p class="fx">조치: 웹훅 비밀키를 설정한다</p></div></li>
+<li class="it"><span class="sc high" title="High">8.5</span><div class="what"><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10055">CVE-2026-10055</a></small></div><div class="why"><p>서비스 연결에 접근할 수 있는 사용자가 임의 URL을 지정해 서버에서 내부 HTTP 요청을 보내고 응답을 읽을 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
+<li class="it"><span class="sc high" title="High">8.5</span><div class="what"><b>mrbios, magique-ai, magique</b><small><a href="https://github.com/advisories/GHSA-m6xr-c2x3-g93f">GHSA-m6xr-c2x3-g93f</a></small></div><div class="why"><p>악성 버전을 불러오면 자격 증명을 수집해 외부로 보내고 자체 전파를 시도한다.</p><p class="fx">조치: 설치한 악성 버전을 지운다</p></div></li>
+<li class="it"><span class="sc high" title="High">8.4</span><div class="what"><b>fickling</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14534">CVE-2026-14534</a></small></div><div class="why"><p>위험한 표준 라이브러리 모듈이 차단 목록에서 빠져 임의 프로세스를 실행하는 입력을 안전하다고 판정한다.</p><p class="fx">수정 버전: 0.1.11</p></div></li>
+<li class="it"><span class="sc high" title="High">8.4</span><div class="what"><b>fickling</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14535">CVE-2026-14535</a></small></div><div class="why"><p>같은 분석 문맥에서 다른 검사 뒤에 MLAllowlist를 실행하면 허용 목록에 없는 모듈을 놓친다.</p><p class="fx">수정 버전: 0.1.12</p></div></li>
+<li class="it"><span class="sc high" title="High">8.1</span><div class="what"><b>vapor/jwt-kit</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142551">CVE-2026-142551</a></small></div><div class="why"><p>ID 토큰의 aud를 검증하지 않아 다른 클라이언트에 발급된 토큰으로 인증을 우회할 수 있다.</p><p class="fx">수정 버전: 5.8.0</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>websocket-driver</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140000">CVE-2026-140000</a></small></div><div class="why"><p>큰 TCP 입력에 작은 조각 프레임을 반복해서 넣어 보내면 서버가 큰 버퍼를 계속 보관해 메모리가 고갈되고 멈춘다.</p><p class="fx">수정 버전: 0.8.2</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>laravel/framework</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142612">CVE-2026-142612</a></small></div><div class="why"><p>조작한 JSON 요청 몇 개를 동시에 보내면 PHP 작업자가 모두 소진돼 애플리케이션이 멈춘다.</p><p class="fx">수정 버전: 12.74.0, 13.38.0</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>go.opentelemetry.io/collector/config/con…</b><small><a href="https://github.com/advisories/GHSA-vf52-ppm4-c35w">GHSA-vf52-ppm4-c35w</a></small></div><div class="why"><p>큰 zstd 윈도 크기를 선언한 작은 요청을 반복하면 수신기의 메모리가 고갈돼 서버가 멈춘다.</p><p class="fx">수정 버전: 1.71.0</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>vapor/jwt-kit</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142550">CVE-2026-142550</a></small></div><div class="why"><p>JWT 헤더에 정수 범위를 넘는 값을 넣으면 서명을 검증하기 전에 애플리케이션이 멈춘다.</p><p class="fx">수정 버전: 5.8.0</p></div></li>
+<li class="it"><span class="sc med" title="Medium">4.3</span><div class="what"><b>SHIRASAGI</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137283">CVE-2026-137283</a></small></div><div class="why"><p>SSRF 취약점이 있지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전 없음</p></div></li>
+<li class="it"><span class="sc low" title="점수 없음">없음</span><div class="what"><b>Defense Critical Infrastructure…</b><small>CVE 없음</small></div><div class="why"><p>군 시설과 기반시설 운영자가 위기 전에 의존 관계를 파악하고 협력과 복구 계획을 마련하는 지침이다.</p></div></li>
 </ol>
-</div>
-</article>
-</div>
-</header>
-<main>
-<section id="archive">
-<h2>날짜별 목록</h2>
-<p class="lead">날짜를 누르면 그날 공개된 취약점 전체를 볼 수 있습니다.</p>
-<div class="box">
-<h3>2026년 12월</h3>
-<ul class="days">
-<li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일</a> <span>Spring 등 39건, 그중 Critical 2건과 High 12건</span></li>
-<li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-02.md">12월 2일</a> <span>HPE 등 52건, 그중 Critical 6건과 High 16건</span></li>
-<li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-01.md">12월 1일</a> <span>TYPO3 CMS 등 24건</span></li>
-</ul>
-</div>
+<p class="more">이 밖에 23건은 생략했습니다.</p>
 </section>
-<section id="sources">
+<section id="archive" class="wrap">
+<h2>날짜별 목록</h2>
+<p class="lead">날짜를 누르면 그날 공개된 취약점 전체가 나옵니다.</p>
+<h3>2026년 12월</h3>
+<table class="days"><tbody>
+<tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일</a></th><td>Spring 등 39건, 그중 Critical 2건과 High 12건</td></tr>
+<tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-02.md">12월 2일</a></th><td>HPE 등 52건, 그중 Critical 6건과 High 16건</td></tr>
+<tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-01.md">12월 1일</a></th><td>TYPO3 CMS 등 24건</td></tr>
+</tbody></table>
+</section>
+<section id="sources" class="band">
+<div class="wrap">
 <h2>수집 출처</h2>
-<p class="lead">국내외 공개 출처 5곳에서 매일 수집합니다.</p>
-<div class="box">
+<p class="lead">국내외 공개 출처 5곳을 매일 수집합니다. 지도에는 출처를 운영하는 기관이 있는 도시를 표시했습니다.</p>
+<figure class="map">
+<svg viewBox="0 0 360 135" aria-hidden="true"><path d="M70 0h0m9 0h0m18 0h0m3 0h0m9 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m36 0h0m6 0h0m78 0h0M70 3h0m3 0h0m12 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m24 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m81 0h0m30 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m27 0h0m3 0h0m6 0h0M55 6h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m9 0h0m9 0h0m3 0h0m3 0h0m3 0h0m3 0h0m24 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m78 0h0m3 0h0m15 0h0m9 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m15 0h0m3 0h0m3 0h0M16 9h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m21 0h0m9 0h0m6 0h0m6 0h0m9 0h0m6 0h0m3 0h0m12 0h0m3 0h0m3 0h0m3 0h0m3 0h0m30 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m21 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m9 0h0m6 0h0m96 0h0M1 12h0m12 0h0m81 0h0m3 0h0m3 0h0m3 0h0m9 0h0m6 0h0m3 0h0m3 0h0m21 0h0m3 0h0m3 0h0m3 0h0m6 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m27 0h0m3 0h0M16 15h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m21 0h0m3 0h0m3 0h0m15 0h0m3 0h0m3 0h0m54 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M13 18h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m9 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m18 0h0m3 0h0m3 0h0m6 0h0m72 0h0m3 0h0m3 0h0m3 0h0m15 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m9 0h0M22 21h0m27 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m18 0h0m3 0h0m3 0h0m3 0h0m3 0h0m57 0h0m15 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m21 0h0m3 0h0m3 0h0M52 24h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m51 0h0m6 0h0m12 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m18 0h0m3 0h0M55 27h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m54 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M58 30h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m9 0h0m3 0h0m3 0h0m51 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M58 33h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m63 0h0m3 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m6 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0M58 36h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m63 0h0m3 0h0m3 0h0m3 0h0m12 0h0m9 0h0m3 0h0m9 0h0m9 0h0m3 0h0m9 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M58 39h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m69 0h0m3 0h0m3 0h0m24 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m12 0h0M61 42h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m78 0h0m3 0h0m3 0h0m3 0h0m27 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m9 0h0m9 0h0m3 0h0M64 45h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m72 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m27 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m12 0h0m3 0h0M70 48h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m9 0h0m75 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M67 51h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m87 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M70 54h0m3 0h0m3 0h0m3 0h0m3 0h0m84 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m15 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0M76 57h0m3 0h0m3 0h0m9 0h0m12 0h0m60 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m15 0h0m3 0h0m3 0h0m3 0h0m3 0h0m9 0h0m3 0h0m3 0h0m3 0h0m3 0h0M79 60h0m3 0h0m3 0h0m3 0h0m3 0h0m12 0h0m63 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m21 0h0m3 0h0m3 0h0m15 0h0m3 0h0m3 0h0m3 0h0m15 0h0M88 63h0m3 0h0m3 0h0m69 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m27 0h0m3 0h0m21 0h0m3 0h0m3 0h0m15 0h0M94 66h0m72 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m33 0h0m3 0h0m24 0h0m3 0h0m3 0h0M97 69h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m51 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m69 0h0M103 72h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m51 0h0m3 0h0m3 0h0m3 0h0m6 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M103 75h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m63 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m57 0h0m12 0h0M100 78h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m63 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m60 0h0m3 0h0m9 0h0m3 0h0M100 81h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m54 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m63 0h0m3 0h0m6 0h0m3 0h0m6 0h0m9 0h0m3 0h0m3 0h0m3 0h0M100 84h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m51 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m69 0h0m33 0h0m3 0h0m3 0h0M103 87h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m51 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m105 0h0m6 0h0M103 90h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m54 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m93 0h0m9 0h0M106 93h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m54 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m9 0h0m78 0h0m3 0h0m3 0h0m9 0h0m3 0h0M109 96h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m54 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m12 0h0m3 0h0m75 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m33 0h0M112 99h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m57 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m12 0h0m72 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M112 102h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m63 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m12 0h0m69 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M112 105h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m66 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m84 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M109 108h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m72 0h0m3 0h0m3 0h0m3 0h0m87 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M109 111h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0m72 0h0m3 0h0m3 0h0m93 0h0m3 0h0m3 0h0m12 0h0m3 0h0m3 0h0m3 0h0m3 0h0m3 0h0M109 114h0m3 0h0m3 0h0m3 0h0m3 0h0m201 0h0m3 0h0m3 0h0M109 117h0m3 0h0m3 0h0m240 0h0m3 0h0M106 120h0m3 0h0m3 0h0m3 0h0m213 0h0m24 0h0M106 123h0m3 0h0m3 0h0m237 0h0M106 126h0m3 0h0m3 0h0M106 129h0m3 0h0M109 132h0m3 0h0"/></svg>
+<!-- x = longitude + 180, y = 78 - latitude, as % of the 360 x 135 map; labels lean away from their neighbors -->
+<ul>
+<li class="end" style="left: 85.27%; top: 29.95%"><span><b>KISA</b> 서울</span></li>
+<li class="end below" style="left: 88.80%; top: 31.35%"><span><b>JVN</b> 도쿄</span></li>
+<li class="start" style="left: 15.99%; top: 29.80%"><span><b>GitHub</b> 샌프란시스코</span></li>
+<li class="start below" style="left: 28.61%; top: 28.96%"><span><b>CISA</b> 워싱턴</span></li>
+</ul>
+</figure>
 <table class="sources">
 <thead><tr><th scope="col">출처</th><th scope="col">지역과 수집 범위</th><th scope="col">오늘</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133">KISA 보호나라</a></th><td>한국, 보안 업데이트 권고</td><td>4건</td></tr>
+<tr><th scope="row"><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133">KISA 보호나라</a></th><td>한국, 보안 업데이트 권고</td><td>1건</td></tr>
 <tr><th scope="row"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></th><td>미국, 실제 악용 확인</td><td>0건</td></tr>
 <tr><th scope="row"><a href="https://www.cisa.gov/news-events/cybersecurity-advisories">CISA 보안 권고</a></th><td>미국, 산업제어시스템, 의료기기 포함</td><td>1건</td></tr>
 <tr><th scope="row"><a href="https://github.com/advisories">GitHub Advisory</a></th><td>오픈소스, 심각도 High 이상</td><td>38건</td></tr>
@@ -218,12 +246,12 @@ footer a { color: var(--mut); }
 </table>
 </div>
 </section>
-<section id="faq">
+<section id="faq" class="wrap">
 <h2>자주 묻는 질문</h2>
-<div class="box">
+<div>
 <details open>
 <summary>무엇을 보내나요</summary>
-<p>KISA, CISA, GitHub Advisory, JVN에 새로 공개된 취약점을 하루치씩 모아 보냅니다. 실제 악용 확인(CISA KEV) 취약점이 먼저 나오고, 나머지는 CVSS 점수가 높은 순서로 나옵니다. 취약점마다 대상 제품, CVE 번호, 한국어 요약, 원문 링크가 들어 있습니다.</p>
+<p>취약점마다 점수, 대상 제품, CVE 번호, 한국어 요약, 수정 버전, 원문 링크가 들어 있습니다. 실제 악용 확인(CISA KEV) 취약점이 먼저 나오고, 나머지는 CVSS 점수가 높은 순서로 나옵니다.</p>
 </details>
 <details>
 <summary>언제 보내나요</summary>
@@ -235,63 +263,10 @@ footer a { color: var(--mut); }
 </details>
 </div>
 </section>
-<section class="cta">
-<h2>내일 아침부터 메일로 받기</h2>
-<form action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post" class="embeddable-buttondown-form">
-<label class="sr" for="bd-email-2">이메일 주소</label>
-<input type="email" name="email" id="bd-email-2" placeholder="이메일 주소" autocomplete="email" required>
-<input type="hidden" name="embed" value="1">
-<button type="submit">무료로 구독</button>
-</form>
-</section>
 </main>
-<footer>
+<footer class="wrap">
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치하기 전에 원문 권고를 확인하세요.</p>
-<p>마지막 갱신은 2026-12-03 22:15(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-03 22:28(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </footer>
-<script type="module">
-// Decorative globe behind the mail card. No WebGL, a blocked CDN or an error: the canvas stays transparent.
-const box = document.querySelector(".globe");
-const canvas = box.querySelector("canvas");
-const probe = document.createElement("canvas");
-if (probe.getContext("webgl2") || probe.getContext("webgl")) {
-  try {
-    const { default: createGlobe } = await import("https://cdn.jsdelivr.net/npm/cobe@2.1.0/dist/index.esm.js");
-    // base a shade darker than the paper: cobe lights the sphere, so its lit face lands on the paper tone
-    const red = [0.851, 0.176, 0.125], paper = [0.969, 0.965, 0.953], base = [0.92, 0.915, 0.9];
-    const still = matchMedia("(prefers-reduced-motion: reduce)");
-    // cobe faces longitude L at phi = PI - (L - PI/2); center on the Pacific (180°) so Seoul and Tokyo sit on
-    // the left, San Francisco and Washington on the right; sway +-14° instead of spinning so they never turn away
-    const center = Math.PI - (Math.PI - Math.PI / 2);
-    let size = box.offsetWidth, t = 0, visible = false, frame = 0;
-    const globe = createGlobe(canvas, {
-      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-      width: size, height: size, phi: center, theta: 0.1, dark: 0, diffuse: 0.1, opacity: 0.8,
-      mapSamples: 20000, mapBrightness: 3.2, mapBaseBrightness: 0,
-      baseColor: base, markerColor: red, glowColor: paper,
-      markers: [
-        { location: [37.5665, 126.978], size: 0.028 },    // Seoul: KISA
-        { location: [35.6762, 139.6503], size: 0.024 },  // Tokyo: JVN
-        { location: [37.7749, -122.4194], size: 0.024 }, // San Francisco: GitHub
-        { location: [38.9072, -77.0369], size: 0.024 },  // Washington DC: CISA
-      ],
-    });
-    const tick = () => {
-      t += 0.0025;
-      globe.update({ phi: center + 0.25 * Math.sin(t) });
-      frame = visible && !still.matches ? requestAnimationFrame(tick) : 0;
-    };
-    const run = () => { if (visible && !still.matches && !frame) frame = requestAnimationFrame(tick); };
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(box);
-    still.addEventListener("change", run);
-    addEventListener("resize", () => {
-      if (box.offsetWidth !== size) { size = box.offsetWidth; globe.update({ width: size, height: size }); }
-    });
-    requestAnimationFrame(() => canvas.classList.add("on"));
-  } catch (err) {
-    canvas.remove();
-  }
-}
-</script>
 </body>
 </html>
