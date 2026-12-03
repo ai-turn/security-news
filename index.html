@@ -74,9 +74,10 @@ button:hover { background: #333; }
 
 /* the globe sits behind the hero text, the mail card covering its lower half; absolutely placed, so it never shifts layout */
 .stage { max-width: 700px; margin: 40px auto 0; }
-.globe { position: absolute; left: 50%; top: 60px; width: 1100px; aspect-ratio: 1; transform: translateX(-50%); pointer-events: none; }
-.globe canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
-.globe canvas.on { opacity: 1; }
+/* background texture, not a feature: big, faded and slightly blurred so the eye stays on the words */
+.globe { position: absolute; left: 50%; top: -20px; width: 1430px; aspect-ratio: 1; transform: translateX(-50%); pointer-events: none; }
+.globe canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; filter: blur(1.5px); }
+.globe canvas.on { opacity: .5; }
 .shot { position: relative; z-index: 1; border: 1px solid var(--line); border-bottom: 0; border-radius: 16px 16px 0 0; background: var(--card); box-shadow: var(--shadow); overflow: hidden; text-align: left; }
 .mailbar { display: flex; gap: 12px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line2); }
 .av { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--fg); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
@@ -131,7 +132,7 @@ footer p { margin: 0 0 6px; }
 footer a { color: var(--mut); }
 
 @media (max-width: 720px) {
-  .globe { width: 900px; top: 90px; }
+  .globe { width: 1170px; top: 25px; }
 }
 @media (max-width: 560px) {
   nav { padding: 14px 16px; font-size: 13.5px; }
@@ -142,7 +143,7 @@ footer a { color: var(--mut); }
   form { flex-direction: column; }
   input[type=email] { flex: none; }
   .stage { margin-top: 64px; }
-  .globe { width: 600px; top: 250px; }
+  .globe { width: 780px; top: 285px; } /* sphere starts below the note line */
   .hero::after { top: 60px; width: 480px; height: 400px; }
   .mailbar { padding: 12px 16px; }
   .mailbody { padding: 16px 16px 6px; }
@@ -183,9 +184,9 @@ footer a { color: var(--mut); }
 <h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일 취약점 목록</a></h2>
 <p class="m">새 취약점 41건 · Critical 2 · High 14</p>
 <ol class="items">
-<li class="it"><span class="sc crit" title="Critical">9.4</span><div><b>Spring</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a></small><p>경로 이탈과 주요 기능 인증 누락, 고정 자격 증명 사용. 제품과 사용 중인 버전에 맞는 수정 버전으로 업데이트.</p></div></li>
-<li class="it"><span class="sc crit" title="Critical">9.1</span><div><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small><p>미완료 세션을 재개해 클라이언트 인증서 검증 우회 가능. v3는 3.1.14, v4는 4.0.0-rc.6으로 업데이트, v2는 수정 버전 미공개.</p></div></li>
-<li class="it"><span class="sc high" title="High">8.8</span><div><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small><p>악성 웹페이지에서 WebSocket 출처 검증을 우회해 터미널 명령 실행 가능. 1.73.0으로 업데이트.</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.4</span><div><b>Spring</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a></small><p>경로 탐색과 인증 누락, 고정 인증정보 사용 취약점 발생. 제품별로 4.1.3 등 수정 버전으로 업데이트.</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.1</span><div><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small><p>미완료 세션을 재개해 클라이언트 인증 우회 가능. v3는 3.1.14, v4는 4.0.0-rc.6으로 업데이트, v2 수정 버전 미공개.</p></div></li>
+<li class="it"><span class="sc high" title="High">8.8</span><div><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small><p>악성 웹페이지가 WebSocket에 연결해 터미널 명령 실행 가능. 1.73.0으로 업데이트.</p></div></li>
 </ol>
 </div>
 </article>
@@ -248,7 +249,7 @@ footer a { color: var(--mut); }
 </main>
 <footer>
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치하기 전에 원문 권고를 확인하세요.</p>
-<p>마지막 갱신: 2026-12-03 20:45 KST · <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a></p>
+<p>마지막 갱신: 2026-12-03 20:55 KST · <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a></p>
 </footer>
 <script type="module">
 // Decorative globe behind the mail card. No WebGL, a blocked CDN or an error: the canvas stays transparent.
@@ -271,10 +272,10 @@ if (probe.getContext("webgl2") || probe.getContext("webgl")) {
       mapSamples: 20000, mapBrightness: 3.2, mapBaseBrightness: 0,
       baseColor: base, markerColor: red, glowColor: paper,
       markers: [
-        { location: [37.5665, 126.978], size: 0.04 },    // Seoul: KISA
-        { location: [35.6762, 139.6503], size: 0.035 },  // Tokyo: JVN
-        { location: [37.7749, -122.4194], size: 0.035 }, // San Francisco: GitHub
-        { location: [38.9072, -77.0369], size: 0.035 },  // Washington DC: CISA
+        { location: [37.5665, 126.978], size: 0.028 },    // Seoul: KISA
+        { location: [35.6762, 139.6503], size: 0.024 },  // Tokyo: JVN
+        { location: [37.7749, -122.4194], size: 0.024 }, // San Francisco: GitHub
+        { location: [38.9072, -77.0369], size: 0.024 },  // Washington DC: CISA
       ],
     });
     const tick = () => {
