@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>보안 취약점 소식</title>
+<meta name="description" content="국내외 공개 취약점을 매일 아침 한국어로 정리합니다.">
+<link rel="canonical" href="https://ai-turn.github.io/security-news/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://ai-turn.github.io/security-news/">
+<meta property="og:title" content="보안 취약점 소식">
+<meta property="og:description" content="국내외 공개 취약점을 매일 아침 한국어로 정리합니다.">
+<meta property="og:image" content="https://ai-turn.github.io/security-news/assets/banner.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="보안 취약점 소식: 국내외 공개 취약점을 매일 아침 한국어로 정리합니다">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --bg: #fff; --soft: #f6f8fa; --card: #fff; --line: #d0d7de; --text: #1f2328; --muted: #57606a;
+  --link: #0969da; --btn: #1f6feb; --btn-text: #fff;
+  --c: #cf222e; --h: #e16f24; --m: #d4a72c; --n: #afb8c1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --soft: #161b22; --card: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e;
+    --link: #4493f8; --btn: #1f6feb; --n: #6e7681;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+header { background: var(--soft); border-bottom: 1px solid var(--line); padding: 48px 0 32px; }
+.repo { font: 14px Consolas, "SF Mono", Menlo, monospace; color: var(--muted); }
+h1 { margin: 8px 0 4px; font-size: 36px; line-height: 1.25; font-weight: 800; letter-spacing: -0.5px; }
+.tagline { margin: 0 0 24px; color: var(--muted); font-size: 18px; }
+form { display: flex; gap: 8px; max-width: 480px; }
+input[type=email] {
+  flex: 1; min-width: 0; padding: 10px 12px; font: inherit; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+}
+button {
+  padding: 10px 18px; font: inherit; font-weight: 600; color: var(--btn-text); background: var(--btn);
+  border: 0; border-radius: 6px; cursor: pointer; white-space: nowrap;
+}
+button:hover { filter: brightness(1.08); }
+.note { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+main { padding: 8px 0 24px; }
+h2 { margin: 40px 0 8px; font-size: 22px; }
+h3 { margin: 24px 0 8px; font-size: 16px; }
+.meta, .lead { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.card .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 14px; }
+.card h3 { margin: 6px 0 2px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.score { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; background: var(--n); }
+.dot.c { background: var(--c); } .dot.h { background: var(--h); } .dot.m { background: var(--m); }
+.id { font-family: Consolas, "SF Mono", Menlo, monospace; white-space: nowrap; }
+.src { margin-left: auto; white-space: nowrap; }
+.days, .sources { list-style: none; margin: 0; padding: 0; }
+.days li, .sources li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.days li:last-child, .sources li:last-child { border-bottom: 0; }
+.days a { display: inline-block; min-width: 4.5em; font-weight: 600; }
+.days span, .sources span { color: var(--muted); font-size: 15px; }
+.sources a { font-weight: 600; margin-right: 6px; }
+footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 14px; }
+footer p { margin: 0 0 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 480px) {
+  header { padding: 32px 0 24px; }
+  h1 { font-size: 28px; }
+  .tagline { font-size: 16px; }
+  .src { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="repo" href="https://github.com/ai-turn/security-news">ai-turn / security-news</a>
+<h1>보안 취약점 소식</h1>
+<p class="tagline">국내외 공개 취약점을 매일 아침 한국어로 정리합니다.</p>
+<form id="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post" class="embeddable-buttondown-form">
+<label class="sr" for="bd-email">이메일 주소</label>
+<input type="email" name="email" id="bd-email" placeholder="이메일 주소" autocomplete="email" required>
+<input type="hidden" name="embed" value="1">
+<button type="submit">구독하기</button>
+</form>
+<p class="note">하루 한 통, 새 취약점이 있는 날에만 보냅니다.</p>
+</div>
+</header>
+<main class="wrap">
+<h2>최근 취약점 목록</h2>
+<p class="lead">실제 악용이 확인된 취약점(CISA KEV)이 먼저 나오고, 나머지는 CVSS 점수가 높은 순서로 나옵니다.</p>
+<p class="meta">12월 3일 새 취약점 41건 중 5건 · <a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">전체 목록</a></p>
+<ol class="cards">
+<li class="card">
+<div class="row"><span class="score" title="Critical"><i class="dot c"></i>9.4</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a></span><a class="src" href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72341">KISA ↗</a></div>
+<h3>Spring</h3>
+<p>경로 이탈, 중요 기능 인증 누락과 고정 인증정보 사용 취약점. 제품과 버전별 수정 버전으로 업데이트.</p>
+</li>
+<li class="card">
+<div class="row"><span class="score" title="Critical"><i class="dot c"></i>9.1</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></span><a class="src" href="https://github.com/advisories/GHSA-hhpj-h56m-9f2p">GitHub Advisory ↗</a></div>
+<h3>github.com/pion/dtls/v2</h3>
+<p>미완료 세션을 재개하면 클라이언트 인증서 검증 우회 가능. v3는 3.1.14, v4는 4.0.0-rc.6으로 업데이트, v2 수정 버전 미공개.</p>
+</li>
+<li class="card">
+<div class="row"><span class="score" title="High"><i class="dot h"></i>8.8</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></span><a class="src" href="https://github.com/advisories/GHSA-78g8-vm3p-97c6">GitHub Advisory ↗</a></div>
+<h3>@theia/core</h3>
+<p>악성 웹페이지에서 WebSocket 출처 검증을 우회해 터미널 명령 실행 가능. 1.73.0으로 업데이트.</p>
+</li>
+<li class="card">
+<div class="row"><span class="score" title="High"><i class="dot h"></i>8.7</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135392">CVE-2026-135392</a></span><a class="src" href="https://github.com/advisories/GHSA-jm57-r6vj-mwg9">GitHub Advisory ↗</a></div>
+<h3>github.com/pion/dtls/v3</h3>
+<p>DTLS 핸드셰이크 메시지가 무제한으로 쌓여 메모리 고갈 가능. v3는 3.1.13으로 업데이트, v2 수정 버전 미공개.</p>
+</li>
+<li class="card">
+<div class="row"><span class="score" title="High"><i class="dot h"></i>8.6</span><span class="id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-69180">CVE-2026-69180</a></span><a class="src" href="https://github.com/advisories/GHSA-v7c9-gjc9-fv7g">GitHub Advisory ↗</a></div>
+<h3>tastyigniter/ti-ext-payregister</h3>
+<p>웹훅 비밀키가 없으면 위조 요청으로 미결제 주문을 결제 완료로 변경 가능. 웹훅 비밀키 설정.</p>
+</li>
+</ol>
+<h2>날짜별 목록</h2>
+<h3>2026년 12월</h3>
+<ul class="days">
+<li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일</a> <span>Spring 등 41건 · <i class="dot c"></i>Critical 2 · <i class="dot h"></i>High 14</span></li>
+<li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-02.md">12월 2일</a> <span>HPE 등 52건 · <i class="dot c"></i>Critical 6 · <i class="dot h"></i>High 16</span></li>
+<li><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-01.md">12월 1일</a> <span>TYPO3 CMS 등 24건</span></li>
+</ul>
+<h2>수집 출처</h2>
+<ul class="sources">
+<li><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133">KISA 보호나라</a> <span>한국 · 보안 업데이트 권고 · 오늘 4건</span></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> <span>미국 · 실제 악용 확인 · 오늘 0건</span></li>
+<li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories">CISA 보안 권고</a> <span>미국 · 산업제어시스템, 의료기기 포함 · 오늘 1건</span></li>
+<li><a href="https://github.com/advisories">GitHub Advisory</a> <span>오픈소스 · 심각도 High 이상 · 오늘 38건</span></li>
+<li><a href="https://jvndb.jvn.jp/index.html">JVN iPedia</a> <span>일본 · 일본 제품 중심 · 오늘 4건</span></li>
+</ul>
+</main>
+<footer>
+<div class="wrap">
+<p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치하기 전에 원문 권고를 확인하세요.</p>
+<p>마지막 갱신: 2026-12-03 19:46 KST · <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a></p>
+</div>
+</footer>
+</body>
+</html>
