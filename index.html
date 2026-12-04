@@ -200,33 +200,39 @@ footer a { color: var(--mut); }
 </div>
 <main>
 <section id="today" class="wrap">
-<h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일 취약점 목록</a></h2>
-<p class="m">새 취약점 39건, 그중 Critical 2건과 High 12건</p>
+<h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-04.md">12월 4일 취약점 목록</a></h2>
+<p class="m">새 취약점 22건, 그중 Critical 4건과 High 13건</p>
 <ol class="items">
-<li class="it"><span class="sc crit" title="Critical">9.4</span><div class="what"><b>Spring</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59367">CVE-2026-59367</a> 외 2건</small></div><div class="why"><p>제품 2개에서 취약점 3건이 나왔고, 그중 하나는 중요 기능에서 인증을 확인하지 않지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: Spring Boot 4.1.3, Enterprise 4.1.2.1, 4.0.10 <a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=72341">외 11개</a></p></div></li>
-<li class="it"><span class="sc crit" title="Critical">9.1</span><div class="what"><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135389">CVE-2026-135389</a></small></div><div class="why"><p>클라이언트 인증 전에 저장된 미완료 세션을 재개하면 인증서 검사를 우회한다.</p><p class="fx">수정 버전: v3 3.1.14, v4 4.0.0-rc.6</p></div></li>
-<li class="it"><span class="sc high" title="High">8.8</span><div class="what"><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10054">CVE-2026-10054</a></small></div><div class="why"><p>사용자가 악성 웹페이지를 열면 검증이 허술한 WebSocket 연결로 터미널 명령을 실행하고 결과를 읽을 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
-<li class="it"><span class="sc high" title="High">8.7</span><div class="what"><b>pion/dtls/v3</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135392">CVE-2026-135392</a></small></div><div class="why"><p>DTLS 핸드셰이크 메시지가 제한 없이 캐시에 쌓여 애플리케이션 메모리를 고갈시킬 수 있다.</p><p class="fx">수정 버전: v3 3.1.13</p></div></li>
-<li class="it"><span class="sc high" title="High">8.6</span><div class="what"><b>tastyigniter/ti-ext-payregister</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-69180">CVE-2026-69180</a></small></div><div class="why"><p>웹훅 비밀키를 설정하지 않으면 위조된 결제 알림으로 실제 결제 없이 주문을 결제 완료로 바꿀 수 있다.</p><p class="fx">조치: 웹훅 비밀키를 설정한다</p></div></li>
-<li class="it"><span class="sc high" title="High">8.5</span><div class="what"><b>@theia/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10055">CVE-2026-10055</a></small></div><div class="why"><p>서비스 연결에 접근할 수 있는 사용자가 임의 URL을 지정해 서버에서 내부 주소로 요청하고 응답을 읽을 수 있다.</p><p class="fx">수정 버전: 1.73.0</p></div></li>
-<li class="it"><span class="sc high" title="High">8.5</span><div class="what"><b>mrbios, magique-ai, magique</b><small><a href="https://github.com/advisories/GHSA-m6xr-c2x3-g93f">GHSA-m6xr-c2x3-g93f</a></small></div><div class="why"><p>악성 버전을 불러오면 자바스크립트가 인증 정보를 수집해 외부로 보내고 자체 전파를 시도한다.</p><p class="fx">수정 버전 없음</p></div></li>
-<li class="it"><span class="sc high" title="High">8.4</span><div class="what"><b>fickling</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14534">CVE-2026-14534</a></small></div><div class="why"><p>안전성 검사가 일부 위험한 표준 라이브러리 가져오기를 놓쳐 임의 프로세스를 실행하는 코드도 안전하다고 판정한다.</p><p class="fx">수정 버전: 0.1.11</p></div></li>
-<li class="it"><span class="sc high" title="High">8.4</span><div class="what"><b>fickling</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-14535">CVE-2026-14535</a></small></div><div class="why"><p>같은 분석 문맥에서 다른 검사 뒤에 MLAllowlist를 실행하면 허용 목록에 없는 가져오기를 놓친다.</p><p class="fx">수정 버전: 0.1.12</p></div></li>
-<li class="it"><span class="sc high" title="High">8.1</span><div class="what"><b>vapor/jwt-kit</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142551">CVE-2026-142551</a></small></div><div class="why"><p>ID 토큰의 aud를 확인하지 않아 다른 클라이언트에 발급된 토큰을 유효한 로그인 토큰으로 받아들인다.</p><p class="fx">수정 버전: 5.8.0</p></div></li>
-<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>websocket-driver</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140000">CVE-2026-140000</a></small></div><div class="why"><p>큰 TCP 입력에 작은 조각 프레임을 넣어 보내면 서버가 큰 버퍼를 오래 보관해 메모리가 고갈되고 멈출 수 있다.</p><p class="fx">수정 버전: 0.8.2</p></div></li>
-<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>laravel/framework</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142612">CVE-2026-142612</a></small></div><div class="why"><p>조작된 JSON 요청 몇 개로 CPU와 메모리를 소모해 PHP 작업자를 모두 점유하고 애플리케이션을 멈출 수 있다.</p><p class="fx">수정 버전: 13.38.0, 12.74.0</p></div></li>
-<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>go.opentelemetry.io/collector/config/con…</b><small><a href="https://github.com/advisories/GHSA-vf52-ppm4-c35w">GHSA-vf52-ppm4-c35w</a></small></div><div class="why"><p>작은 zstd 압축 요청을 반복하면 디코더가 큰 메모리를 할당해 수집기가 멈출 수 있으며 gRPC는 인증 전에도 요청을 받는다.</p><p class="fx">수정 버전: 1.71.0</p></div></li>
-<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>vapor/jwt-kit</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142550">CVE-2026-142550</a></small></div><div class="why"><p>매우 큰 정수가 든 JWT 헤더를 서명 검증 전에 읽다가 정수 변환 오류로 애플리케이션이 멈춘다.</p><p class="fx">수정 버전: 5.8.0</p></div></li>
-<li class="it"><span class="sc med" title="Medium">4.3</span><div class="what"><b>SHIRASAGI</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137283">CVE-2026-137283</a></small></div><div class="why"><p>SSRF 취약점이 있지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전 없음</p></div></li>
-<li class="it"><span class="sc low" title="점수 없음">없음</span><div class="what"><b>Defense Critical Infrastructure…</b><small>CVE 없음</small></div><div class="why"><p>군 시설과 기반시설 운영기관이 위기 전에 협력하고 복원력을 높이도록 5단계 준비 체계를 안내한다.</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>Acronis Backup</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887">CVE-2026-87887</a></small></div><div class="why"><p>cPanel &amp; WHM 플러그인과 Plesk 확장 기능에서 권한을 잘못 확인해 민감한 정보가 노출된다.</p><p class="fx">조치: 완화 조치를 사용할 수 없으면 제품 사용을 중단한다</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.8</span><div class="what"><b>IBM</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119106">CVE-2026-119106</a> 외 10건</small></div><div class="why"><p>제품 2개에서 취약점 11건이 나왔고, 명령어 삽입과 인증 우회 취약점이 포함됐으나 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: AIX 7.2.5 SP14, 7.3.4 SP03, VIOS 4.1.2.30</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.6</span><div class="what"><b>getfider/fider</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-65840">CVE-2026-65840</a></small></div><div class="why"><p>멀티 테넌트 모드에서 한 테넌트의 이메일 인증키가 다른 테넌트의 같은 이메일 계정에도 통하므로 계정을 탈취할 수 있다.</p><p class="fx">수정 버전: 0.36.0</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.5</span><div class="what"><b>Veeam</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073">CVE-2026-58073</a> 외 2건</small></div><div class="why"><p>제품 2개에서 취약점 3건이 나왔고, 인증 우회와 경로 탐색 취약점이 포함됐으나 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: Veeam Service Provider Console 9.3.0.35057, Veeam Backup &amp; Replication 13.1.2.57</p></div></li>
+<li class="it"><span class="sc crit" title="Critical">9.3</span><div class="what"><b>Django</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132092">CVE-2026-132092</a> 외 2건</small></div><div class="why"><p>제품 1개에서 취약점 3건이 나왔고, SQL 삽입과 파일 경로 외부 제어 취약점이 포함됐으나 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: 5.2.20, 6.0.11, 6.1.4</p></div></li>
+<li class="it"><span class="sc high" title="High">8.8</span><div class="what"><b>TeamViewer</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125688">CVE-2026-125688</a> 외 1건</small></div><div class="why"><p>제품 2개에서 범위를 벗어난 메모리 쓰기 취약점 2건이 나왔으나 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전: 13.2.36232, 13.2.154020, 13.2.154021 <a href="https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&amp;bbsId=B0000133&amp;searchWrd=&amp;menuNo=205020&amp;pageIndex=1&amp;categoryCode=&amp;nttId=73302">외 3개</a></p></div></li>
+<li class="it"><span class="sc high" title="High">8.8</span><div class="what"><b>silverstripe/userforms</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88991">CVE-2026-88991</a></small></div><div class="why"><p>폼을 편집할 수 있는 CMS 작성자가 이메일 제목에 템플릿 코드를 넣으면 폼 제출 시 서버에서 코드가 실행된다.</p><p class="fx">수정 버전: 6.4.10, 7.1.4</p></div></li>
+<li class="it"><span class="sc high" title="High">8.6</span><div class="what"><b>clidey/whodb/core</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142651">CVE-2026-142651</a></small></div><div class="why"><p>로그인 없이 조작한 프로필 설정과 외부 MySQL 서버를 이용해 호스트에서 읽을 수 있는 파일을 빼낼 수 있다.</p><p class="fx">수정 버전: 0.0.0-20260929145727-cf6828f1a57f</p></div></li>
+<li class="it"><span class="sc high" title="High">8.3</span><div class="what"><b>cross-spawn</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137198">CVE-2026-137198</a></small></div><div class="why"><p>Windows에서 따옴표 앞이나 인자 끝에 백슬래시가 두 개 이상 있으면 명령 인자가 나뉘거나 다음 인자가 사라진다.</p><p class="fx">수정 버전: 6.0.7, 7.1.0</p></div></li>
+<li class="it"><span class="sc high" title="High">7.7</span><div class="what"><b>agenta</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142652">CVE-2026-142652</a></small></div><div class="why"><p>로그인한 사용자가 추적 검색어에 SQL을 넣어 다른 테넌트를 포함한 모든 프로젝트의 추적 데이터를 읽을 수 있다.</p><p class="fx">수정 버전: 0.122.5</p></div></li>
+<li class="it"><span class="sc high" title="High">7.6</span><div class="what"><b>dompurify</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144292">CVE-2026-144292</a></small></div><div class="why"><p>SAFE_FOR_TEMPLATES 설정에서도 중첩된 폼을 다시 파싱하면 템플릿 표현식이 되살아나고 템플릿 엔진에서 임의 JavaScript가 실행된다.</p><p class="fx">수정 버전: 3.5.0</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>laravel/framework</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142610">CVE-2026-142610</a></small></div><div class="why"><p>범위를 제한하지 않은 숫자 필드에 극단적인 지수를 넣으면 검증 과정에서 CPU와 메모리를 과도하게 쓴다.</p><p class="fx">수정 버전: 12.74.0, 13.44.1</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>mongoose</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142596">CVE-2026-142596</a></small></div><div class="why"><p>sanitizeProjection을 켜도 조작한 필드 선택값에 비밀번호 해시처럼 select: false로 숨긴 필드가 반환된다.</p><p class="fx">수정 버전: 8.24.10, 9.12.2</p></div></li>
+<li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>rack</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142592">CVE-2026-142592</a></small></div><div class="why"><p>multipart 요청에 알 수 없는 charset을 수천 개 넣으면 매번 라이브러리 경로를 검색해 CPU를 소모한다.</p><p class="fx">수정 버전: 3.1.24, 3.2.9</p></div></li>
+<li class="it"><span class="sc high" title="High">7.4</span><div class="what"><b>pion/dtls/v2</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135390">CVE-2026-135390</a></small></div><div class="why"><p>클라이언트와 서버 연결이 세션 저장소를 공유하면 이전에 접속한 악성 서버가 세션을 재사용해 리스너 인증을 우회할 수 있다.</p><p class="fx">수정 버전: v3 3.1.14, v4 4.0.0-rc.6</p></div></li>
+<li class="it"><span class="sc high" title="High">7.2</span><div class="what"><b>symbiote/silverstripe-advancedworkflow</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88990">CVE-2026-88990</a></small></div><div class="why"><p>워크플로를 편집할 수 있는 CMS 사용자가 Notify Users 이메일 템플릿에 코드를 넣으면 동작이 실행될 때 서버에서 코드가 실행된다.</p><p class="fx">수정 버전: 6.4.6, 7.2.4</p></div></li>
+<li class="it"><span class="sc high" title="High">7.1</span><div class="what"><b>Samsung/CredSweeper</b><small><a href="https://github.com/advisories/GHSA-q5pw-pp6j-mvfc">GHSA-q5pw-pp6j-mvfc</a></small></div><div class="why"><p>GitHub Action 입력에 악성 로그 설정 인자를 넣으면 실행 환경에서 임의 명령이 실행된다.</p><p class="fx">수정 버전: 1.17.0</p></div></li>
+<li class="it"><span class="sc med" title="Medium">6.4</span><div class="what"><b>Hitachi Disk Array Systems</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34869">CVE-2026-34869</a></small></div><div class="why"><p>로그 파일에 정보가 평문으로 저장되지만 디스크 배열에 저장된 데이터는 유출되지 않는다.</p><p class="fx">수정 버전 없음</p></div></li>
+<li class="it"><span class="sc med" title="Medium">5.3</span><div class="what"><b>Hitachi Disk Array Systems</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34870">CVE-2026-34870</a></small></div><div class="why"><p>서비스 거부 취약점이 있지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전 없음</p></div></li>
+<li class="it"><span class="sc med" title="Medium">5.3</span><div class="what"><b>Hitachi Disk Array Systems</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41531">CVE-2026-41531</a></small></div><div class="why"><p>무결성 검사값을 제대로 검증하지 않는 취약점이 있지만 디스크 배열에 저장된 데이터가 유출될 위험은 없다.</p><p class="fx">수정 버전 없음</p></div></li>
+<li class="it"><span class="sc med" title="Medium">5.2</span><div class="what"><b>Hitachi Disk Array Systems</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-7377">CVE-2025-7377</a></small></div><div class="why"><p>세션 토큰 저장에 관한 취약점이 있지만 세부 내용은 공개되지 않았다.</p><p class="fx">수정 버전 없음</p></div></li>
+<li class="it"><span class="sc med" title="Medium">4.9</span><div class="what"><b>Hitachi Disk Array Systems</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-11550">CVE-2026-11550</a></small></div><div class="why"><p>유지보수 권한을 가진 사용자가 수집하는 로그 파일에 민감한 정보가 담긴다.</p><p class="fx">수정 버전 없음</p></div></li>
 </ol>
-<p class="more">이 밖에 23건은 생략했습니다.</p>
 </section>
 <section id="archive" class="wrap">
 <h2>날짜별 목록</h2>
 <p class="lead">날짜를 누르면 그날 공개된 취약점 전체가 나옵니다.</p>
 <h3>2026년 12월</h3>
 <table class="days"><tbody>
+<tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-04.md">12월 4일</a></th><td>Acronis Backup 등 22건, 그중 Critical 4건과 High 13건</td></tr>
 <tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일</a></th><td>Spring 등 39건, 그중 Critical 2건과 High 12건</td></tr>
 <tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-02.md">12월 2일</a></th><td>HPE 등 52건, 그중 Critical 6건과 High 16건</td></tr>
 <tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-01.md">12월 1일</a></th><td>TYPO3 CMS 등 24건</td></tr>
@@ -239,11 +245,11 @@ footer a { color: var(--mut); }
 <table class="sources">
 <thead><tr><th scope="col">출처</th><th scope="col">지역과 수집 범위</th><th scope="col">오늘</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133">KISA 보호나라</a></th><td>한국, 보안 업데이트 권고</td><td>4건</td></tr>
-<tr><th scope="row"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></th><td>미국, 실제 악용 확인</td><td>0건</td></tr>
+<tr><th scope="row"><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133">KISA 보호나라</a></th><td>한국, 보안 업데이트 권고</td><td>5건</td></tr>
+<tr><th scope="row"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></th><td>미국, 실제 악용 확인</td><td>1건</td></tr>
 <tr><th scope="row"><a href="https://www.cisa.gov/news-events/cybersecurity-advisories">CISA 보안 권고</a></th><td>미국, 산업제어시스템, 의료기기 포함</td><td>1건</td></tr>
-<tr><th scope="row"><a href="https://github.com/advisories">GitHub Advisory</a></th><td>오픈소스, 심각도 High 이상</td><td>38건</td></tr>
-<tr><th scope="row"><a href="https://jvndb.jvn.jp/index.html">JVN iPedia</a></th><td>일본, 일본 제품 중심</td><td>4건</td></tr>
+<tr><th scope="row"><a href="https://github.com/advisories">GitHub Advisory</a></th><td>오픈소스, 심각도 High 이상</td><td>20건</td></tr>
+<tr><th scope="row"><a href="https://jvndb.jvn.jp/index.html">JVN iPedia</a></th><td>일본, 일본 제품 중심</td><td>6건</td></tr>
 </tbody>
 </table>
 </div>
@@ -268,7 +274,7 @@ footer a { color: var(--mut); }
 </main>
 <footer class="wrap">
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치하기 전에 원문 권고를 확인하세요.</p>
-<p>마지막 갱신은 2026-12-03 22:49(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-04 20:35(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </footer>
 <script type="module">
 // Decorative globe behind the masthead. No WebGL, a blocked CDN or an error: the canvas stays transparent.
