@@ -1,0 +1,16 @@
+<svg role="img" aria-label="보안 취약점 소식" width="1200" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#30363d"/></pattern></defs>
+<rect width="1200" height="300" fill="#161b22"/><rect width="1200" height="300" fill="url(#dots)"/>
+<g font-family="-apple-system,'Segoe UI','Malgun Gothic',sans-serif" text-anchor="middle">
+<text x="600" y="92" fill="#8b949e" font-size="22" font-family="Consolas,monospace">ai-turn / security-news</text>
+<text x="600" y="156" fill="#e6edf3" font-size="58" font-weight="800">보안 취약점 소식</text>
+<text x="600" y="198" fill="#8b949e" font-size="22">국내외 공개 취약점을 매일 아침 한국어로 정리합니다</text>
+</g>
+<g font-family="-apple-system,'Segoe UI','Malgun Gothic',sans-serif" font-size="17" font-weight="600">
+<rect x="318" y="226" width="78" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="357" y="249" text-anchor="middle" fill="#e6edf3">KISA</text>
+<rect x="408" y="226" width="118" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="467" y="249" text-anchor="middle" fill="#e6edf3">CISA KEV</text>
+<rect x="538" y="226" width="78" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="577" y="249" text-anchor="middle" fill="#e6edf3">CISA</text>
+<rect x="628" y="226" width="178" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="717" y="249" text-anchor="middle" fill="#e6edf3">GitHub Advisory</text>
+<rect x="818" y="226" width="68" height="34" rx="17" fill="#0d1117" stroke="#30363d"/><text x="852" y="249" text-anchor="middle" fill="#e6edf3">JVN</text>
+</g>
+</svg>
