@@ -8,7 +8,7 @@
 </picture>
 
 <!-- badges:start -->
-[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-25%EA%B1%B4-0969da?style=flat-square&labelColor=161b22)](news/2026-12-05.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-3%EA%B1%B4-cf222e?style=flat-square&labelColor=161b22)](news/2026-12-05.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-162%EA%B1%B4-0969da?style=flat-square&labelColor=161b22)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--05%2022%3A06%20KST-0969da?style=flat-square&labelColor=161b22)](https://github.com/ai-turn/security-news/commits/main)
+[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-25%EA%B1%B4-0969da?style=flat-square&labelColor=161b22)](news/2026-12-05.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-3%EA%B1%B4-cf222e?style=flat-square&labelColor=161b22)](news/2026-12-05.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-162%EA%B1%B4-0969da?style=flat-square&labelColor=161b22)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--05%2022%3A48%20KST-0969da?style=flat-square&labelColor=161b22)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 <a href="https://ai-turn.github.io/security-news/#subscribe"><img src="https://img.shields.io/badge/%F0%9F%93%AC%20%EB%A9%94%EC%9D%BC%EB%A1%9C%20%EB%B0%9B%EA%B8%B0-0969da?style=for-the-badge" alt="📬 메일로 받기" width="158"></a>
@@ -26,11 +26,11 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 
 <table>
 <tr><th nowrap>점수</th><th nowrap>CVE</th><th>대상</th><th width="40%">요약</th><th nowrap>출처</th></tr>
-<tr><td nowrap>🔴 9.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934">CVE-2026-139934</a></td><td>Microsoft Azure API Management<br><kbd>실제 악용 확인</kbd></td><td>로그인 없이 비밀 정보 관리 작업 실행</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934" title="CISA KEV">↗</a></td></tr>
-<tr><td nowrap>🔴 9.3</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325">CVE-2026-80325</a></td><td>Ping Identity PingIDM<br><kbd>실제 악용 확인</kbd></td><td>정책 검증 기능으로 서버에서 스크립트 실행</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325" title="CISA KEV">↗</a></td></tr>
-<tr><td nowrap>🔴 9.4</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-68548">CVE-2026-68548</a></td><td>xyproto/algernon</td><td>경로 대소문자를 바꿔 보호된 파일에 접근</td><td nowrap><a href="https://github.com/advisories/GHSA-vm84-8c4p-64hx" title="GitHub Advisory">↗</a></td></tr>
-<tr><td nowrap>🟠 8.6</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145368">CVE-2026-145368</a></td><td>istio.io/istio</td><td>구독하지 않은 자원 오류 응답으로 서버 중단</td><td nowrap><a href="https://github.com/advisories/GHSA-r567-vfff-9c27" title="GitHub Advisory">↗</a></td></tr>
-<tr><td nowrap>🟠 8.1</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137197">CVE-2026-137197</a></td><td>cross-spawn</td><td>배치 파일 실행 인자에 숨긴 명령 실행</td><td nowrap><a href="https://github.com/advisories/GHSA-w3gc-668g-rf8f" title="GitHub Advisory">↗</a></td></tr>
+<tr><td nowrap>🔴 9.8</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934">CVE-2026-139934</a></td><td>Microsoft Azure API Management<br><kbd>실제 악용 확인</kbd></td><td>로그인 없이 비밀값 등 관리자 작업 실행</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934" title="CISA KEV">↗</a></td></tr>
+<tr><td nowrap>🔴 9.3</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325">CVE-2026-80325</a></td><td>Ping Identity PingIDM<br><kbd>실제 악용 확인</kbd></td><td>정책 검증 기능으로 서버 스크립트 실행</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325" title="CISA KEV">↗</a></td></tr>
+<tr><td nowrap>🔴 9.4</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-68548">CVE-2026-68548</a></td><td>xyproto/algernon</td><td>URL 대소문자 변경으로 보호 파일 접근</td><td nowrap><a href="https://github.com/advisories/GHSA-vm84-8c4p-64hx" title="GitHub Advisory">↗</a></td></tr>
+<tr><td nowrap>🟠 8.6</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145368">CVE-2026-145368</a></td><td>istio.io/istio</td><td>잘못된 리소스 오류 요청으로 제어 기능 중단</td><td nowrap><a href="https://github.com/advisories/GHSA-r567-vfff-9c27" title="GitHub Advisory">↗</a></td></tr>
+<tr><td nowrap>🟠 8.1</td><td nowrap><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137197">CVE-2026-137197</a></td><td>cross-spawn</td><td>배치 파일 인자 조작으로 임의 명령 실행</td><td nowrap><a href="https://github.com/advisories/GHSA-w3gc-668g-rf8f" title="GitHub Advisory">↗</a></td></tr>
 </table>
 <!-- top:end -->
 
