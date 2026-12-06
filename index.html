@@ -8,6 +8,9 @@
 <title>보안 취약점 소식</title>
 <meta name="description" content="국내외 공개 취약점을 매일 아침 한국어로 정리합니다.">
 <link rel="canonical" href="https://ai-turn.github.io/security-news/">
+<link rel="alternate" hreflang="ko" href="https://ai-turn.github.io/security-news/">
+<link rel="alternate" hreflang="en" href="https://ai-turn.github.io/security-news/en/">
+<link rel="alternate" hreflang="x-default" href="https://ai-turn.github.io/security-news/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://ai-turn.github.io/security-news/">
@@ -16,7 +19,7 @@
 <meta property="og:image" content="https://ai-turn.github.io/security-news/assets/banner.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="보안 취약점 소식: 국내외 공개 취약점을 매일 아침 한국어로 정리합니다">
+<meta property="og:image:alt" content="보안 취약점 소식: 국내외 공개 취약점을 매일 아침 한국어로 정리합니다.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -71,11 +74,16 @@ a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visibl
 .wrap { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; }
 h1, h2 { text-wrap: balance; }
 
-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; font-size: 0.875rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-top: 20px; padding-bottom: 20px; font-size: 0.875rem; }
 nav .brand { font-weight: 700; text-decoration: none; white-space: nowrap; }
-nav div { display: flex; gap: 24px; }
+nav div { display: flex; gap: 24px; margin-left: auto; }
 nav div a { color: var(--color-text-secondary); text-decoration: none; white-space: nowrap; }
 nav div a:hover { color: var(--color-text); }
+/* the language switch, top right: the current language is plain text, the other a link */
+nav .lang { margin: 0; color: var(--color-text-secondary); white-space: nowrap; }
+nav .lang a { color: var(--color-text-secondary); }
+nav .lang a:hover { color: var(--color-text); }
+nav .lang [aria-current] { color: var(--color-text); font-weight: 650; }
 
 /* masthead: the README's 메일로 받기 button lands here; the margin keeps the nav in view, so the page opens at its top */
 .masthead { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: end;
@@ -96,6 +104,7 @@ button {
 button:hover { background: var(--color-solid-hover); }
 button:active { transform: translateY(1px); }
 button:disabled { background: var(--color-bg-muted); color: var(--color-text-secondary); cursor: not-allowed; }
+.signup .note { margin: 8px 0 0; color: var(--color-text-secondary); font-size: 0.875rem; }
 
 /* the globe: a whole sphere on the right half of a tall masthead, the form over its lower left, fading out above
    today's list; absolutely placed, so it never shifts layout. A line map: soft land, thin coasts, faint red signals.
@@ -109,7 +118,7 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
   opacity: 0; transition: opacity 1.2s ease; }
 .globe canvas.on { opacity: 1; }
 /* a paper halo, as on a printed map, keeps the nav and headline legible where coastlines cross them */
-.top nav a, .masthead h1, .sub { text-shadow: 0 0 3px var(--color-bg), 0 0 3px var(--color-bg); }
+.top nav a, .top nav .lang, .masthead h1, .sub, .signup .note { text-shadow: 0 0 3px var(--color-bg), 0 0 3px var(--color-bg); }
 /* paper-colored haze behind the words that sit on the sphere: the map fades out right where the text is */
 .signup { position: relative; }
 .signup::before { content: ""; position: absolute; inset: -32px -40px; z-index: -1; pointer-events: none;
@@ -192,8 +201,10 @@ footer a { color: var(--color-text-secondary); }
 @media (max-width: 560px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
   nav { padding-top: 16px; padding-bottom: 16px; font-size: 0.84375rem; }
-  nav div { gap: 16px; }
+  /* two rows: the name and the language switch, then the page links */
+  nav div { gap: 16px; order: 1; width: 100%; margin-left: 0; }
   nav .x { display: none; }
+  nav .lang { margin-left: auto; }  /* stays top right when a long name pushes it to its own row */
   .masthead { padding-top: 24px; padding-bottom: 340px; scroll-margin-top: 64px; }
   h1 { font-size: 1.875rem; margin-bottom: 12px; }
   /* a smaller whole sphere; starts below the label as above */
@@ -217,6 +228,7 @@ footer a { color: var(--color-text-secondary); }
 <nav class="wrap" id="top">
 <a class="brand" href="#top">보안 취약점 소식</a>
 <div><a href="#today">오늘 목록</a><a href="#archive">날짜별 목록</a><a class="x" href="#sources">수집 출처</a><a href="https://github.com/ai-turn/security-news">GitHub</a></div>
+<p class="lang"><span aria-current="page">한국어</span> | <a href="en/" hreflang="en" lang="en">English</a></p>
 </nav>
 <header class="masthead wrap" id="subscribe">
 <div>
@@ -230,6 +242,7 @@ footer a { color: var(--color-text-secondary); }
 <input type="hidden" name="embed" value="1">
 <button type="submit">무료로 구독</button>
 </div>
+
 </form>
 </header>
 </div>
@@ -238,7 +251,7 @@ footer a { color: var(--color-text-secondary); }
 <h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.md">12월 6일 취약점 목록</a></h2>
 <p class="m">새 취약점 1건, 그중 High 1건</p>
 <ol class="items">
-<li class="it"><span class="sc high" title="High">7.1</span><div class="what"><b>tar</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a></small></div><div class="why"><p>조작한 압축 파일을 읽으면 압축 해제 크기를 확인하기 전에 메모리를 과도하게 할당해 서비스가 멈춥니다.</p><p class="fx">수정 버전: 8.0.0</p></div></li>
+<li class="it"><span class="sc high" title="High">7.1</span><div class="what"><b>tar</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a></small></div><div class="why"><p>압축 파일의 내용이 메모리에 펼쳐진 뒤에야 크기를 검사해서 작은 파일 하나로도 메모리를 소진하고 서비스를 멈출 수 있습니다.</p><p class="fx">수정 버전: 8.0.0</p></div></li>
 </ol>
 </section>
 <section id="archive" class="wrap">
@@ -290,7 +303,7 @@ footer a { color: var(--color-text-secondary); }
 </main>
 <footer class="wrap">
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치는 원문 권고를 기준으로 합니다.</p>
-<p>마지막 갱신은 2026-12-06 16:19(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-06 16:57(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </footer>
 <script type="module">
 // Decorative globe behind the masthead: an orthographic line map drawn with d3-geo on Canvas 2D, with red signals
