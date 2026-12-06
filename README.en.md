@@ -10,7 +10,7 @@
 </picture>
 
 <!-- badges:start -->
-[![New today](https://img.shields.io/badge/New%20today-1-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.en.md) [![Actively exploited (KEV)](https://img.shields.io/badge/Actively%20exploited%20%28KEV%29-0-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.en.md) [![Total](https://img.shields.io/badge/Total-1-63635e?style=flat-square&labelColor=21201c)](news/) [![Last updated](https://img.shields.io/badge/Last%20updated-2026--12--06%2016%3A57%20KST-63635e?style=flat-square&labelColor=21201c)](https://github.com/ai-turn/security-news/commits/main)
+[![New today](https://img.shields.io/badge/New%20today-1-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.en.md) [![Actively exploited (KEV)](https://img.shields.io/badge/Actively%20exploited%20%28KEV%29-0-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.en.md) [![Total](https://img.shields.io/badge/Total-1-63635e?style=flat-square&labelColor=21201c)](news/) [![Last updated](https://img.shields.io/badge/Last%20updated-2026--12--06%2017%3A03%20KST-63635e?style=flat-square&labelColor=21201c)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 <a href="https://ai-turn.github.io/security-news/en/#subscribe"><img src="https://img.shields.io/badge/%F0%9F%93%AC%20Get%20it%20by%20email-21201c?style=for-the-badge" alt="📬 Get it by email" width="233"></a>
@@ -28,7 +28,7 @@ Actively exploited vulnerabilities (CISA KEV) come first, the rest by CVSS score
 
 <table>
 <tr><th nowrap>Score</th><th>Vulnerability</th></tr>
-<tr><td nowrap>🟠 7.1</td><td><b>tar</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a><br>Small archive can exhaust memory and stop the service</td></tr>
+<tr><td nowrap>🟠 7.1</td><td><b>tar</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a><br>Memory exhaustion when opening a crafted archive</td></tr>
 </table>
 <!-- top:end -->
 
@@ -37,7 +37,7 @@ Actively exploited vulnerabilities (CISA KEV) come first, the rest by CVSS score
 <!-- news:start -->
 ### December 2026
 
-- [Dec 6](news/2026-12-06.en.md): tar, including 1 High
+- [Dec 6](news/2026-12-06.en.md): tar, 1 vulnerability, including 1 High
 
 Lists before Dec 6 are in Korean: [Korean archive](README.md#날짜별-목록).
 <!-- news:end -->

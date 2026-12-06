@@ -10,7 +10,7 @@
 </picture>
 
 <!-- badges:start -->
-[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-1%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-163%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--06%2016%3A57%20KST-63635e?style=flat-square&labelColor=21201c)](https://github.com/ai-turn/security-news/commits/main)
+[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-1%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-163%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--06%2017%3A03%20KST-63635e?style=flat-square&labelColor=21201c)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 <a href="https://ai-turn.github.io/security-news/#subscribe"><img src="https://img.shields.io/badge/%F0%9F%93%AC%20%EB%A9%94%EC%9D%BC%EB%A1%9C%20%EB%B0%9B%EA%B8%B0-21201c?style=for-the-badge" alt="📬 메일로 받기" width="158"></a>
@@ -28,7 +28,7 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 
 <table>
 <tr><th nowrap>점수</th><th>취약점</th></tr>
-<tr><td nowrap>🟠 7.1</td><td><b>tar</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a><br>압축 파일 하나로 메모리를 소진해 서비스 중단</td></tr>
+<tr><td nowrap>🟠 7.1</td><td><b>tar</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a><br>압축 파일 해제 중 메모리 소진으로 서비스 중단</td></tr>
 </table>
 <!-- top:end -->
 
