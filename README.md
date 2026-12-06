@@ -10,7 +10,7 @@
 </picture>
 
 <!-- badges:start -->
-[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-1%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-06.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-163%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--06%2017%3A03%20KST-63635e?style=flat-square&labelColor=21201c)](https://github.com/ai-turn/security-news/commits/main)
+[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-0%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-07.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-07.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-163%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--07%2008%3A30%20KST-63635e?style=flat-square&labelColor=21201c)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 <a href="https://ai-turn.github.io/security-news/#subscribe"><img src="https://img.shields.io/badge/%F0%9F%93%AC%20%EB%A9%94%EC%9D%BC%EB%A1%9C%20%EB%B0%9B%EA%B8%B0-21201c?style=for-the-badge" alt="📬 메일로 받기" width="158"></a>
@@ -24,12 +24,7 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 실제 악용이 확인된 취약점(CISA KEV)이 먼저 나오고, 나머지는 CVSS 점수가 높은 순서로 나옵니다.
 
 <!-- top:start -->
-12월 6일 새 취약점 1건 중 1건입니다. 전체는 [날짜별 목록](news/2026-12-06.md)에 있습니다.
-
-<table>
-<tr><th nowrap>점수</th><th>취약점</th></tr>
-<tr><td nowrap>🟠 7.1</td><td><b>tar</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a><br>압축 파일 해제 중 메모리 소진으로 서비스 중단</td></tr>
-</table>
+12월 7일에 새로 공개된 취약점이 없습니다. 가장 최근 목록: [12월 6일](news/2026-12-06.md)
 <!-- top:end -->
 
 ## 날짜별 목록
@@ -37,6 +32,7 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 <!-- news:start -->
 ### 2026년 12월
 
+- [12월 7일](news/2026-12-07.md): 새 취약점 없음
 - [12월 6일](news/2026-12-06.md): tar 1건, 그중 High 1건
 - [12월 5일](news/2026-12-05.md): Microsoft Azure API Management (APIM) 등 25건, 그중 Critical 4건과 High 13건
 - [12월 4일](news/2026-12-04.md): Acronis Backup 등 22건, 그중 Critical 4건과 High 13건
@@ -58,7 +54,7 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 <tr><td nowrap><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133"><b>KISA 보호나라</b></a></td><td nowrap>boho.or.kr</td><td align="center"><kbd>🇰🇷 한국</kbd></td><td>보안 업데이트 권고</td><td align="center" nowrap><img src="https://img.shields.io/badge/0%EA%B1%B4-63635e?style=flat-square" alt="0건"></td></tr>
 <tr><td nowrap><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"><b>CISA KEV</b></a></td><td nowrap>cisa.gov</td><td align="center"><kbd>🇺🇸 미국</kbd></td><td>실제 악용 확인</td><td align="center" nowrap><img src="https://img.shields.io/badge/0%EA%B1%B4-63635e?style=flat-square" alt="0건"></td></tr>
 <tr><td nowrap><a href="https://www.cisa.gov/news-events/cybersecurity-advisories"><b>CISA 보안 권고</b></a></td><td nowrap>cisa.gov</td><td align="center"><kbd>🇺🇸 미국</kbd></td><td>산업제어시스템, 의료기기 포함</td><td align="center" nowrap><img src="https://img.shields.io/badge/0%EA%B1%B4-63635e?style=flat-square" alt="0건"></td></tr>
-<tr><td nowrap><a href="https://github.com/advisories"><b>GitHub Advisory</b></a></td><td nowrap>github.com/advisories</td><td align="center"><kbd>🌐 오픈소스</kbd></td><td>심각도 High 이상</td><td align="center" nowrap><img src="https://img.shields.io/badge/1%EA%B1%B4-21201c?style=flat-square" alt="1건"></td></tr>
+<tr><td nowrap><a href="https://github.com/advisories"><b>GitHub Advisory</b></a></td><td nowrap>github.com/advisories</td><td align="center"><kbd>🌐 오픈소스</kbd></td><td>심각도 High 이상</td><td align="center" nowrap><img src="https://img.shields.io/badge/0%EA%B1%B4-63635e?style=flat-square" alt="0건"></td></tr>
 <tr><td nowrap><a href="https://jvndb.jvn.jp/index.html"><b>JVN iPedia</b></a></td><td nowrap>jvndb.jvn.jp</td><td align="center"><kbd>🇯🇵 일본</kbd></td><td>일본 제품 중심</td><td align="center" nowrap><img src="https://img.shields.io/badge/0%EA%B1%B4-63635e?style=flat-square" alt="0건"></td></tr>
 </table>
 <!-- sources:end -->
