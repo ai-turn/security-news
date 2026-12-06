@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f7f6f3">
+<meta name="theme-color" content="#fdfdfc">
 <title>보안 취약점 소식</title>
 <meta name="description" content="국내외 공개 취약점을 매일 아침 한국어로 정리합니다.">
 <link rel="canonical" href="https://ai-turn.github.io/security-news/">
@@ -29,23 +29,44 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root {
-  /* --mut2 is the lightest text gray: 4.9:1 on the paper, 4.5:1 on the band (WCAG AA) */
-  --bg: #f7f6f3; --band: #efede8; --fg: #111; --fg2: #3a3936; --on-fg: #faf9f6; --mut: #5c5c5c; --mut2: #6b6b6b;
-  --line: #dcd9d1; --line2: #e8e6e0; --field: #8c8a84; --field-bg: #fcfbf9; --hl: #c4321c;
+  /* primitives: Radix Colors light scales, copied from radix-ui/colors src/light.ts (sand, red); only the steps a role
+     uses. Nothing outside this block names them */
+  --sand-1: #fdfdfc; --sand-2: #f9f9f8; --sand-5: #e2e1de; --sand-6: #dad9d6; --sand-7: #cfceca; --sand-9: #8d8d86;
+  --sand-11: #63635e; --sand-12: #21201c;
+  --red-11: #ce2c31;
+  /* roles: the only colors the page and the globe use (WCAG 2 contrast, measured on bg / bg-subtle) */
+  --color-bg: var(--sand-1);
+  --color-bg-subtle: var(--sand-2);         /* the sources band, the failed-source note, the globe's ocean */
+  --color-bg-muted: var(--sand-5);          /* a disabled button, the globe's land */
+  --color-text: var(--sand-12);             /* 16.0:1 / 15.5:1 */
+  --color-text-secondary: var(--sand-11);   /* 5.9:1 / 5.7:1 */
+  --color-text-muted: var(--sand-11);       /* 5.9:1 / 5.7:1: placeholder, table heads, footnotes; no lighter step reaches 4.5:1 */
+  --color-border-subtle: var(--sand-6);     /* separators, link underlines, the graticule */
+  --color-border: var(--sand-7);            /* the globe's outline */
+  --color-border-strong: var(--sand-12);    /* the heavy rule over today's list */
+  --color-field-bg: var(--sand-1);
+  --color-field-border: var(--sand-9);      /* 3.3:1 on field-bg and bg: the input's edge needs 3:1 */
+  --color-focus-ring: var(--sand-12);       /* 16.0:1 / 15.5:1 */
+  --color-solid: var(--sand-12);            /* the button, the KEV chip, selection */
+  --color-solid-hover: var(--sand-11);
+  --color-on-solid: var(--sand-1);          /* 16.0:1 on solid, 5.9:1 on solid-hover */
+  --color-critical: var(--red-11);          /* Critical scores 5.1:1, the globe's signals; README badges and the favicon use the same red */
+  /* component tier, one exception: the globe's coastlines are darker than any system border */
+  --color-globe-coast: var(--sand-9);
 }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  margin: 0; background: var(--bg); color: var(--fg); word-break: keep-all; overflow-wrap: anywhere;
+  margin: 0; background: var(--color-bg); color: var(--color-text); word-break: keep-all; overflow-wrap: anywhere;
   font: 1rem/1.6 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Segoe UI", "Malgun Gothic", "Noto Sans KR", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--fg); color: var(--on-fg); }
+::selection { background: var(--color-solid); color: var(--color-on-solid); }
 a { color: inherit; }
-a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; }
 h1, h2 { text-wrap: balance; }
@@ -53,31 +74,32 @@ h1, h2 { text-wrap: balance; }
 nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; font-size: 0.875rem; }
 nav .brand { font-weight: 700; text-decoration: none; white-space: nowrap; }
 nav div { display: flex; gap: 24px; }
-nav div a { color: var(--mut); text-decoration: none; white-space: nowrap; }
-nav div a:hover { color: var(--fg); }
+nav div a { color: var(--color-text-secondary); text-decoration: none; white-space: nowrap; }
+nav div a:hover { color: var(--color-text); }
 
 /* masthead: the README's 메일로 받기 button lands here; the margin keeps the nav in view, so the page opens at its top */
 .masthead { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: end;
   padding-top: 48px; padding-bottom: 56px; scroll-margin-top: 80px; }
 h1 { font-size: 3rem; line-height: 1.2; letter-spacing: -.04em; font-weight: 750; margin: 0 0 16px; max-width: 640px; }
-.sub { color: var(--mut); font-size: 1.0625rem; margin: 0; max-width: 560px; }
+.sub { color: var(--color-text-secondary); font-size: 1.0625rem; margin: 0; max-width: 560px; }
 .signup label { display: block; font-weight: 650; font-size: 0.9375rem; margin-bottom: 8px; }
 .signup div { display: flex; gap: 8px; }
 input[type=email] {
-  flex: 1; min-width: 0; height: 44px; border-radius: 8px; border: 1px solid var(--field); background: var(--field-bg); color: var(--fg);
+  flex: 1; min-width: 0; height: 44px; border-radius: 8px; border: 1px solid var(--color-field-border); background: var(--color-field-bg); color: var(--color-text);
   padding: 0 16px; font: inherit; font-size: 0.9375rem;
 }
-input[type=email]::placeholder { color: var(--mut2); }
+input[type=email]::placeholder { color: var(--color-text-muted); }
 button {
-  height: 44px; border-radius: 8px; border: 0; background: var(--fg); color: var(--on-fg); font: inherit; font-weight: 650;
+  height: 44px; border-radius: 8px; border: 0; background: var(--color-solid); color: var(--color-on-solid); font: inherit; font-weight: 650;
   font-size: 0.9375rem; padding: 0 20px; cursor: pointer; white-space: nowrap;
 }
-button:hover { background: var(--fg2); }
+button:hover { background: var(--color-solid-hover); }
 button:active { transform: translateY(1px); }
-button:disabled { background: var(--line); color: var(--mut); cursor: not-allowed; }
+button:disabled { background: var(--color-bg-muted); color: var(--color-text-secondary); cursor: not-allowed; }
 
 /* the globe: a whole sphere on the right half of a tall masthead, the form over its lower left, fading out above
-   today's list; absolutely placed, so it never shifts layout. A line map: soft land, thin coasts, faint red signals */
+   today's list; absolutely placed, so it never shifts layout. A line map: soft land, thin coasts, faint red signals.
+   The mask reads only alpha: black and transparent there are coverage, not colors */
 .top { position: relative; }
 .top > :not(.globe) { position: relative; }
 .masthead { min-height: 576px; padding-bottom: 104px; isolation: isolate; }
@@ -87,73 +109,73 @@ button:disabled { background: var(--line); color: var(--mut); cursor: not-allowe
   opacity: 0; transition: opacity 1.2s ease; }
 .globe canvas.on { opacity: 1; }
 /* a paper halo, as on a printed map, keeps the nav and headline legible where coastlines cross them */
-.top nav a, .masthead h1, .sub { text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg); }
+.top nav a, .masthead h1, .sub { text-shadow: 0 0 3px var(--color-bg), 0 0 3px var(--color-bg); }
 /* paper-colored haze behind the words that sit on the sphere: the map fades out right where the text is */
 .signup { position: relative; }
 .signup::before { content: ""; position: absolute; inset: -32px -40px; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 85%, transparent) 60%, transparent); }
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-bg) 85%, transparent) 60%, transparent); }
 
 /* today's list: the issue itself, under a heavy rule */
 #today h2 { font-size: 2.5rem; line-height: 1.25; letter-spacing: -.035em; font-weight: 750; margin: 0 0 4px; }
 #today h2 a { text-decoration: none; }
 #today h2 a:hover { text-decoration: underline; }
-#today .m { color: var(--mut); font-size: 0.9375rem; margin: 0 0 24px; }
-.items { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg); }
-.it { display: grid; grid-template-columns: 48px minmax(0, 17rem) minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+#today .m { color: var(--color-text-secondary); font-size: 0.9375rem; margin: 0 0 24px; }
+.items { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-border-strong); }
+.it { display: grid; grid-template-columns: 48px minmax(0, 17rem) minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--color-border-subtle); }
 /* the score is a plain number: the signal red for Critical only, the text color for High, gray below */
-.sc { font-size: 1.0625rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--mut); }
-.sc.crit { color: var(--hl); }
-.sc.high { color: var(--fg); }
+.sc { font-size: 1.0625rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--color-text-secondary); }
+.sc.crit { color: var(--color-critical); }
+.sc.high { color: var(--color-text); }
 .what b { display: block; font-size: 1rem; font-weight: 650; line-height: 1.45; }
-.what small { display: block; color: var(--mut2); font-size: 0.8125rem; font-variant-numeric: tabular-nums; margin-top: 4px; }
-.it a, .days a, .sources a, #today p a { text-decoration: underline; text-decoration-color: var(--line);
+.what small { display: block; color: var(--color-text-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.it a, .days a, .sources a, #today p a { text-decoration: underline; text-decoration-color: var(--color-border-subtle);
   text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .it a:hover, .days a:hover, .sources a:hover, #today p a:hover { text-decoration-color: currentColor; }
 /* actively exploited (CISA KEV): the reason these rows sort first; the email's chip, same words */
-.kev { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; background: var(--fg); color: var(--on-fg);
+.kev { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; background: var(--color-solid); color: var(--color-on-solid);
   font-size: 0.75rem; font-weight: 650; line-height: 1.5; white-space: nowrap; }
 /* a source could not be collected: said first, above the count */
-#today .warn { margin: 8px 0 16px; padding: 10px 14px; border-radius: 8px; background: var(--band); color: var(--fg);
+#today .warn { margin: 8px 0 16px; padding: 10px 14px; border-radius: 8px; background: var(--color-bg-subtle); color: var(--color-text);
   font-size: 0.9375rem; font-weight: 650; }
-.why p { margin: 0; color: var(--fg2); font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
-#today .more { margin: 16px 0 0; color: var(--mut); font-size: 0.9375rem; }
-.why p.fx { margin-top: 4px; color: var(--mut); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.why p { margin: 0; color: var(--color-text); font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
+#today .more { margin: 16px 0 0; color: var(--color-text-secondary); font-size: 0.9375rem; }
+.why p.fx { margin-top: 4px; color: var(--color-text-secondary); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
 main section { scroll-margin-top: 16px; }
 main > section + section { margin-top: 120px; }
 section > h2, .band h2 { margin: 0 0 8px; font-size: 2.5rem; letter-spacing: -.03em; line-height: 1.3; font-weight: 750; }
-.lead { margin: 0 0 24px; color: var(--mut); font-size: 0.9375rem; }
+.lead { margin: 0 0 24px; color: var(--color-text-secondary); font-size: 0.9375rem; }
 
 /* archive: a plain table, month by month */
-h3 { margin: 0 0 4px; font-size: 0.875rem; font-weight: 650; color: var(--mut); }
+h3 { margin: 0 0 4px; font-size: 0.875rem; font-weight: 650; color: var(--color-text-secondary); }
 .days { width: 100%; border-collapse: collapse; font-size: 0.9375rem; margin-bottom: 32px; }
-.days th, .days td { text-align: left; vertical-align: top; padding: 12px 0; border-top: 1px solid var(--line); }
+.days th, .days td { text-align: left; vertical-align: top; padding: 12px 0; border-top: 1px solid var(--color-border-subtle); }
 .days th { width: 6em; padding-right: 16px; font-weight: 650; white-space: nowrap; }
-.days td { color: var(--mut); }
+.days td { color: var(--color-text-secondary); }
 
 /* sources: a full-width band */
-.band { background: var(--band); padding: 80px 0; margin-top: 120px; }
+.band { background: var(--color-bg-subtle); padding: 80px 0; margin-top: 120px; }
 .sources { width: 100%; border-collapse: collapse; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
-.sources th, .sources td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.sources thead th { font-size: 0.8125rem; font-weight: 650; color: var(--mut2); padding-top: 0; }
+.sources th, .sources td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+.sources thead th { font-size: 0.8125rem; font-weight: 650; color: var(--color-text-muted); padding-top: 0; }
 .sources tbody th { font-weight: 650; white-space: nowrap; }
 .sources thead th, .sources td:nth-child(3) { white-space: nowrap; }
-.sources td { color: var(--mut); }
+.sources td { color: var(--color-text-secondary); }
 .sources tr > :last-child { padding-right: 0; }
 .sources tbody tr:last-child > * { border-bottom: 0; }
 
 /* FAQ: hairlines only, the questions beside their heading */
 #faq { margin-top: 120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 56px; align-items: start; }
-details { border-top: 1px solid var(--line); }
-details:last-child { border-bottom: 1px solid var(--line); }
+details { border-top: 1px solid var(--color-border-subtle); }
+details:last-child { border-bottom: 1px solid var(--color-border-subtle); }
 summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 650; font-size: 1.0625rem; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--mut); font-weight: 400; font-size: 1.25rem; line-height: 1; }
+summary::after { content: "+"; color: var(--color-text-secondary); font-weight: 400; font-size: 1.25rem; line-height: 1; }
 details[open] summary::after { content: "−"; }
-details p { margin: -4px 0 16px; color: var(--mut); font-size: 0.9375rem; }
-footer { padding-top: 120px; padding-bottom: 48px; color: var(--mut2); font-size: 0.8125rem; }
+details p { margin: -4px 0 16px; color: var(--color-text-secondary); font-size: 0.9375rem; }
+footer { padding-top: 120px; padding-bottom: 48px; color: var(--color-text-muted); font-size: 0.8125rem; }
 footer p { margin: 0 0 4px; }
-footer a { color: var(--mut); }
+footer a { color: var(--color-text-secondary); }
 
 @media (max-width: 900px) {
   /* minmax(0, …): a bare 1fr takes the form's min-content (the field's intrinsic 244px plus the button), 360px,
@@ -216,7 +238,7 @@ footer a { color: var(--mut); }
 <h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.md">12월 6일 취약점 목록</a></h2>
 <p class="m">새 취약점 1건, 그중 High 1건</p>
 <ol class="items">
-<li class="it"><span class="sc high" title="High">7.1</span><div class="what"><b>tar</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a></small></div><div class="why"><p>압축 해제량을 제한하는 검사가 메모리를 할당한 뒤에 실행되어 작은 압축 파일로도 메모리를 소진하고 서비스를 멈출 수 있습니다.</p><p class="fx">수정 버전: 8.0.0</p></div></li>
+<li class="it"><span class="sc high" title="High">7.1</span><div class="what"><b>tar</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140229">CVE-2026-140229</a></small></div><div class="why"><p>조작한 압축 파일을 읽으면 압축 해제 크기를 확인하기 전에 메모리를 과도하게 할당해 서비스가 멈춥니다.</p><p class="fx">수정 버전: 8.0.0</p></div></li>
 </ol>
 </section>
 <section id="archive" class="wrap">
@@ -268,7 +290,7 @@ footer a { color: var(--mut); }
 </main>
 <footer class="wrap">
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치는 원문 권고를 기준으로 합니다.</p>
-<p>마지막 갱신은 2026-12-06 08:30(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-06 16:19(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </footer>
 <script type="module">
 // Decorative globe behind the masthead: an orthographic line map drawn with d3-geo on Canvas 2D, with red signals
@@ -284,7 +306,10 @@ try {
   ]);
   const land = topojson.feature(topo, topo.objects.land);
   const grid = d3.geoGraticule10();
-  const red = a => "rgba(217,45,32," + a + ")";  // #d92d20 at alpha a
+  // the map's colors are the page's role tokens, read once (light theme only)
+  const css = getComputedStyle(document.documentElement);
+  const [ocean, outline, graticule, landFill, coast, signal] = ["--color-bg-subtle", "--color-border",
+    "--color-border-subtle", "--color-bg-muted", "--color-globe-coast", "--color-critical"].map(t => css.getPropertyValue(t).trim());
   // center on the North Pacific (155°W, 25°N): East Asia and Australia on the left, the Americas on the right;
   // sway +-8° instead of spinning
   const LON = 155, LAT = -25;
@@ -322,22 +347,26 @@ try {
     const center = proj.invert([s / 2, s / 2]);
     ctx.clearRect(0, 0, s, s);
     ctx.beginPath(); path({ type: "Sphere" });
-    ctx.fillStyle = "#f1efe9"; ctx.fill(); ctx.strokeStyle = "rgba(43,42,39,.18)"; ctx.lineWidth = 1; ctx.stroke();
-    ctx.beginPath(); path(grid); ctx.strokeStyle = "rgba(43,42,39,.08)"; ctx.lineWidth = 0.7; ctx.stroke();
+    ctx.fillStyle = ocean; ctx.fill(); ctx.strokeStyle = outline; ctx.lineWidth = 1; ctx.stroke();
+    // the graticule at half strength: as faint over the ocean (1.16:1) as before the Radix tokens
+    ctx.beginPath(); path(grid); ctx.strokeStyle = graticule; ctx.lineWidth = 0.7; ctx.globalAlpha = 0.5; ctx.stroke();
+    ctx.globalAlpha = 1;
     ctx.beginPath(); path(land);
-    ctx.fillStyle = "#dcd8cf"; ctx.fill(); ctx.strokeStyle = "rgba(43,42,39,.45)"; ctx.lineWidth = 0.6; ctx.stroke();
+    ctx.fillStyle = landFill; ctx.fill(); ctx.strokeStyle = coast; ctx.lineWidth = 0.6; ctx.stroke();
     // every point is a faint resting dot; a rippling signal adds a dot and a ring that grows, both fading back to it
+    ctx.fillStyle = ctx.strokeStyle = signal;
     for (const [lon, lat, start = Infinity] of PTS) {
       const p = [lon, lat];
       if (d3.geoDistance(p, center) > Math.PI / 2) continue;
       const [x, y] = proj(p);
-      ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 2 * Math.PI); ctx.fillStyle = red(0.18); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 2 * Math.PI); ctx.globalAlpha = 0.18; ctx.fill();
       const k = still.matches ? 1 : (ms - start) / RIPPLE;
       if (k < 0 || k >= 1) continue;
       ctx.beginPath(); ctx.arc(x, y, 3 + k * 34, 0, 2 * Math.PI);
-      ctx.strokeStyle = red(0.5 * (1 - k)); ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 2 * Math.PI); ctx.fillStyle = red(0.9 * (1 - k)); ctx.fill();
+      ctx.globalAlpha = 0.5 * (1 - k); ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 2 * Math.PI); ctx.globalAlpha = 0.9 * (1 - k); ctx.fill();
     }
+    ctx.globalAlpha = 1;
   };
   const tick = now => {
     ms = Math.min(ms + Math.min(now - (last || now), 100), SWAY);  // a dropped or paused stretch counts at most 100 ms
