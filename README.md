@@ -6,25 +6,25 @@
 <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/banner-mobile-dark.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
 <source media="(max-width: 600px)" srcset="assets/banner-mobile.svg">
-<img src="assets/banner.svg" alt="보안 취약점 소식: 국내외 공개 취약점을 매일 아침 한국어로 정리합니다" width="100%">
+<img src="assets/banner.svg" alt="보안 취약점 소식: 매일 수집하는 전 세계 보안 취약점" width="100%">
 </picture>
 
 <!-- badges:start -->
-[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-0%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-07.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-07.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-163%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--07%2008%3A30%20KST-63635e?style=flat-square&labelColor=21201c)](https://github.com/ai-turn/security-news/commits/main)
+[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-0%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-07.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-0%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/2026-12-07.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-163%EA%B1%B4-63635e?style=flat-square&labelColor=21201c)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--07%2021%3A46%20KST-63635e?style=flat-square&labelColor=21201c)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 <a href="https://ai-turn.github.io/security-news/#subscribe"><img src="https://img.shields.io/badge/%F0%9F%93%AC%20%EB%A9%94%EC%9D%BC%EB%A1%9C%20%EB%B0%9B%EA%B8%B0-21201c?style=for-the-badge" alt="📬 메일로 받기" width="158"></a>
 
 </div>
 
-KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 날짜별 파일 하나로 정리합니다.
+KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 날짜별로 정리합니다.
 
 ## 최근 취약점 목록
 
 실제 악용이 확인된 취약점(CISA KEV)이 먼저 나오고, 나머지는 CVSS 점수가 높은 순서로 나옵니다.
 
 <!-- top:start -->
-12월 7일에 새로 공개된 취약점이 없습니다. 가장 최근 목록: [12월 6일](news/2026-12-06.md)
+오늘은 새로 공개된 취약점이 없습니다. 최근 목록은 [12월 6일](news/2026-12-06.md) 자를 보세요.
 <!-- top:end -->
 
 ## 날짜별 목록
@@ -33,7 +33,7 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 ### 2026년 12월
 
 - [12월 7일](news/2026-12-07.md): 새 취약점 없음
-- [12월 6일](news/2026-12-06.md): tar 1건, 그중 High 1건
+- [12월 6일](news/2026-12-06.md): tar 1건(High)
 - [12월 5일](news/2026-12-05.md): Microsoft Azure API Management (APIM) 등 25건, 그중 Critical 4건과 High 13건
 - [12월 4일](news/2026-12-04.md): Acronis Backup 등 22건, 그중 Critical 4건과 High 13건
 - [12월 3일](news/2026-12-03.md): Spring 등 39건, 그중 Critical 2건과 High 12건
@@ -41,7 +41,7 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 - [12월 1일](news/2026-12-01.md): TYPO3 CMS 등 24건
 <!-- news:end -->
 
-모든 파일은 [news 폴더](news/)에 있습니다.
+모든 날짜별 목록은 [news 폴더](news/)에 있습니다.
 
 ## 수집 출처
 
@@ -63,4 +63,4 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 아침 
 
 ## 참고
 
-자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치는 원문 권고를 기준으로 합니다.
+자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치할 때는 원문 권고를 꼭 확인해 주세요.

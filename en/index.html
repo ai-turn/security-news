@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fdfdfc">
 <title>Security Vulnerability News</title>
-<meta name="description" content="New vulnerabilities from Korea, the US, Japan and open source, summarized in plain English every morning.">
+<meta name="description" content="Security vulnerabilities from around the world, collected daily">
 <link rel="canonical" href="https://ai-turn.github.io/security-news/en/">
 <link rel="alternate" hreflang="ko" href="https://ai-turn.github.io/security-news/">
 <link rel="alternate" hreflang="en" href="https://ai-turn.github.io/security-news/en/">
@@ -15,11 +15,11 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://ai-turn.github.io/security-news/en/">
 <meta property="og:title" content="Security Vulnerability News">
-<meta property="og:description" content="New vulnerabilities from Korea, the US, Japan and open source, summarized in plain English every morning.">
+<meta property="og:description" content="Security vulnerabilities from around the world, collected daily">
 <meta property="og:image" content="https://ai-turn.github.io/security-news/assets/banner.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Security Vulnerability News: New vulnerabilities from Korea, the US, Japan and open source, summarized in plain English every morning.">
+<meta property="og:image:alt" content="Security Vulnerability News: Security vulnerabilities from around the world, collected daily">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.ico" sizes="32x32">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -188,10 +188,10 @@ footer a { color: var(--color-text-secondary); }
 
 @media (max-width: 900px) {
   /* minmax(0, …): a bare 1fr takes the form's min-content (the field's intrinsic 244px plus the button), 360px,
-     which clipped the title and the 구독 button at 320px */
+     which clipped the title and the 메일로 받기 button at 320px */
   .masthead { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
   /* one column: the sphere rises from behind the form row (opaque field and button), so no lines or signals pass behind the
-     subtitle or the 메일로 받기 label; the masthead grows to keep most of the sphere in view above today's list */
+     subtitle or the 이메일 주소 label; the masthead grows to keep most of the sphere in view above today's list */
   .masthead { min-height: 0; padding-bottom: 450px; }
   .globe canvas { left: 50%; top: 450px; width: 560px; }
   .it { grid-template-columns: 44px minmax(0, 1fr); }
@@ -232,15 +232,15 @@ footer a { color: var(--color-text-secondary); }
 </nav>
 <header class="masthead wrap" id="subscribe">
 <div>
-<h1>New security vulnerabilities from Korea and abroad, every morning</h1>
-<p class="sub">We take the new vulnerabilities from KISA, CISA, GitHub Advisory and JVN, sort them by score and sum up each one in a sentence.</p>
+<h1>Security vulnerabilities from around the world, collected daily</h1>
+<p class="sub">A one-line summary of each newly published vulnerability.</p>
 </div>
 <form class="signup embeddable-buttondown-form" action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post">
-<label for="bd-email">Get it by email</label>
+<label for="bd-email">Email address</label>
 <div>
 <input type="email" name="email" id="bd-email" aria-describedby="bd-note" placeholder="Email address" autocomplete="email" required>
 <input type="hidden" name="embed" value="1">
-<button type="submit">Subscribe</button>
+<button type="submit">Get it by email</button>
 </div>
 <p class="note" id="bd-note">The newsletter is sent in Korean.</p>
 </form>
@@ -249,7 +249,7 @@ footer a { color: var(--color-text-secondary); }
 <main>
 <section id="today" class="wrap">
 <h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-07.en.md">Vulnerabilities for Dec 7</a></h2>
-<p>No new vulnerabilities were published on Dec 7. Latest list: <a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.en.md">Dec 6</a></p>
+<p>No new vulnerabilities were published today. See the list for <a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.en.md">Dec 6</a>.</p>
 </section>
 <section id="archive" class="wrap">
 <h2>Archive</h2>
@@ -257,14 +257,14 @@ footer a { color: var(--color-text-secondary); }
 <h3>December 2026</h3>
 <table class="days"><tbody>
 <tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-07.en.md">Dec 7</a></th><td>No new vulnerabilities</td></tr>
-<tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.en.md">Dec 6</a></th><td>tar, 1 vulnerability, including 1 High</td></tr>
+<tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.en.md">Dec 6</a></th><td>tar, 1 vulnerability (High)</td></tr>
 </tbody></table>
 <p class="lead">Lists before Dec 6 are in Korean: <a href="../#archive">Korean archive</a>.</p>
 </section>
 <section id="sources" class="band">
 <div class="wrap">
 <h2>Sources</h2>
-<p class="lead">We collect from 5 public sources in Korea and abroad every day.</p>
+<p class="lead">We collect from 5 public sources every day.</p>
 <table class="sources">
 <thead><tr><th scope="col">Source</th><th scope="col">Region and scope</th><th scope="col">Today</th></tr></thead>
 <tbody>
@@ -296,8 +296,8 @@ footer a { color: var(--color-text-secondary); }
 </section>
 </main>
 <footer class="wrap">
-<p>Collected and summarized automatically, so details may be wrong or missing. Act on the original advisory.</p>
-<p>Last updated 2026-12-07 08:30 (Korea time). The daily files are in the <a href="https://github.com/ai-turn/security-news">GitHub repository</a>.</p>
+<p>Collected and summarized automatically, so details may be wrong or missing. Always check the original advisory before you act.</p>
+<p>Last updated 2026-12-07 21:46 (Korea time). The daily lists are in the <a href="https://github.com/ai-turn/security-news">GitHub repository</a>.</p>
 </footer>
 <script type="module">
 // Decorative globe behind the masthead: an orthographic line map drawn with d3-geo on Canvas 2D, with red signals

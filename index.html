@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fdfdfc">
 <title>보안 취약점 소식</title>
-<meta name="description" content="국내외 공개 취약점을 매일 아침 한국어로 정리합니다.">
+<meta name="description" content="매일 수집하는 전 세계 보안 취약점">
 <link rel="canonical" href="https://ai-turn.github.io/security-news/">
 <link rel="alternate" hreflang="ko" href="https://ai-turn.github.io/security-news/">
 <link rel="alternate" hreflang="en" href="https://ai-turn.github.io/security-news/en/">
@@ -15,11 +15,11 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://ai-turn.github.io/security-news/">
 <meta property="og:title" content="보안 취약점 소식">
-<meta property="og:description" content="국내외 공개 취약점을 매일 아침 한국어로 정리합니다.">
+<meta property="og:description" content="매일 수집하는 전 세계 보안 취약점">
 <meta property="og:image" content="https://ai-turn.github.io/security-news/assets/banner.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="보안 취약점 소식: 국내외 공개 취약점을 매일 아침 한국어로 정리합니다.">
+<meta property="og:image:alt" content="보안 취약점 소식: 매일 수집하는 전 세계 보안 취약점">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -188,10 +188,10 @@ footer a { color: var(--color-text-secondary); }
 
 @media (max-width: 900px) {
   /* minmax(0, …): a bare 1fr takes the form's min-content (the field's intrinsic 244px plus the button), 360px,
-     which clipped the title and the 구독 button at 320px */
+     which clipped the title and the 메일로 받기 button at 320px */
   .masthead { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
   /* one column: the sphere rises from behind the form row (opaque field and button), so no lines or signals pass behind the
-     subtitle or the 메일로 받기 label; the masthead grows to keep most of the sphere in view above today's list */
+     subtitle or the 이메일 주소 label; the masthead grows to keep most of the sphere in view above today's list */
   .masthead { min-height: 0; padding-bottom: 450px; }
   .globe canvas { left: 50%; top: 450px; width: 560px; }
   .it { grid-template-columns: 44px minmax(0, 1fr); }
@@ -232,15 +232,15 @@ footer a { color: var(--color-text-secondary); }
 </nav>
 <header class="masthead wrap" id="subscribe">
 <div>
-<h1>매일 아침 한국어로 정리하는 국내외 보안 취약점</h1>
-<p class="sub">KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 점수 순으로 골라 한 문장으로 요약합니다.</p>
+<h1>매일 수집하는 전 세계 보안 취약점</h1>
+<p class="sub">최근 공개된 취약점을 한 줄씩 요약합니다.</p>
 </div>
 <form class="signup embeddable-buttondown-form" action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post">
-<label for="bd-email">메일로 받기</label>
+<label for="bd-email">이메일 주소</label>
 <div>
 <input type="email" name="email" id="bd-email" placeholder="이메일 주소" autocomplete="email" required>
 <input type="hidden" name="embed" value="1">
-<button type="submit">무료로 구독</button>
+<button type="submit">메일로 받기</button>
 </div>
 
 </form>
@@ -249,7 +249,7 @@ footer a { color: var(--color-text-secondary); }
 <main>
 <section id="today" class="wrap">
 <h2><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-07.md">12월 7일 취약점 목록</a></h2>
-<p>12월 7일에 새로 공개된 취약점이 없습니다. 가장 최근 목록: <a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.md">12월 6일</a></p>
+<p>오늘은 새로 공개된 취약점이 없습니다. 최근 목록은 <a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.md">12월 6일</a> 자를 보세요.</p>
 </section>
 <section id="archive" class="wrap">
 <h2>날짜별 목록</h2>
@@ -257,7 +257,7 @@ footer a { color: var(--color-text-secondary); }
 <h3>2026년 12월</h3>
 <table class="days"><tbody>
 <tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-07.md">12월 7일</a></th><td>새 취약점 없음</td></tr>
-<tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.md">12월 6일</a></th><td>tar 1건, 그중 High 1건</td></tr>
+<tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-06.md">12월 6일</a></th><td>tar 1건(High)</td></tr>
 <tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-05.md">12월 5일</a></th><td>Microsoft Azure API Management (APIM) 등 25건, 그중 Critical 4건과 High 13건</td></tr>
 <tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-04.md">12월 4일</a></th><td>Acronis Backup 등 22건, 그중 Critical 4건과 High 13건</td></tr>
 <tr><th scope="row"><a href="https://github.com/ai-turn/security-news/blob/main/news/2026-12-03.md">12월 3일</a></th><td>Spring 등 39건, 그중 Critical 2건과 High 12건</td></tr>
@@ -268,7 +268,7 @@ footer a { color: var(--color-text-secondary); }
 <section id="sources" class="band">
 <div class="wrap">
 <h2>수집 출처</h2>
-<p class="lead">국내외 공개 출처 5곳을 매일 수집합니다.</p>
+<p class="lead">공개된 출처 5곳에서 매일 모읍니다.</p>
 <table class="sources">
 <thead><tr><th scope="col">출처</th><th scope="col">지역과 수집 범위</th><th scope="col">오늘</th></tr></thead>
 <tbody>
@@ -290,7 +290,7 @@ footer a { color: var(--color-text-secondary); }
 </details>
 <details>
 <summary>언제 보내나요</summary>
-<p>한국 시간으로 아침에 하루 한 통 보냅니다. 새 취약점이 있는 날에만 보내고, 없는 날에는 보내지 않습니다.</p>
+<p>한국 시간으로 아침에 하루 한 통 보냅니다. 새 취약점이 있는 날에만 보냅니다.</p>
 </details>
 <details>
 <summary>해지는 어떻게 하나요</summary>
@@ -300,8 +300,8 @@ footer a { color: var(--color-text-secondary); }
 </section>
 </main>
 <footer class="wrap">
-<p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치는 원문 권고를 기준으로 합니다.</p>
-<p>마지막 갱신은 2026-12-07 08:30(한국 시간)입니다. 날짜별 파일은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치할 때는 원문 권고를 꼭 확인해 주세요.</p>
+<p>마지막 갱신은 2026-12-07 21:46(한국 시간)입니다. 날짜별 목록은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </footer>
 <script type="module">
 // Decorative globe behind the masthead: an orthographic line map drawn with d3-geo on Canvas 2D, with red signals

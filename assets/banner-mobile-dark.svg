@@ -4,8 +4,8 @@
 <g font-family="-apple-system,'Segoe UI','Malgun Gothic',sans-serif" text-anchor="middle">
 <text x="320" y="68" fill="#8b949e" font-size="22" font-family="Consolas,monospace">ai-turn / security-news</text>
 <text x="320" y="146" fill="#e6edf3" font-size="64" font-weight="800">보안 취약점 소식</text>
-<text x="320" y="200" fill="#8b949e" font-size="28">국내외 공개 취약점을 매일 아침</text>
-<text x="320" y="240" fill="#8b949e" font-size="28">한국어로 정리합니다</text>
+<text x="320" y="200" fill="#8b949e" font-size="28">매일 수집하는</text>
+<text x="320" y="240" fill="#8b949e" font-size="28">전 세계 보안 취약점</text>
 </g>
 <g font-family="-apple-system,'Segoe UI','Malgun Gothic',sans-serif" font-size="20" font-weight="600">
 <rect x="35" y="276" width="80" height="40" rx="20" fill="#0d1117" stroke="#30363d"/><text x="75" y="303" text-anchor="middle" fill="#e6edf3">KISA</text>
