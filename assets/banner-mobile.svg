@@ -1,17 +1,17 @@
 <svg role="img" aria-label="보안 취약점 소식" width="640" height="360" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#d0d7de"/></pattern></defs>
-<rect width="640" height="360" fill="#f6f8fa"/><rect width="640" height="360" fill="url(#dots)"/>
+<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#d9d9e0"/></pattern></defs>
+<rect width="640" height="360" fill="#f9f9fb"/><rect width="640" height="360" fill="url(#dots)"/>
 <g font-family="-apple-system,'Segoe UI','Malgun Gothic',sans-serif" text-anchor="middle">
-<text x="320" y="68" fill="#57606a" font-size="22" font-family="Consolas,monospace">ai-turn / security-news</text>
-<text x="320" y="146" fill="#1f2328" font-size="64" font-weight="800">보안 취약점 소식</text>
-<text x="320" y="200" fill="#57606a" font-size="28">매일 수집하는</text>
-<text x="320" y="240" fill="#57606a" font-size="28">전 세계 보안 취약점</text>
+<text x="320" y="68" fill="#60646c" font-size="22" font-family="Consolas,monospace">ai-turn / security-news</text>
+<text x="320" y="146" fill="#1c2024" font-size="64" font-weight="800">보안 취약점 소식</text>
+<text x="320" y="200" fill="#60646c" font-size="28">매일 수집하는</text>
+<text x="320" y="240" fill="#60646c" font-size="28">전 세계 보안 취약점</text>
 </g>
 <g font-family="-apple-system,'Segoe UI','Malgun Gothic',sans-serif" font-size="20" font-weight="600">
-<rect x="35" y="276" width="80" height="40" rx="20" fill="#fff" stroke="#d0d7de"/><text x="75" y="303" text-anchor="middle" fill="#1f2328">KISA</text>
-<rect x="125" y="276" width="120" height="40" rx="20" fill="#fff" stroke="#d0d7de"/><text x="185" y="303" text-anchor="middle" fill="#1f2328">CISA KEV</text>
-<rect x="255" y="276" width="80" height="40" rx="20" fill="#fff" stroke="#d0d7de"/><text x="295" y="303" text-anchor="middle" fill="#1f2328">CISA</text>
-<rect x="345" y="276" width="180" height="40" rx="20" fill="#fff" stroke="#d0d7de"/><text x="435" y="303" text-anchor="middle" fill="#1f2328">GitHub Advisory</text>
-<rect x="535" y="276" width="70" height="40" rx="20" fill="#fff" stroke="#d0d7de"/><text x="570" y="303" text-anchor="middle" fill="#1f2328">JVN</text>
+<rect x="35" y="276" width="80" height="40" rx="20" fill="#fcfcfd" stroke="#d9d9e0"/><text x="75" y="303" text-anchor="middle" fill="#1c2024">KISA</text>
+<rect x="125" y="276" width="120" height="40" rx="20" fill="#fcfcfd" stroke="#d9d9e0"/><text x="185" y="303" text-anchor="middle" fill="#1c2024">CISA KEV</text>
+<rect x="255" y="276" width="80" height="40" rx="20" fill="#fcfcfd" stroke="#d9d9e0"/><text x="295" y="303" text-anchor="middle" fill="#1c2024">CISA</text>
+<rect x="345" y="276" width="180" height="40" rx="20" fill="#fcfcfd" stroke="#d9d9e0"/><text x="435" y="303" text-anchor="middle" fill="#1c2024">GitHub Advisory</text>
+<rect x="535" y="276" width="70" height="40" rx="20" fill="#fcfcfd" stroke="#d9d9e0"/><text x="570" y="303" text-anchor="middle" fill="#1c2024">JVN</text>
 </g>
 </svg>
