@@ -74,37 +74,50 @@ a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visibl
 .wrap { max-width: 1120px; margin-left: auto; margin-right: auto; padding-left: 40px; padding-right: 40px; }
 h1, h2 { text-wrap: balance; }
 
-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-top: 20px; padding-bottom: 20px; font-size: 0.875rem; }
-nav .brand { font-weight: 700; text-decoration: none; white-space: nowrap; }
-nav div { display: flex; gap: 24px; margin-left: auto; }
-nav div a { color: var(--color-text-secondary); text-decoration: none; white-space: nowrap; }
-nav div a:hover { color: var(--color-text); }
-/* the language switch, top right: the current language is plain text, the other a link */
-nav .lang { margin: 0; color: var(--color-text-secondary); white-space: nowrap; }
+/* brand, then the page links, the KO/EN switch and the GitHub icon on the right; the text color, not the secondary
+   gray, so the words hold up where the sphere's coastlines cross them */
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 20px; padding-bottom: 20px; font-size: 0.875rem; }
+/* the mark is the favicon: the dotted globe and the one red signal */
+nav .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 1.0625rem; font-weight: 750;
+  letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+nav .brand img { width: 26px; height: 26px; flex: none; }
+nav .links { display: flex; gap: 24px; margin-right: 4px; }
+nav .links a { color: var(--color-text); font-weight: 500; text-decoration: none; white-space: nowrap; }
+nav .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* the language switch: two segments, the current language filled */
+nav .lang { display: flex; margin: 0; padding: 2px; border: 1px solid var(--color-border); border-radius: 999px;
+  background: var(--color-bg); font-size: 0.75rem; font-weight: 650; line-height: 20px; }
+nav .lang > * { padding: 1px 9px; border-radius: 999px; text-decoration: none; }
 nav .lang a { color: var(--color-text-secondary); }
 nav .lang a:hover { color: var(--color-text); }
-nav .lang [aria-current] { color: var(--color-text); font-weight: 650; }
+nav .lang [aria-current] { background: var(--color-solid); color: var(--color-on-solid); }
+nav .gh { display: flex; padding: 2px; color: var(--color-text); }
+nav .gh:hover { color: var(--color-text-secondary); }
+nav .gh svg { width: 20px; height: 20px; }
 
 /* masthead: the README's 메일로 받기 button lands here; the margin keeps the nav in view, so the page opens at its top */
-.masthead { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: end;
+.masthead { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end;
   padding-top: 48px; padding-bottom: 56px; scroll-margin-top: 80px; }
 h1 { font-size: 3rem; line-height: 1.2; letter-spacing: -.04em; font-weight: 750; margin: 0 0 16px; max-width: 640px; }
 .sub { color: var(--color-text-secondary); font-size: 1.0625rem; margin: 0; max-width: 560px; }
-.signup label { display: block; font-weight: 650; font-size: 0.9375rem; margin-bottom: 8px; }
-.signup div { display: flex; gap: 8px; }
+/* under the subtitle: one rounded field with the button inside it, the label for screen readers only */
+.signup { max-width: 440px; margin-top: 28px; }
+.signup div { display: flex; gap: 8px; padding: 4px; border: 1px solid var(--color-field-border); border-radius: 999px; background: var(--color-field-bg); }
+.signup div:focus-within { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 input[type=email] {
-  flex: 1; min-width: 0; height: 44px; border-radius: 8px; border: 1px solid var(--color-field-border); background: var(--color-field-bg); color: var(--color-text);
-  padding: 0 16px; font: inherit; font-size: 0.9375rem;
+  flex: 1; min-width: 0; height: 40px; border: 0; background: none; color: var(--color-text);
+  padding: 0 0 0 14px; font: inherit; font-size: 0.9375rem;
 }
+input[type=email]:focus-visible { outline: none; }  /* the whole field shows the ring */
 input[type=email]::placeholder { color: var(--color-text-muted); }
 button {
-  height: 44px; border-radius: 8px; border: 0; background: var(--color-solid); color: var(--color-on-solid); font: inherit; font-weight: 650;
+  height: 40px; border-radius: 999px; border: 0; background: var(--color-solid); color: var(--color-on-solid); font: inherit; font-weight: 650;
   font-size: 0.9375rem; padding: 0 20px; cursor: pointer; white-space: nowrap;
 }
 button:hover { background: var(--color-solid-hover); }
 button:active { transform: translateY(1px); }
 button:disabled { background: var(--color-bg-muted); color: var(--color-text-secondary); cursor: not-allowed; }
-.signup .note { margin: 8px 0 0; color: var(--color-text-secondary); font-size: 0.875rem; }
+.signup .note { margin: 10px 0 0 18px; color: var(--color-text-secondary); font-size: 0.875rem; }
 
 /* the globe: a whole sphere on the right half of a tall masthead, the form over its lower left, fading out above
    today's list; absolutely placed, so it never shifts layout. A line map: soft land, thin coasts, faint red signals.
@@ -118,7 +131,7 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
   opacity: 0; transition: opacity 1.2s ease; }
 .globe canvas.on { opacity: 1; }
 /* a paper halo, as on a printed map, keeps the nav and headline legible where coastlines cross them */
-.top nav a, .top nav .lang, .masthead h1, .sub, .signup .note { text-shadow: 0 0 3px var(--color-bg), 0 0 3px var(--color-bg); }
+.top nav .brand, .top nav .links a, .masthead h1, .sub, .signup .note { text-shadow: 0 0 3px var(--color-bg), 0 0 3px var(--color-bg); }
 /* paper-colored haze behind the words that sit on the sphere: the map fades out right where the text is */
 .signup { position: relative; }
 .signup::before { content: ""; position: absolute; inset: -32px -40px; z-index: -1; pointer-events: none;
@@ -189,11 +202,13 @@ footer a { color: var(--color-text-secondary); }
 @media (max-width: 900px) {
   /* minmax(0, …): a bare 1fr takes the form's min-content (the field's intrinsic 244px plus the button), 360px,
      which clipped the title and the 메일로 받기 button at 320px */
-  .masthead { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
-  /* one column: the sphere rises from behind the form row (opaque field and button), so no lines or signals pass behind the
-     subtitle or the 이메일 주소 label; the masthead grows to keep most of the sphere in view above today's list */
-  .masthead { min-height: 0; padding-bottom: 450px; }
-  .globe canvas { left: 50%; top: 450px; width: 560px; }
+  .masthead { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  /* one column: the sphere sits in the masthead's bottom padding, anchored to the bottom so it starts just under the
+     helper line whatever the title's length, and no lines or signals pass behind the words or the form;
+     a short band of padding shows the sphere's upper part, cropped and faded, so today's list comes soon after the form */
+  .masthead { min-height: 0; padding-bottom: 300px; }
+  .globe canvas { left: 50%; top: auto; bottom: -171px; width: 480px; }
+  .globe { -webkit-mask-image: linear-gradient(black calc(100% - 120px), transparent); mask-image: linear-gradient(black calc(100% - 120px), transparent); }
   .it { grid-template-columns: 44px minmax(0, 1fr); }
   .why { grid-column: 2; }
   #faq { grid-template-columns: 1fr; }
@@ -201,14 +216,16 @@ footer a { color: var(--color-text-secondary); }
 @media (max-width: 560px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
   nav { padding-top: 16px; padding-bottom: 16px; font-size: 0.84375rem; }
-  /* two rows: the name and the language switch, then the page links */
-  nav div { gap: 16px; order: 1; width: 100%; margin-left: 0; }
-  nav .x { display: none; }
-  nav .lang { margin-left: auto; }  /* stays top right when a long name pushes it to its own row */
-  .masthead { padding-top: 24px; padding-bottom: 340px; scroll-margin-top: 64px; }
+  /* one row: the name, the language switch and GitHub; the page links are a scroll away */
+  nav { gap: 8px 10px; }
+  nav .links { display: none; }
+  /* a long name wraps inside its own box (the English one at 320px), so the switch and GitHub stay on its row */
+  nav .brand { flex: 1; min-width: 0; font-size: 0.9375rem; gap: 8px; white-space: normal; line-height: 1.25; }
+  nav .brand img { width: 24px; height: 24px; }
+  .masthead { padding-top: 24px; padding-bottom: 220px; scroll-margin-top: 64px; }
   h1 { font-size: 1.875rem; margin-bottom: 12px; }
-  /* a smaller whole sphere; starts below the label as above */
-  .globe canvas { left: 50%; top: 340px; width: 440px; }
+  /* a smaller whole sphere, placed as above */
+  .globe canvas { left: 50%; top: auto; bottom: -176px; width: 400px; }
   .sub { font-size: 1rem; }
   input[type=email] { font-size: 1rem; }
   #today h2 { font-size: 1.75rem; }
@@ -226,24 +243,25 @@ footer a { color: var(--color-text-secondary); }
 <div class="top">
 <div class="globe" aria-hidden="true"><canvas></canvas></div>
 <nav class="wrap" id="top">
-<a class="brand" href="#top">보안 취약점 소식</a>
-<div><a href="#today">오늘 목록</a><a href="#archive">날짜별 목록</a><a class="x" href="#sources">수집 출처</a><a href="https://github.com/ai-turn/security-news">GitHub</a></div>
-<p class="lang"><span aria-current="page">한국어</span> | <a href="en/" hreflang="en" lang="en">English</a></p>
+<a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="26" height="26">보안 취약점 소식</a>
+<div class="links"><a href="#today">오늘 목록</a><a href="#archive">날짜별 목록</a><a href="#sources">수집 출처</a></div>
+<p class="lang"><span aria-current="page">KO</span><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a></p>
+<a class="gh" href="https://github.com/ai-turn/security-news" aria-label="GitHub 저장소"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
 </nav>
 <header class="masthead wrap" id="subscribe">
 <div>
-<h1>매일 수집하는 전 세계 보안 취약점</h1>
+<h1>매일 수집하는 전&nbsp;세계 보안 취약점</h1>
 <p class="sub">최근 공개된 취약점을 한 줄씩 요약합니다.</p>
-</div>
 <form class="signup embeddable-buttondown-form" action="https://buttondown.com/api/emails/embed-subscribe/ai-turn" method="post">
-<label for="bd-email">이메일 주소</label>
+<label class="sr" for="bd-email">이메일 주소</label>
 <div>
-<input type="email" name="email" id="bd-email" placeholder="이메일 주소" autocomplete="email" required>
+<input type="email" name="email" id="bd-email" aria-describedby="bd-note" placeholder="name@example.com" autocomplete="email" required>
 <input type="hidden" name="embed" value="1">
 <button type="submit">메일로 받기</button>
 </div>
-
+<p class="note" id="bd-note">새 취약점이 있는 날 아침에 한 통 보냅니다. 언제든 해지할 수 있습니다.</p>
 </form>
+</div>
 </header>
 </div>
 <main>
@@ -301,7 +319,7 @@ footer a { color: var(--color-text-secondary); }
 </main>
 <footer class="wrap">
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치할 때는 원문 권고를 꼭 확인해 주세요.</p>
-<p>마지막 갱신은 2026-12-07 21:46(한국 시간)입니다. 날짜별 목록은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-07 22:17(한국 시간)입니다. 날짜별 목록은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </footer>
 <script type="module">
 // Decorative globe behind the masthead: an orthographic line map drawn with d3-geo on Canvas 2D, with red signals
