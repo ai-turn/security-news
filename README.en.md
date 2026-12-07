@@ -10,7 +10,7 @@
 </picture>
 
 <!-- badges:start -->
-[![New today](https://img.shields.io/badge/New%20today-0-60646c?style=flat-square&labelColor=1c2024)](news/2026-12-07.en.md) [![Actively exploited (KEV)](https://img.shields.io/badge/Actively%20exploited%20%28KEV%29-0-60646c?style=flat-square&labelColor=1c2024)](news/2026-12-07.en.md) [![Total](https://img.shields.io/badge/Total-1-60646c?style=flat-square&labelColor=1c2024)](news/) [![Last updated](https://img.shields.io/badge/Last%20updated-2026--12--07%2022%3A52%20KST-60646c?style=flat-square&labelColor=1c2024)](https://github.com/ai-turn/security-news/commits/main)
+[![New today](https://img.shields.io/badge/New%20today-0-60646c?style=flat-square&labelColor=1c2024)](news/2026-12-07.en.md) [![Actively exploited (KEV)](https://img.shields.io/badge/Actively%20exploited%20%28KEV%29-0-60646c?style=flat-square&labelColor=1c2024)](news/2026-12-07.en.md) [![Total](https://img.shields.io/badge/Total-1-60646c?style=flat-square&labelColor=1c2024)](news/) [![Last updated](https://img.shields.io/badge/Last%20updated-2026--12--07%2022%3A59%20KST-60646c?style=flat-square&labelColor=1c2024)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 <a href="https://ai-turn.github.io/security-news/en/#subscribe"><img src="https://img.shields.io/badge/%F0%9F%93%AC%20Get%20it%20by%20email-1c2024?style=for-the-badge" alt="📬 Get it by email" width="233"></a>
