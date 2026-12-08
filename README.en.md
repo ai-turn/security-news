@@ -1,5 +1,3 @@
-<p align="right"><a href="README.md">한국어</a> | <b>English</b></p>
-
 <div align="center">
 
 <picture>
@@ -9,15 +7,20 @@
 <img src="assets/banner.svg" alt="Security Vulnerability News: security vulnerabilities from around the world, collected daily" width="100%">
 </picture>
 
-<!-- badges:start -->
-[![New today](https://img.shields.io/badge/New%20today-16-60646c?style=flat-square&labelColor=1c2024)](news/2026-12-08.en.md) [![Actively exploited (KEV)](https://img.shields.io/badge/Actively%20exploited%20%28KEV%29-1-ce2c31?style=flat-square&labelColor=1c2024)](news/2026-12-08.en.md) [![Total](https://img.shields.io/badge/Total-17-60646c?style=flat-square&labelColor=1c2024)](news/) [![Last updated](https://img.shields.io/badge/Last%20updated-2026--12--08%2022%3A42%20KST-60646c?style=flat-square&labelColor=1c2024)](https://github.com/ai-turn/security-news/commits/main)
-<!-- badges:end -->
+**[Get it by email](https://ai-turn.github.io/security-news/en/#subscribe)** · [Site](https://ai-turn.github.io/security-news/en/) · [Daily lists](#daily-lists) · [한국어](README.md)
 
-<a href="https://ai-turn.github.io/security-news/en/#subscribe"><img src="https://img.shields.io/badge/Get%20it%20by%20email-1c2024?style=for-the-badge" alt="Get it by email" width="207"></a>&nbsp;&nbsp;<a href="https://ai-turn.github.io/security-news/en/">View the site</a>
+<!-- badges:start -->
+[![Today 16](https://img.shields.io/badge/Today-16-60646c)](news/2026-12-08.en.md) [![Exploited 1](https://img.shields.io/badge/Exploited-1-ce2c31)](news/2026-12-08.en.md) [![Total 17](https://img.shields.io/badge/Total-17-60646c)](news/) [![Updated 12-09 06:31 KST](https://img.shields.io/badge/Updated-12--09%2006%3A31%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
+<!-- badges:end -->
 
 </div>
 
-New vulnerabilities from KISA, CISA, GitHub Advisory and JVN are listed by date every day. The newsletter is sent in Korean.
+New vulnerabilities from KISA, CISA, GitHub Advisory and JVN are listed by date every day. Actively exploited and high-risk ones go out by email each morning, in Korean.
+
+<!-- mail:start -->
+<p align="center"><a href="https://ai-turn.github.io/security-news/en/#mail"><img src="assets/mail-2026-12-08.png" width="600" alt="The top of the Korean email sent on Dec 8"></a><br>
+<em>The email sent on Dec 8. Emails are in Korean.</em></p>
+<!-- mail:end -->
 
 <!-- title:start -->
 ## Vulnerabilities for Dec 8
@@ -28,17 +31,18 @@ Actively exploited vulnerabilities (CISA KEV) come first, the rest by CVSS score
 <!-- top:start -->
 5 of the 16 new vulnerabilities on Dec 8: 1 actively exploited, 2 Critical and 2 High. The full list is in the [daily list](news/2026-12-08.en.md).
 
-<table>
-<tr><th nowrap>Score</th><th>Vulnerability</th></tr>
-<tr><td nowrap><img src="https://img.shields.io/badge/9.3-ce2c31?style=flat-square" alt="9.3 Critical"></td><td><b>Microsoft Exchange Server</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693">CVE-2026-145693</a> <kbd>Actively exploited</kbd><br>When a user opens a crafted email in Outlook on the web, an attacker can read or send mail as that user.</td></tr>
-<tr><td nowrap><img src="https://img.shields.io/badge/9.8-ce2c31?style=flat-square" alt="9.8 Critical"></td><td><b>versity/versitygw</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-64854">CVE-2026-64854</a><br>When LDAP authentication is configured, a crafted access key lets someone extract a user&#x27;s secret key and log in as that user without prior authentication.</td></tr>
-<tr><td nowrap><img src="https://img.shields.io/badge/9.2-ce2c31?style=flat-square" alt="9.2 Critical"></td><td><b>openbao/openbao</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-104088">CVE-2026-104088</a><br>Some internal requests can be accepted as login requests, creating tokens that may have permissions attached.</td></tr>
-<tr><td nowrap>8.6</td><td><b>nextcloud-mcp-server</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-62970">CVE-2026-62970</a><br>The management API does not check passwords, so anyone who knows a username can change that user&#x27;s permissions and read account information.</td></tr>
-<tr><td nowrap>8.2</td><td><b>everos</b><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115875">CVE-2026-115875</a><br>A document filename containing a parent or absolute path can place the uploaded file outside the document directory.</td></tr>
-</table>
+- <img src="https://img.shields.io/badge/9.3-ce2c31" alt="9.3 Critical"> **Microsoft Exchange Server** · Actively exploited<br>When a user opens a crafted email in Outlook on the web, an attacker can read or send mail as that user.<br><sub>[CVE-2026-145693](https://nvd.nist.gov/vuln/detail/CVE-2026-145693)</sub>
+
+- <img src="https://img.shields.io/badge/9.8-ce2c31" alt="9.8 Critical"> **versity/versitygw**<br>When LDAP authentication is configured, a crafted access key lets someone extract a user's secret key and log in as that user without prior authentication.<br><sub>[CVE-2026-64854](https://nvd.nist.gov/vuln/detail/CVE-2026-64854) · Fixed in: 1.7.0</sub>
+
+- <img src="https://img.shields.io/badge/9.2-ce2c31" alt="9.2 Critical"> **openbao/openbao**<br>Some internal requests can be accepted as login requests, creating tokens that may have permissions attached.<br><sub>[CVE-2026-104088](https://nvd.nist.gov/vuln/detail/CVE-2026-104088) · Fixed in: v2 2.6.2</sub>
+
+- 8.6 **nextcloud-mcp-server**<br>The management API does not check passwords, so anyone who knows a username can change that user's permissions and read account information.<br><sub>[CVE-2026-62970](https://nvd.nist.gov/vuln/detail/CVE-2026-62970) · Fixed in: 0.126.4</sub>
+
+- 8.2 **everos**<br>A document filename containing a parent or absolute path can place the uploaded file outside the document directory.<br><sub>[CVE-2026-115875](https://nvd.nist.gov/vuln/detail/CVE-2026-115875) · Fixed in: 1.1.4, 1.2.1</sub>
 <!-- top:end -->
 
-## Archive
+## Daily lists
 
 <!-- news:start -->
 ### December 2026
