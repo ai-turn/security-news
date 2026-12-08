@@ -10,7 +10,7 @@
 </picture>
 
 <!-- badges:start -->
-[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-16%EA%B1%B4-60646c?style=flat-square&labelColor=1c2024)](news/2026-12-08.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-1%EA%B1%B4-ce2c31?style=flat-square&labelColor=1c2024)](news/2026-12-08.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-179%EA%B1%B4-60646c?style=flat-square&labelColor=1c2024)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--08%2022%3A28%20KST-60646c?style=flat-square&labelColor=1c2024)](https://github.com/ai-turn/security-news/commits/main)
+[![오늘 새 취약점](https://img.shields.io/badge/%EC%98%A4%EB%8A%98%20%EC%83%88%20%EC%B7%A8%EC%95%BD%EC%A0%90-16%EA%B1%B4-60646c?style=flat-square&labelColor=1c2024)](news/2026-12-08.md) [![실제 악용 확인(KEV)](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9%20%ED%99%95%EC%9D%B8%28KEV%29-1%EA%B1%B4-ce2c31?style=flat-square&labelColor=1c2024)](news/2026-12-08.md) [![누적](https://img.shields.io/badge/%EB%88%84%EC%A0%81-179%EA%B1%B4-60646c?style=flat-square&labelColor=1c2024)](news/) [![마지막 갱신](https://img.shields.io/badge/%EB%A7%88%EC%A7%80%EB%A7%89%20%EA%B0%B1%EC%8B%A0-2026--12--08%2022%3A42%20KST-60646c?style=flat-square&labelColor=1c2024)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 <a href="https://ai-turn.github.io/security-news/#subscribe"><img src="https://img.shields.io/badge/%EB%A9%94%EC%9D%BC%EB%A1%9C%20%EB%B0%9B%EA%B8%B0-1c2024?style=for-the-badge" alt="메일로 받기" width="131"></a>&nbsp;&nbsp;<a href="https://ai-turn.github.io/security-news/">사이트에서 보기</a>
@@ -26,7 +26,7 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 날짜�
 실제 악용이 확인된 취약점(CISA KEV)이 먼저 나오고, 나머지는 CVSS 점수가 높은 순서로 나옵니다.
 
 <!-- top:start -->
-12월 8일 새 취약점 16건 가운데 위험도가 높은 5건입니다. 전체는 [날짜별 목록](news/2026-12-08.md)에 있습니다.
+12월 8일 새 취약점 16건 가운데 실제 악용 확인 1건, Critical 2건과 High 2건입니다. 전체는 [날짜별 목록](news/2026-12-08.md)에 있습니다.
 
 <table>
 <tr><th nowrap>점수</th><th>취약점</th></tr>

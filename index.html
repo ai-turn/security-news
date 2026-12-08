@@ -159,7 +159,10 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
 #today .warn { margin: 8px 0 16px; padding: 10px 14px; border-radius: 8px; background: var(--color-bg-subtle); color: var(--color-text);
   font-size: 0.9375rem; font-weight: 650; }
 .why p { margin: 0; color: var(--color-text); font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
-#today .more { margin: 16px 0 0; color: var(--color-text-secondary); font-size: 0.9375rem; }
+/* below High: folded under the list, closed by default; the summary is a quiet row in the list's own rhythm */
+.fold > summary { font-size: 0.9375rem; font-weight: 650; color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-subtle); }
+.fold > summary:hover { color: var(--color-text); }
+.fold .items { border-top: 0; }
 .why p.fx { margin-top: 4px; color: var(--color-text-secondary); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
 /* the example email: an inbox where the latest mail arrives on top; opened, the real email sits beside the list (below
@@ -225,13 +228,13 @@ h3 { margin: 0 0 4px; font-size: 0.875rem; font-weight: 650; color: var(--color-
 
 /* FAQ: hairlines only, the questions beside their heading */
 #faq { margin-top: 120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 56px; align-items: start; }
-details { border-top: 1px solid var(--color-border-subtle); }
-details:last-child { border-bottom: 1px solid var(--color-border-subtle); }
+#faq details { border-top: 1px solid var(--color-border-subtle); }
+#faq details:last-child { border-bottom: 1px solid var(--color-border-subtle); }
 summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 650; font-size: 1.0625rem; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--color-text-secondary); font-weight: 400; font-size: 1.25rem; line-height: 1; }
-details[open] summary::after { content: "−"; }
-details p { margin: -4px 0 16px; color: var(--color-text-secondary); font-size: 0.9375rem; }
+details[open] > summary::after { content: "−"; }
+#faq details p { margin: -4px 0 16px; color: var(--color-text-secondary); font-size: 0.9375rem; }
 footer { padding-top: 120px; padding-bottom: 48px; color: var(--color-text-muted); font-size: 0.8125rem; }
 footer p { margin: 0 0 4px; }
 footer a { color: var(--color-text-secondary); }
@@ -321,9 +324,13 @@ footer a { color: var(--color-text-secondary); }
 <li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>nyaruka/phonenumbers</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81193">CVE-2026-81193</a></small></div><div class="why"><p>전화번호 문자열에서 tel:이 ;phone-context= 뒤에 오면 이를 읽는 작업이 오류로 중단됩니다.</p><p class="fx">수정 버전: v1 1.8.1, v2 2.0.4</p></div></li>
 <li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>org.openidentityplatform.opendj:opendj-server-legacy</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-62375">CVE-2026-62375</a></small></div><div class="why"><p>검색 권한이 있는 사용자가 조작된 VLV 검색 요청을 보내면 서버 메모리가 고갈되거나 검색 작업이 중단됩니다.</p><p class="fx">수정 버전: 5.1.2</p></div></li>
 <li class="it"><span class="sc high" title="High">7.1</span><div class="what"><b>tar</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140119">CVE-2026-140119</a> 외 1건</small></div><div class="why"><p>링크 대상 경로가 매우 깊은 압축 파일을 비동기로 풀면 메모리가 고갈되어 Node.js 프로세스가 종료됩니다.</p><p class="fx">수정 버전: 8.0.0</p></div></li>
+</ol>
+<details class="fold"><summary>Medium 이하 2건 더 보기</summary>
+<ol class="items">
 <li class="it"><span class="sc med" title="Medium">6.8</span><div class="what"><b>TP-Link Deco BE68</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85785">CVE-2026-85785</a></small></div><div class="why"><p>운영체제 명령을 주입할 수 있는 취약점이 있지만 세부 내용은 공개되지 않았습니다.</p><p class="fx">수정 버전 없음</p></div></li>
 <li class="it"><span class="sc med" title="Medium">5.0</span><div class="what"><b>Kaikeichobo-shusihoukokusyotousakusei Software</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131907">CVE-2026-131907</a></small></div><div class="why"><p>웹페이지에 악성 스크립트를 삽입할 수 있는 취약점이 있지만 세부 내용은 공개되지 않았습니다.</p><p class="fx">수정 버전 없음</p></div></li>
 </ol>
+</details>
 </section>
 <section id="mail" class="wrap">
 <h2>보내는 메일</h2>
@@ -397,7 +404,7 @@ footer a { color: var(--color-text-secondary); }
 </main>
 <footer class="wrap">
 <p>자동으로 수집하고 요약하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치할 때는 원문 권고를 꼭 확인해 주세요.</p>
-<p>마지막 갱신은 2026-12-08 22:28(한국 시간)입니다. 날짜별 목록은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-08 22:42(한국 시간)입니다. 날짜별 목록은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </footer>
 <script>
 // The example email (#mail): the latest mail slides into the inbox once, when the panel scrolls into view; opening it

@@ -10,7 +10,7 @@
 </picture>
 
 <!-- badges:start -->
-[![New today](https://img.shields.io/badge/New%20today-16-60646c?style=flat-square&labelColor=1c2024)](news/2026-12-08.en.md) [![Actively exploited (KEV)](https://img.shields.io/badge/Actively%20exploited%20%28KEV%29-1-ce2c31?style=flat-square&labelColor=1c2024)](news/2026-12-08.en.md) [![Total](https://img.shields.io/badge/Total-17-60646c?style=flat-square&labelColor=1c2024)](news/) [![Last updated](https://img.shields.io/badge/Last%20updated-2026--12--08%2022%3A28%20KST-60646c?style=flat-square&labelColor=1c2024)](https://github.com/ai-turn/security-news/commits/main)
+[![New today](https://img.shields.io/badge/New%20today-16-60646c?style=flat-square&labelColor=1c2024)](news/2026-12-08.en.md) [![Actively exploited (KEV)](https://img.shields.io/badge/Actively%20exploited%20%28KEV%29-1-ce2c31?style=flat-square&labelColor=1c2024)](news/2026-12-08.en.md) [![Total](https://img.shields.io/badge/Total-17-60646c?style=flat-square&labelColor=1c2024)](news/) [![Last updated](https://img.shields.io/badge/Last%20updated-2026--12--08%2022%3A42%20KST-60646c?style=flat-square&labelColor=1c2024)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 <a href="https://ai-turn.github.io/security-news/en/#subscribe"><img src="https://img.shields.io/badge/Get%20it%20by%20email-1c2024?style=for-the-badge" alt="Get it by email" width="207"></a>&nbsp;&nbsp;<a href="https://ai-turn.github.io/security-news/en/">View the site</a>
@@ -26,7 +26,7 @@ New vulnerabilities from KISA, CISA, GitHub Advisory and JVN are listed by date 
 Actively exploited vulnerabilities (CISA KEV) come first, the rest by CVSS score.
 
 <!-- top:start -->
-The 5 highest-risk of the 16 new vulnerabilities on Dec 8. The full list is in the [daily list](news/2026-12-08.en.md).
+5 of the 16 new vulnerabilities on Dec 8: 1 actively exploited, 2 Critical and 2 High. The full list is in the [daily list](news/2026-12-08.en.md).
 
 <table>
 <tr><th nowrap>Score</th><th>Vulnerability</th></tr>
