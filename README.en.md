@@ -10,7 +10,7 @@
 **[Get it by email](https://ai-turn.github.io/security-news/en/#subscribe)** · [Site](https://ai-turn.github.io/security-news/en/) · [Daily lists](#daily-lists) · [한국어](README.md)
 
 <!-- badges:start -->
-[![Today 42](https://img.shields.io/badge/Today-42-60646c)](news/2026-12-10.en.md) [![Exploited 6](https://img.shields.io/badge/Exploited-6-ce2c31)](news/2026-12-10.en.md) [![Total 84](https://img.shields.io/badge/Total-84-60646c)](news/) [![Updated 12-10 08:33 KST](https://img.shields.io/badge/Updated-12--10%2008%3A33%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
+[![Today 26](https://img.shields.io/badge/Today-26-60646c)](news/2026-12-11.en.md) [![Exploited 4](https://img.shields.io/badge/Exploited-4-ce2c31)](news/2026-12-11.en.md) [![Total 110](https://img.shields.io/badge/Total-110-60646c)](news/) [![Updated 12-11 08:31 KST](https://img.shields.io/badge/Updated-12--11%2008%3A31%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 </div>
@@ -18,48 +18,40 @@
 New vulnerabilities from KISA, CISA, GitHub Advisory and JVN are listed by date every day. Actively exploited and high-risk ones go out by email each morning, in Korean.
 
 <!-- mail:start -->
-<p align="center"><a href="https://ai-turn.github.io/security-news/en/#mail"><img src="assets/mail-2026-12-10.png" width="600" alt="The top of the Korean email sent on Dec 10"></a><br>
-<em>The email sent on Dec 10. Emails are in Korean.</em></p>
+<p align="center"><a href="https://ai-turn.github.io/security-news/en/#mail"><img src="assets/mail-2026-12-11.png" width="600" alt="The top of the Korean email sent on Dec 11"></a><br>
+<em>The email sent on Dec 11. Emails are in Korean.</em></p>
 <!-- mail:end -->
 
 <!-- title:start -->
-## Vulnerabilities for Dec 10
+## Vulnerabilities for Dec 11
 <!-- title:end -->
 
 Actively exploited vulnerabilities (CISA KEV) come first, the rest by CVSS score.
 
 <!-- top:start -->
-15 of the 42 new vulnerabilities on Dec 10: 6 actively exploited, 6 Critical and 3 with no score. The full list is in the [daily list](news/2026-12-10.en.md).
+11 of the 26 new vulnerabilities on Dec 11: 4 actively exploited, 2 Critical and 5 with no score. The full list is in the [daily list](news/2026-12-11.en.md).
 
-- <img src="https://img.shields.io/badge/9.9-ce2c31" alt="9.9 Critical"> **Microsoft .NET Framework** · Actively exploited<br>A crafted HTTP request path lets anyone execute code in an affected application without logging in.<br><sub>[CVE-2026-44816](https://nvd.nist.gov/vuln/detail/CVE-2026-44816)</sub>
+- <img src="https://img.shields.io/badge/9.6-ce2c31" alt="9.6 Critical"> **Fortinet FortiAnalyzer and FortiManager** · Actively exploited<br>Crafted HTTP or HTTPS requests can run administrative commands on the device without logging in.<br><sub>[CVE-2026-147577](https://nvd.nist.gov/vuln/detail/CVE-2026-147577)</sub>
 
-- 7.8 **Linux Kernel** · Actively exploited<br>Detaching a BPF program while other tasks still access it can corrupt memory and let a local user gain root privileges.<br><sub>[CVE-2026-52910](https://nvd.nist.gov/vuln/detail/CVE-2026-52910)</sub>
+- <img src="https://img.shields.io/badge/9.1-ce2c31" alt="9.1 Critical"> **JetBrains TeamCity** · Actively exploited<br>A flaw in build-agent registration lets an unauthenticated user take over an agent, access build secrets, and alter build results.<br><sub>[CVE-2026-136858](https://nvd.nist.gov/vuln/detail/CVE-2026-136858)</sub>
 
-- 3.5 **Meta Platforms WhatsApp** · Actively exploited<br>A crafted ad reply displaying media from an attacker-controlled address exposes the device's IP address to the attacker.<br><sub>[CVE-2026-23871](https://nvd.nist.gov/vuln/detail/CVE-2026-23871)</sub>
+- 8.3 **Palo Alto Networks PAN-OS** · Actively exploited<br>SAML authentication fails to verify cryptographic signatures correctly, letting an unauthenticated user disrupt service or make the firewall send unauthorized requests to internal services.<br><sub>[CVE-2026-0342](https://nvd.nist.gov/vuln/detail/CVE-2026-0342)</sub>
 
-- No score **F5 BIG-IP APM** · Actively exploited<br>When APM and a VDI profile are configured, a crafted request lets anyone run code without logging in.<br><sub>[CVE-2026-145717](https://nvd.nist.gov/vuln/detail/CVE-2026-145717)</sub>
+- 8.1 **Microsoft Windows** · Actively exploited<br>Incorrect path matching can let an unauthenticated user run code over the network when an application uses ASP.NET Forms authentication and configuration-based access restrictions.<br><sub>[CVE-2026-105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519)</sub>
 
-- No score **F5 AI Guardrails and Red Team** · Actively exploited<br>When the non-default CAI\_MODERATOR\_ALLOW\_WORKFLOW\_PRIVATE\_URL setting is enabled, a high-level administrator can send HTTP requests to local network services.<br><sub>[CVE-2026-144435](https://nvd.nist.gov/vuln/detail/CVE-2026-144435)</sub>
+- <img src="https://img.shields.io/badge/10.0-ce2c31" alt="10.0 Critical"> **Adobe**<br>Adobe fixed seven flaws in ColdFusion. They include flaws that allow code injection.<br><sub>[CVE-2026-130526](https://nvd.nist.gov/vuln/detail/CVE-2026-130526) · Fixed in: 2023.27, 2025.15</sub>
 
-- No score **Cisco Secure Email Gateway** · Actively exploited<br>An email with code in certain SMTP headers can run commands as root on the server without authentication.<br><sub>[CVE-2026-131530](https://nvd.nist.gov/vuln/detail/CVE-2026-131530)</sub>
+- <img src="https://img.shields.io/badge/9.8-ce2c31" alt="9.8 Critical"> **Sunhillo Sureline**<br>Six flaws were disclosed in Sunhillo Sureline. One lets anyone who can reach the support menu use a shared secret to run commands with root privileges.<br><sub>[CVE-2021-36380](https://nvd.nist.gov/vuln/detail/CVE-2021-36380)</sub>
 
-- <img src="https://img.shields.io/badge/10.0-ce2c31" alt="10.0 Critical"> **@enclave-vm/core**<br>Even with default settings, a script can obtain a host function and run code outside its isolated environment.<br><sub>[CVE-2026-129311](https://nvd.nist.gov/vuln/detail/CVE-2026-129311) · Fixed in: 2.19.0</sub>
+- No score **Systerel S2OPC**<br>When run as a Discovery Server, the software accepts unauthenticated server registrations, allowing forged discovery entries.<br><sub>[CVE-2026-142466](https://nvd.nist.gov/vuln/detail/CVE-2026-142466) · Fixed in: 1.7.4</sub>
 
-- <img src="https://img.shields.io/badge/10.0-ce2c31" alt="10.0 Critical"> **enclave-vm**<br>A crafted return value exposes a host function that can be used to run code outside the isolated environment.<br><sub>[CVE-2026-85283](https://nvd.nist.gov/vuln/detail/CVE-2026-85283) · Fixed in: 2.15.0</sub>
+- No score **MQTT Engine, AWS Injector, Azure…**<br>Two flaws were disclosed in five Cirrus Link Solutions products, including MQTT Engine and AWS Injector. One lets anyone who can reach the database port run SQL using an administrator account with an empty password.<br><sub>[CVE-2026-129747](https://nvd.nist.gov/vuln/detail/CVE-2026-129747)</sub>
 
-- <img src="https://img.shields.io/badge/9.5-ce2c31" alt="9.5 Critical"> **@circleci/mcp-server-circleci**<br>A crafted file name runs arbitrary commands in a CircleCI job, without authentication in shared-token remote deployments.<br><sub>[CVE-2026-95856](https://nvd.nist.gov/vuln/detail/CVE-2026-95856) · Fixed in: 0.16.1</sub>
+- No score **Dynon SkyView HDX EFIS**<br>Four flaws were disclosed in Dynon SkyView HDX SV-HDX1100 and SV-HDX800. One lets a local user run commands as root without authentication.<br><sub>[CVE-2026-126927](https://nvd.nist.gov/vuln/detail/CVE-2026-126927)</sub>
 
-- <img src="https://img.shields.io/badge/9.3-ce2c31" alt="9.3 Critical"> **zitadel/zitadel**<br>Anyone who knows a login name can register a passkey before password verification and take over that account.<br><sub>[CVE-2026-110796](https://nvd.nist.gov/vuln/detail/CVE-2026-110796) · Fixed in: 1.80.0-v2.20.0.20260729034556-6fa5c0e66275</sub>
+- No score **Sungrow Logger1000A**<br>Four flaws were disclosed in Sungrow Logger1000A. One lets a user access the device using publicly known credentials on a management interface.<br><sub>[CVE-2026-125935](https://nvd.nist.gov/vuln/detail/CVE-2026-125935) · Fixed in: LOGGER-SV300.001.00.P065B002</sub>
 
-- <img src="https://img.shields.io/badge/9.2-ce2c31" alt="9.2 Critical"> **org.geoserver:gs-main**<br>Anyone who knows the default remember-me key and an administrator's stored password digest can forge an administrator login cookie.<br><sub>[CVE-2026-129245](https://nvd.nist.gov/vuln/detail/CVE-2026-129245) · Fixed in: 3.0.2, 2.28.6, 2.27.7</sub>
-
-- <img src="https://img.shields.io/badge/9.1-ce2c31" alt="9.1 Critical"> **org.geoserver:gs-restconfig**<br>A REST API administrator can upload an executable file to a web application folder and run code on the server.<br><sub>[CVE-2024-35233](https://nvd.nist.gov/vuln/detail/CVE-2024-35233) · Fixed in: 2.27.6, 2.28.5</sub>
-
-- No score **Fortinet**<br>Fortinet fixed one flaw in FortiAnalyzer and FortiManager. The flaw lets the server send requests to unintended addresses.<br><sub>[CVE-2026-126260](https://nvd.nist.gov/vuln/detail/CVE-2026-126260) · Fixed in: 7.4.12, 7.6.8, 8.0.1</sub>
-
-- No score **TeamViewer**<br>TeamViewer fixed one flaw in Full Client, Host, Quick Support, Portable, Windows ARM Client, Assist AR, Assist AR Smartglasses and Android TeamViewerSDK. The flaw allows remote code execution.<br><sub>[CVE-2026-125690](https://nvd.nist.gov/vuln/detail/CVE-2026-125690) · Fixed in: 15.84.7, 15.84.325, 15.84.419 [and 6 more](https://www.boho.or.kr/kr/bbs/view.do?searchCnd=&bbsId=B0000133&searchWrd=&menuNo=205020&pageIndex=1&categoryCode=&nttId=73309)</sub>
-
-- No score **SAP**<br>SAP fixed seven flaws in NetWeaver, ABAP Platform, Web Dispatcher, Gateway, HANA and Extended Passport. They include a code injection flaw.<br><sub>[CVE-2026-89109](https://nvd.nist.gov/vuln/detail/CVE-2026-89109)</sub>
+- No score **CyberPower Systems PowerPanel Business…**<br>CyberPower fixed two flaws in PowerPanel Business. They include a file upload flaw that can allow arbitrary code execution.<br><sub>[CVE-2026-120992](https://nvd.nist.gov/vuln/detail/CVE-2026-120992) · Fixed in: v4.13</sub>
 <!-- top:end -->
 
 ## Daily lists
@@ -67,6 +59,7 @@ Actively exploited vulnerabilities (CISA KEV) come first, the rest by CVSS score
 <!-- news:start -->
 ### December 2026
 
+- [Dec 11](news/2026-12-11.en.md): Fortinet FortiAnalyzer and FortiManager and 25 more, including 4 Critical and 16 High
 - [Dec 10](news/2026-12-10.en.md): Microsoft .NET Framework and 41 more, including 11 Critical and 24 High
 - [Dec 9](news/2026-12-09.en.md): gogs.io/gogs and 24 more, including 4 Critical and 16 High
 - [Dec 8](news/2026-12-08.en.md): Microsoft Exchange Server and 15 more, including 3 Critical and 11 High
@@ -86,10 +79,10 @@ All daily lists are in the [news folder](news/).
 <!-- sources:start -->
 <table>
 <tr><th nowrap>Source</th><th nowrap>Region</th><th>Scope</th><th nowrap>Today</th></tr>
-<tr><td nowrap><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133"><b>KISA KrCERT/CC</b></a></td><td nowrap>Korea</td><td>Security update notices</td><td align="center" nowrap>3</td></tr>
-<tr><td nowrap><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"><b>CISA KEV</b></a></td><td nowrap>US</td><td>Actively exploited</td><td align="center" nowrap>6</td></tr>
-<tr><td nowrap><a href="https://www.cisa.gov/news-events/cybersecurity-advisories"><b>CISA advisories</b></a></td><td nowrap>US</td><td>Industrial control systems and medical devices included</td><td align="center" nowrap>0</td></tr>
-<tr><td nowrap><a href="https://github.com/advisories"><b>GitHub Advisory</b></a></td><td nowrap>Open source</td><td>High severity and above</td><td align="center" nowrap>32</td></tr>
+<tr><td nowrap><a href="https://www.boho.or.kr/kr/bbs/list.do?menuNo=205020&amp;bbsId=B0000133"><b>KISA KrCERT/CC</b></a></td><td nowrap>Korea</td><td>Security update notices</td><td align="center" nowrap>4</td></tr>
+<tr><td nowrap><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"><b>CISA KEV</b></a></td><td nowrap>US</td><td>Actively exploited</td><td align="center" nowrap>4</td></tr>
+<tr><td nowrap><a href="https://www.cisa.gov/news-events/cybersecurity-advisories"><b>CISA advisories</b></a></td><td nowrap>US</td><td>Industrial control systems and medical devices included</td><td align="center" nowrap>7</td></tr>
+<tr><td nowrap><a href="https://github.com/advisories"><b>GitHub Advisory</b></a></td><td nowrap>Open source</td><td>High severity and above</td><td align="center" nowrap>10</td></tr>
 <tr><td nowrap><a href="https://jvndb.jvn.jp/index.html"><b>JVN iPedia</b></a></td><td nowrap>Japan</td><td>Mostly Japanese products</td><td align="center" nowrap>1</td></tr>
 </table>
 <!-- sources:end -->
