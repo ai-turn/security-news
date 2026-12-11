@@ -4,13 +4,13 @@
 <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/banner-mobile-dark.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
 <source media="(max-width: 600px)" srcset="assets/banner-mobile.svg">
-<img src="assets/banner.svg" alt="보안 취약점 소식: 매일 수집하는 전 세계 보안 취약점" width="100%">
+<img src="assets/banner.svg" alt="보안 취약점 브리핑: 매일, 공개되는 보안 취약점을 확인합니다." width="100%">
 </picture>
 
 **[메일로 받기](https://ai-turn.github.io/security-news/#subscribe)** · [사이트](https://ai-turn.github.io/security-news/) · [날짜별 목록](#날짜별-목록) · [English](README.en.md)
 
 <!-- badges:start -->
-[![오늘 26건](https://img.shields.io/badge/%EC%98%A4%EB%8A%98-26%EA%B1%B4-60646c)](news/2026-12-11.md) [![실제 악용 4건](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9-4%EA%B1%B4-ce2c31)](news/2026-12-11.md) [![누적 272건](https://img.shields.io/badge/%EB%88%84%EC%A0%81-272%EA%B1%B4-60646c)](news/) [![갱신 12-11 08:31 KST](https://img.shields.io/badge/%EA%B0%B1%EC%8B%A0-12--11%2008%3A31%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
+[![오늘 26건](https://img.shields.io/badge/%EC%98%A4%EB%8A%98-26%EA%B1%B4-60646c)](news/2026-12-11.md) [![실제 악용 4건](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9-4%EA%B1%B4-ce2c31)](news/2026-12-11.md) [![누적 272건](https://img.shields.io/badge/%EB%88%84%EC%A0%81-272%EA%B1%B4-60646c)](news/) [![갱신 12-12 01:30 KST](https://img.shields.io/badge/%EA%B0%B1%EC%8B%A0-12--12%2001%3A30%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 </div>
@@ -29,7 +29,7 @@ KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 매일 날짜�
 실제 악용이 확인된 취약점(CISA KEV)이 먼저 나오고, 나머지는 CVSS 점수가 높은 순서로 나옵니다.
 
 <!-- top:start -->
-12월 11일 새 취약점 26건 가운데 실제 악용 확인 4건, Critical 2건과 점수가 없는 5건입니다. 전체는 [날짜별 목록](news/2026-12-11.md)에 있습니다.
+12월 11일 새 취약점 26건 가운데 실제 악용 4건, Critical 4건, High 2건, 점수가 없는 5건을 먼저 보여 줍니다. 전체는 [날짜별 목록](news/2026-12-11.md)에 있습니다.
 
 - <img src="https://img.shields.io/badge/9.6-ce2c31" alt="9.6 Critical"> **Fortinet FortiAnalyzer and FortiManager** · 실제 악용 확인<br>조작한 HTTP나 HTTPS 요청을 보내면 로그인하지 않고 장치에서 관리자 명령을 실행할 수 있습니다.<br><sub>[CVE-2026-147577](https://nvd.nist.gov/vuln/detail/CVE-2026-147577)</sub>
 

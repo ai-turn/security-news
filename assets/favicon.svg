@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>.t{fill:#1c2024}.r{stroke:#1c2024}.d{stroke:#fcfcfd}@media (prefers-color-scheme:dark){.t{fill:#fcfcfd}.r{stroke:#fcfcfd}.d{stroke:#1c2024}}</style><rect class="t" width="32" height="32" rx="7"/><g class="d" fill="none" stroke-width="1.8"><circle cx="15" cy="17" r="10"/><ellipse cx="15" cy="17" rx="4" ry="10"/><path d="M5 17h20"/></g><circle class="r" cx="21.6" cy="10.6" r="3.4" fill="#ce2c31" stroke-width="1.6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Vulnerability Briefing mark (B2): indigo sheet, ink folded corner; the serif N's right stem rises into the fold -->
+  <path d="M7 2 H21.5 L30 10.5 V25 A5 5 0 0 1 25 30 H7 A5 5 0 0 1 2 25 V7 A5 5 0 0 1 7 2 Z" fill="#3e63dd"/>
+  <path d="M21.5 2 V7.5 A3 3 0 0 0 24.5 10.5 H30 Z" fill="#1c2024"/>
+  <path d="M8.4 10.2 H13.2 L21.3 21.6 V10.2 H23.3 V25.2 H21.1 L11.9 12.6 V22.6 A1.6 1.6 0 0 0 13.5 24.2 H13.9 V25.2 H8 V24.2 H8.4 A1.6 1.6 0 0 0 10 22.6 V12.4 L9.4 11.2 H8.4 Z" fill="#fcfcfd"/>
+  <path d="M21.3 10.4 V4.3 L23.3 6.3 V10.4 Z" fill="#fcfcfd"/>
+</svg>

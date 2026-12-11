@@ -4,13 +4,13 @@
 <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/banner-mobile-dark.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
 <source media="(max-width: 600px)" srcset="assets/banner-mobile.svg">
-<img src="assets/banner.svg" alt="Security Vulnerability News: security vulnerabilities from around the world, collected daily" width="100%">
+<img src="assets/banner.svg" alt="Vulnerability Briefing: Check newly disclosed security vulnerabilities, every day." width="100%">
 </picture>
 
 **[Get it by email](https://ai-turn.github.io/security-news/en/#subscribe)** · [Site](https://ai-turn.github.io/security-news/en/) · [Daily lists](#daily-lists) · [한국어](README.md)
 
 <!-- badges:start -->
-[![Today 26](https://img.shields.io/badge/Today-26-60646c)](news/2026-12-11.en.md) [![Exploited 4](https://img.shields.io/badge/Exploited-4-ce2c31)](news/2026-12-11.en.md) [![Total 110](https://img.shields.io/badge/Total-110-60646c)](news/) [![Updated 12-11 08:31 KST](https://img.shields.io/badge/Updated-12--11%2008%3A31%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
+[![Today 26](https://img.shields.io/badge/Today-26-60646c)](news/2026-12-11.en.md) [![Exploited 4](https://img.shields.io/badge/Exploited-4-ce2c31)](news/2026-12-11.en.md) [![Total 110](https://img.shields.io/badge/Total-110-60646c)](news/) [![Updated 12-12 01:30 KST](https://img.shields.io/badge/Updated-12--12%2001%3A30%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 </div>
@@ -29,7 +29,7 @@ New vulnerabilities from KISA, CISA, GitHub Advisory and JVN are listed by date 
 Actively exploited vulnerabilities (CISA KEV) come first, the rest by CVSS score.
 
 <!-- top:start -->
-11 of the 26 new vulnerabilities on Dec 11: 4 actively exploited, 2 Critical and 5 with no score. The full list is in the [daily list](news/2026-12-11.en.md).
+Of the 26 new vulnerabilities on Dec 11, these come first: 4 actively exploited, 4 Critical, 2 High and 5 with no score. The full list is in the [daily list](news/2026-12-11.en.md).
 
 - <img src="https://img.shields.io/badge/9.6-ce2c31" alt="9.6 Critical"> **Fortinet FortiAnalyzer and FortiManager** · Actively exploited<br>Crafted HTTP or HTTPS requests can run administrative commands on the device without logging in.<br><sub>[CVE-2026-147577](https://nvd.nist.gov/vuln/detail/CVE-2026-147577)</sub>
 
