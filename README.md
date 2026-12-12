@@ -10,7 +10,7 @@
 **[메일로 받기](https://ai-turn.github.io/security-news/#subscribe)** · [사이트](https://ai-turn.github.io/security-news/) · [날짜별 목록](#날짜별-목록) · [English](README.en.md)
 
 <!-- badges:start -->
-[![오늘 35건](https://img.shields.io/badge/%EC%98%A4%EB%8A%98-35%EA%B1%B4-60646c)](news/2026-12-12.md) [![실제 악용 1건](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9-1%EA%B1%B4-ce2c31)](news/2026-12-12.md) [![누적 307건](https://img.shields.io/badge/%EB%88%84%EC%A0%81-307%EA%B1%B4-60646c)](news/) [![갱신 12-12 08:32 KST](https://img.shields.io/badge/%EA%B0%B1%EC%8B%A0-12--12%2008%3A32%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
+[![오늘 35건](https://img.shields.io/badge/%EC%98%A4%EB%8A%98-35%EA%B1%B4-60646c)](news/2026-12-12.md) [![실제 악용 1건](https://img.shields.io/badge/%EC%8B%A4%EC%A0%9C%20%EC%95%85%EC%9A%A9-1%EA%B1%B4-ce2c31)](news/2026-12-12.md) [![누적 307건](https://img.shields.io/badge/%EB%88%84%EC%A0%81-307%EA%B1%B4-60646c)](news/) [![갱신 12-12 22:49 KST](https://img.shields.io/badge/%EA%B0%B1%EC%8B%A0-12--12%2022%3A49%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 </div>

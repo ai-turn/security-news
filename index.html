@@ -17,19 +17,19 @@
 <meta property="og:url" content="https://ai-turn.github.io/security-news/">
 <meta property="og:title" content="보안 취약점 브리핑 · 매일, 공개되는 보안 취약점을 확인합니다">
 <meta property="og:description" content="매일, 공개되는 보안 취약점을 확인합니다. KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 한곳에 모아, 실제 공격에 쓰이는 것부터 정리합니다.">
-<meta property="og:image" content="https://ai-turn.github.io/security-news/assets/banner.png">
+<meta property="og:image" content="https://ai-turn.github.io/security-news/assets/banner.png?v=cd46bed7">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="보안 취약점 브리핑 · 매일, 공개되는 보안 취약점을 확인합니다">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="보안 취약점 브리핑 · 매일, 공개되는 보안 취약점을 확인합니다">
 <meta name="twitter:description" content="매일, 공개되는 보안 취약점을 확인합니다. KISA, CISA, GitHub Advisory, JVN에 새로 올라온 취약점을 한곳에 모아, 실제 공격에 쓰이는 것부터 정리합니다.">
-<meta name="twitter:image" content="https://ai-turn.github.io/security-news/assets/banner.png">
+<meta name="twitter:image" content="https://ai-turn.github.io/security-news/assets/banner.png?v=cd46bed7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "보안 취약점 브리핑", "alternateName": "Vulnerability Briefing", "url": "https://ai-turn.github.io/security-news/", "inLanguage": "ko"}</script>
-<link rel="icon" href="assets/favicon.ico" sizes="32x32">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="assets/site.webmanifest">
+<link rel="icon" href="assets/favicon.ico?v=2a131d4a" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg?v=8ca1865e" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3dcb91a3">
+<link rel="manifest" href="assets/site.webmanifest?v=afb31fce">
 <link rel="preload" href="assets/fonts/pretendard-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -229,10 +229,11 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
 
 /* the example email: a scene driven by the page's own scroll, never hijacked. A tall track (.scene) holds a sticky
    stage; the script turns how far the track has scrolled into --t per notification (it drops in), --b (the email slides
-   up and opens) and --c (the phone grows into a desktop-width email). Scrolling back rewinds. No script: the lock screen.
+   up and opens) and --c (the phone grows into a desktop-width email). Scrolling back rewinds. The track's length (--track)
+   is set by the script with its other tuning; no script: no track, the lock screen alone.
    The caption and the phone sit centred as one group in the window, on the page's own centre line; the phone's height
    (--ph) follows the window's, 400 to 720px, leaving about 70px above the caption and below the phone */
-.scene { position: relative; height: calc(100svh + 2000px); }
+.scene { position: relative; height: calc(100svh + var(--track)); }
 .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center;
   justify-content: center; gap: 28px; --b: 0; --c: 0; --ph: clamp(400px, 100svh - 220px, 720px); }
 /* the captions cross-fade in one slot, one line tall (two on a phone), sitting on its bottom edge over the phone */
@@ -285,7 +286,7 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
 .get .signup { margin: 20px auto 0; }
 /* a phone: the phone already fills the width, so it only drops its bezel as the email opens; a shorter track */
 @media (max-width: 600px) {
-  .scene { height: calc(100svh + 1400px); }
+  .scene { height: calc(100svh + var(--track-narrow)); }
   .stage { gap: 20px; }
   .dev { width: calc(100vw - 32px); height: calc(100svh - 112px); border-radius: calc(28px - 16px * var(--c));
     margin: calc(6px - 6px * var(--c)) 0; box-shadow: 0 0 0 calc(6px - 6px * var(--c)) var(--color-phone); }
@@ -399,7 +400,7 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
 <div class="top">
 <div class="globe" aria-hidden="true"><canvas></canvas></div>
 <nav class="wrap" id="top">
-<a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="26" height="26">보안 취약점 브리핑</a>
+<a class="brand" href="#top"><img src="assets/favicon.svg?v=8ca1865e" alt="" width="26" height="26">보안 취약점 브리핑</a>
 <div class="links"><a href="#today" aria-current="location">오늘</a><a href="#archive">날짜별 목록</a><a href="#mail">보내는 메일</a><a href="#sources">수집 출처</a></div>
 <p class="lang"><span aria-current="page">KO</span><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a></p>
 <a class="gh" href="https://github.com/ai-turn/security-news" aria-label="GitHub 저장소"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
@@ -419,7 +420,7 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
 </form>
 </div>
 <aside class="brief" aria-labelledby="brief-h">
-<div class="hd"><img src="assets/favicon.svg" alt="" width="18" height="18"><h2 id="brief-h">12월 12일 브리핑</h2><span>35건 중 실제 악용 1</span></div>
+<div class="hd"><img src="assets/favicon.svg?v=8ca1865e" alt="" width="18" height="18"><h2 id="brief-h">12월 12일 브리핑</h2><span>35건 중 실제 악용 1</span></div>
 <ol>
 <li><span class="sc crit">9.1</span><div><b>Vite <span class="kev">실제 악용 확인</span></b><small>CVE-2026-140097</small></div></li>
 <li><span class="sc crit">9.9</span><div><b>kubeflow/hub</b><small>CVE-2026-63631</small></div></li>
@@ -491,10 +492,10 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
 <p class="time" aria-hidden="true">8:30</p>
 <p class="date">12월 12일 토요일</p>
 <div class="stack" role="group" aria-label="보낸 메일">
-<button type="button" class="noti" aria-pressed="true"><span class="h"><b lang="ko"><img src="assets/favicon.svg" alt="" width="14" height="14">보안 취약점 브리핑</b><span>지금</span></span><span lang="ko"><b class="s">12월 12일 · Critical 9건, 실제 악용 1건</b><span class="p">Vite, kubeflow/hub 등 실제 공격에 쓰이는 1건을 포함해 Critical 9건을 정리했습니다.</span></span></button>
-<button type="button" class="noti old" aria-pressed="false"><span class="h"><b lang="ko"><img src="assets/favicon.svg" alt="" width="14" height="14">보안 취약점 브리핑</b><span>12월 11일</span></span><span lang="ko"><b class="s">12월 11일 · Critical 4건, 실제 악용 4건</b><span class="p">Fortinet FortiAnalyzer and FortiManager 등 Critical 4건, 실제 공격에 쓰이는 4건을 정리했습니다.</span></span></button>
-<button type="button" class="noti old" aria-pressed="false"><span class="h"><b lang="ko"><img src="assets/favicon.svg" alt="" width="14" height="14">보안 취약점 브리핑</b><span>12월 10일</span></span><span lang="ko"><b class="s">12월 10일 · Critical 11건, 실제 악용 6건</b><span class="p">Microsoft .NET Framework, Linux Kernel 등 Critical 11건, 실제 공격에 쓰이는 6건을 정리했습니다.</span></span></button>
-<button type="button" class="noti old" aria-pressed="false"><span class="h"><b lang="ko"><img src="assets/favicon.svg" alt="" width="14" height="14">보안 취약점 브리핑</b><span>12월 9일</span></span><span lang="ko"><b class="s">12월 9일 · Critical 4건</b><span class="p">gogs.io/gogs, Siemens Mendix OIDC Provider 등 Critical 4건을 정리했습니다.</span></span></button>
+<button type="button" class="noti" aria-pressed="true"><span class="h"><b lang="ko"><img src="assets/favicon.svg?v=8ca1865e" alt="" width="14" height="14">보안 취약점 브리핑</b><span>지금</span></span><span lang="ko"><b class="s">12월 12일 · Critical 9건, 실제 악용 1건</b><span class="p">Vite, kubeflow/hub 등 실제 공격에 쓰이는 1건을 포함해 Critical 9건을 정리했습니다.</span></span></button>
+<button type="button" class="noti old" aria-pressed="false"><span class="h"><b lang="ko"><img src="assets/favicon.svg?v=8ca1865e" alt="" width="14" height="14">보안 취약점 브리핑</b><span>12월 11일</span></span><span lang="ko"><b class="s">12월 11일 · Critical 4건, 실제 악용 4건</b><span class="p">Fortinet FortiAnalyzer and FortiManager 등 Critical 4건, 실제 공격에 쓰이는 4건을 정리했습니다.</span></span></button>
+<button type="button" class="noti old" aria-pressed="false"><span class="h"><b lang="ko"><img src="assets/favicon.svg?v=8ca1865e" alt="" width="14" height="14">보안 취약점 브리핑</b><span>12월 10일</span></span><span lang="ko"><b class="s">12월 10일 · Critical 11건, 실제 악용 6건</b><span class="p">Microsoft .NET Framework, Linux Kernel 등 Critical 11건, 실제 공격에 쓰이는 6건을 정리했습니다.</span></span></button>
+<button type="button" class="noti old" aria-pressed="false"><span class="h"><b lang="ko"><img src="assets/favicon.svg?v=8ca1865e" alt="" width="14" height="14">보안 취약점 브리핑</b><span>12월 9일</span></span><span lang="ko"><b class="s">12월 9일 · Critical 4건</b><span class="p">gogs.io/gogs, Siemens Mendix OIDC Provider 등 Critical 4건을 정리했습니다.</span></span></button>
 <i class="more"></i>
 </div>
 </div>
@@ -575,19 +576,29 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
 </main>
 <footer>
 <div class="wrap">
-<p class="fb"><b><img src="assets/favicon.svg" alt="" width="22" height="22">보안 취약점 브리핑</b><span lang="en">VULNERABILITY BRIEFING · DAILY 08:30 KST</span></p>
+<p class="fb"><b><img src="assets/favicon.svg?v=8ca1865e" alt="" width="22" height="22">보안 취약점 브리핑</b><span lang="en">VULNERABILITY BRIEFING · DAILY 08:30 KST</span></p>
 <p>매일, 공개되는 보안 취약점을 확인합니다. 요약은 자동으로 작성하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치할 때는 원문 권고를 꼭 확인해 주세요.</p>
-<p>마지막 갱신은 2026-12-12 08:32(한국 시간)입니다. 날짜별 목록은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-12 22:49(한국 시간)입니다. 날짜별 목록은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </div>
 </footer>
 <script>
 // The example email (#mail): the page's scroll drives the scene. How far the track has scrolled (p) sets the custom
 // properties site.html's CSS reads: --t per notification, --b (the email opens), --c (the phone grows, or on a phone
 // only drops its bezel). Full size, an outline marks the numbers strip, then the first row, inside the email (a frame
-// with no scripts, same origin, so the page can measure it). One frame per scroll, none while the scene is off screen.
-// A notification opens its day's email and scrolls to the opened step. Reduced motion: CSS shows the list over the open
-// email and this only swaps emails
+// with no scripts, same origin, so the page can measure it). The scene shows its own progress (q), which follows p a
+// frame at a time and at a capped speed, so a fast flick still plays every stage; the frames stop once q reaches p, and
+// none run while the scene is off screen. A notification opens its day's email and scrolls to the opened step.
+// Reduced motion: CSS shows the list over the open email and this only swaps emails
 (() => {
+  // Tuning, all here. TRACK: the scroll past one window, in px (TRACK_NARROW at 600px wide or less). The stages as
+  // fractions of the track: [notifications all in, opens from, opened at, grows from, grown at, last caption from]
+  // (on a phone the grow is the bezel's fade). The gaps are holds, so a normal scroll lands on each: the notifications
+  // shown, the email open, grown with the numbers strip outlined, then the first row outlined to the end.
+  // The shown progress closes most of its gap to the scroll's in TAU ms (a lerp, 1 - e^(-dt/TAU) of it per frame) and
+  // moves at most RATE of the track per second: a flick plays the whole scene in about 1 / RATE s instead of jumping
+  const TRACK = 2600, TRACK_NARROW = 1800;
+  const WIDE = [.20, .30, .38, .48, .64, .82], NARROW = [.20, .30, .38, .48, .54, .76];
+  const TAU = 100, RATE = .7;
   const box = document.getElementById("mail");
   if (!box) return;
   const mails = JSON.parse(box.querySelector("#mail-data").textContent);
@@ -596,13 +607,14 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
   const notis = [...box.querySelectorAll(".noti")], drops = [...box.querySelector(".stack").children];
   const still = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 600px)");
   const ink = getComputedStyle(document.documentElement).getPropertyValue("--color-accent").trim();
-  // [opens from, opened at, grows from, grown at, last caption from]; on a phone the grow is the bezel's fade
-  const WIDE = [.26, .36, .40, .62, .82], NARROW = [.24, .34, .38, .44, .72];
+  scene.style.setProperty("--track", TRACK + "px");
+  scene.style.setProperty("--track-narrow", TRACK_NARROW + "px");
   const LEAD = .4;  // p starts when the track's top is 40% down the window, so the stage arrives as they drop in
   const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
   const seg = (p, a, b) => ease(clamp((p - a) / (b - a)));
   const span = r => r.height - innerHeight + innerHeight * LEAD;
-  let on = false, raf = 0, mark = null, want = "", last = 0;
+  const goal = () => { const r = scene.getBoundingClientRect(); return clamp((innerHeight * LEAD - r.top) / span(r)); };
+  let on = false, raf = 0, mark = null, want = "", q = 0, then = 0;
   // newsletter.py's numbers strip (three 33% cells) or first row (its 48px score cell)
   const target = kind => view.contentDocument?.querySelector(kind === "nums" ? 'td[width="33%"]' : 'td[width="48"]')
     ?.closest(kind === "nums" ? "table" : "tr");
@@ -615,26 +627,31 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
     const win = view.contentWindow;
     win.scrollTo({ top: Math.max(0, mark.getBoundingClientRect().top + win.scrollY - 48), behavior: "smooth" });
   };
-  const draw = () => {
+  const draw = now => {
     raf = 0;
     if (still.matches) return;
-    const r = scene.getBoundingClientRect(), p = clamp((innerHeight * LEAD - r.top) / span(r));
-    const [o1, o2, g1, g2, cut] = narrow.matches ? NARROW : WIDE, b = seg(p, o1, o2), c = seg(p, g1, g2);
-    drops.forEach((n, i) => n.style.setProperty("--t", seg(p, .02 + i * .03, .12 + i * .03)));
+    const p = goal(), dt = Math.min(now - (then || now - 16), 50), back = p < q;  // a dropped frame counts 50 ms at most
+    then = now;
+    q += Math.max(-RATE * dt / 1000, Math.min(RATE * dt / 1000, (p - q) * (1 - Math.exp(-dt / TAU))));
+    if (Math.abs(p - q) < .001) q = p;
+    const [all, o1, o2, g1, g2, cut] = narrow.matches ? NARROW : WIDE, b = seg(q, o1, o2), c = seg(q, g1, g2);
+    const st = (all - .02) / (drops.length + 3);  // each drops in over 4 steps, one step after the one above it
+    drops.forEach((n, i) => n.style.setProperty("--t", seg(q, .02 + i * st, .02 + (i + 4) * st)));
     stage.style.setProperty("--b", b);
     stage.style.setProperty("--c", c);
     wall.style.visibility = b > .98 ? "hidden" : "";  // nothing focusable hides behind the email, or below it
     open.style.visibility = b < .02 ? "hidden" : "";
     view.style.pointerEvents = c > .98 ? "" : "none";  // the page scrolls on until the email is full size
-    const k = p < .2 ? 0 : p < .4 ? 1 : p < cut ? 2 : 3;
-    caps.forEach((s, i) => s.classList.toggle("on", i === k && p > .01));
+    const k = q < o1 ? 0 : q < g1 ? 1 : q < cut ? 2 : 3;
+    caps.forEach((s, i) => s.classList.toggle("on", i === k && q > .01));
     const w = c > .98 ? (k < 3 ? "nums" : "item") : "";
     if (w !== want) {
       want = w;
       point(w);
-      if (!w && p < last) view.contentWindow?.scrollTo(0, 0);  // rewound: the email starts at its top again
+      if (!w && back) view.contentWindow?.scrollTo(0, 0);  // rewound: the email starts at its top again
     }
-    last = p;
+    if (q !== p) schedule();
+    else then = 0;
   };
   const schedule = () => { if (on && !raf) raf = requestAnimationFrame(draw); };
   const pick = i => {
@@ -645,11 +662,12 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
   notis.forEach((n, i) => n.addEventListener("click", () => {
     pick(i);
     if (still.matches) return;
-    const r = scene.getBoundingClientRect(), goal = (narrow.matches ? NARROW : WIDE)[1] + .01;
-    scrollBy(0, r.top - innerHeight * LEAD + goal * span(r));  // html's scroll-behavior makes it smooth
+    const r = scene.getBoundingClientRect(), [, , o2, g1] = narrow.matches ? NARROW : WIDE;
+    scrollBy(0, r.top - innerHeight * LEAD + (o2 + g1) / 2 * span(r));  // to the open hold; smooth by html's scroll-behavior
   }));
   view.addEventListener("load", () => { mark = null; want = ""; schedule(); });
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; schedule(); }).observe(scene);
+  // coming on screen, the scene starts where the scroll is: no replay of what was scrolled past off screen
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) q = goal(); then = 0; schedule(); }).observe(scene);
   addEventListener("scroll", schedule, { passive: true });
   addEventListener("resize", schedule, { passive: true });
   pick(0);
