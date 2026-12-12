@@ -10,7 +10,7 @@
 **[Get it by email](https://ai-turn.github.io/security-news/en/#subscribe)** · [Site](https://ai-turn.github.io/security-news/en/) · [Daily lists](#daily-lists) · [한국어](README.md)
 
 <!-- badges:start -->
-[![Today 35](https://img.shields.io/badge/Today-35-60646c)](news/2026-12-12.en.md) [![Exploited 1](https://img.shields.io/badge/Exploited-1-ce2c31)](news/2026-12-12.en.md) [![Total 145](https://img.shields.io/badge/Total-145-60646c)](news/) [![Updated 12-12 22:49 KST](https://img.shields.io/badge/Updated-12--12%2022%3A49%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
+[![Today 35](https://img.shields.io/badge/Today-35-60646c)](news/2026-12-12.en.md) [![Exploited 1](https://img.shields.io/badge/Exploited-1-ce2c31)](news/2026-12-12.en.md) [![Total 145](https://img.shields.io/badge/Total-145-60646c)](news/) [![Updated 12-12 23:10 KST](https://img.shields.io/badge/Updated-12--12%2023%3A10%20KST-60646c)](https://github.com/ai-turn/security-news/commits/main)
 <!-- badges:end -->
 
 </div>

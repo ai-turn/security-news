@@ -217,13 +217,12 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
 #today .warn { margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--color-bg-subtle); color: var(--color-text);
   font-size: 0.9375rem; font-weight: 650; }
 .why p { margin: 0; color: var(--color-text); font-size: 0.875rem; line-height: 1.65; text-wrap: pretty; }
-/* below High: folded under the list, closed by default; a quiet row in the list's own rhythm, its action in the accent */
-.fold > summary { padding: 14px 0; font-size: 0.8125rem; font-weight: 500; color: var(--color-text-secondary);
-  border-bottom: 1px solid var(--color-border-subtle); }
-.fold > summary span { margin-left: auto; color: var(--color-accent); font-weight: 600; }
+/* past the first ten: folded under the list, closed by default; a quiet row in the list's own rhythm, in the accent */
+.fold > summary { justify-content: flex-start; gap: 6px; padding: 14px 0; font-size: 0.8125rem; font-weight: 600;
+  color: var(--color-accent); border-bottom: 1px solid var(--color-border-subtle); }
 .fold > summary::after { content: "↓"; color: var(--color-accent); font-size: 0.8125rem; line-height: inherit; }
 .fold[open] > summary::after { content: "↑"; }
-.fold > summary:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .fold .items { border-top: 0; }
 .why p.fx { margin-top: 4px; color: var(--color-text-secondary); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 
@@ -275,7 +274,7 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
 .more { display: block; height: 10px; margin: -2px 10px 0; border-radius: 0 0 12px 12px; opacity: var(--t, 1);
   background: color-mix(in srgb, var(--color-bg) 50%, transparent); }
 .open { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--color-bg);
-  transform: translateY(calc(100% - 100% * var(--b))); }
+  transform: translateY(calc(100% - 100% * var(--b))); will-change: transform; }
 .open .bar { flex: none; display: flex; align-items: center; height: calc(40px - 40px * var(--c)); margin: 0; padding: 0 14px;
   overflow: hidden; border-bottom: calc(1px - 1px * var(--c)) solid var(--color-border-subtle); background: var(--color-bg-subtle);
   font-size: 0.8125rem; opacity: calc(1 - var(--c)); }
@@ -447,6 +446,9 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
 <li class="it"><span class="sc crit" title="Critical">9.2</span><div class="what"><b>GeoServer</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129245">CVE-2026-129245</a> and 4 more</small></div><div class="why"><p>The GeoServer team fixed five flaws in GeoServer. They include a flaw that allows code injection.</p><p class="fx">Fixed in: 2.27.7, 2.28.6, 3.0.2</p></div></li>
 <li class="it"><span class="sc crit" title="Critical">9.0</span><div class="what"><b>@circleci/mcp-server-circleci</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95858">CVE-2026-95858</a></small></div><div class="why"><p>When request authentication is disabled, someone with network access can forge headers and run code in the organization&#x27;s CI environment.</p><p class="fx">Fixed in: 0.19.2</p></div></li>
 <li class="it"><span class="sc high" title="High">8.8</span><div class="what"><b>convex-helpers</b><small><a href="https://github.com/advisories/GHSA-g5c8-w9fp-h5vm">GHSA-g5c8-w9fp-h5vm</a></small></div><div class="why"><p>A crafted pagination cursor can make a query return data outside its declared range.</p><p class="fx">Fixed in: 0.1.127</p></div></li>
+</ol>
+<details class="fold"><summary>Show 25 more</summary>
+<ol class="items">
 <li class="it"><span class="sc high" title="High">8.8</span><div class="what"><b>@circleci/mcp-server-circleci</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95857">CVE-2026-95857</a></small></div><div class="why"><p>Crafted file paths in tool inputs can read or write files wherever the server has access.</p><p class="fx">Fixed in: 0.19.1</p></div></li>
 <li class="it"><span class="sc high" title="High">8.8</span><div class="what"><b>l3montree-dev/devguard</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-63480">CVE-2026-63480</a></small></div><div class="why"><p>A signed-in project member can craft a supply-chain verification filename to write a file wherever the server has permission.</p><p class="fx">Fixed in: 1.8.0</p></div></li>
 <li class="it"><span class="sc high" title="High">8.2</span><div class="what"><b>go-openapi/swag/yamlutils</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85280">CVE-2026-85280</a></small></div><div class="why"><p>A YAML document with repeated references can consume excessive resources and crash the server.</p><p class="fx">Fixed in: 0.27.1</p></div></li>
@@ -471,9 +473,6 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
 <li class="it"><span class="sc high" title="High">7.5</span><div class="what"><b>Microsoft.NETCore.App.Runtime.linux-arm</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133290">CVE-2026-133290</a></small></div><div class="why"><p>On Linux, Negotiate authentication can fail to link LDAP security identifiers to the authenticated Kerberos user, allowing a signed-in attacker to gain privileges.</p><p class="fx">Fixed in: 10.0.16, 11.0.1</p></div></li>
 <li class="it"><span class="sc high" title="High">7.4</span><div class="what"><b>middleware-if-unless</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85710">CVE-2026-85710</a></small></div><div class="why"><p>When different route lists are mistaken for the same list, authentication is skipped on routes that should be protected.</p><p class="fx">Fixed in: 1.6.1</p></div></li>
 <li class="it"><span class="sc high" title="High">7.4</span><div class="what"><b>Microsoft.NETCore.App.Runtime.linux-arm</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133284">CVE-2026-133284</a></small></div><div class="why"><p>On Linux, improper certificate status response checks can allow TLS certificate authentication to be bypassed.</p><p class="fx">Fixed in: 10.0.16, 11.0.1</p></div></li>
-</ol>
-<details class="fold"><summary>1 more rated Medium or lower <span>Show</span></summary>
-<ol class="items">
 <li class="it"><span class="sc med" title="Medium">4.3</span><div class="what"><b>GROWI</b><small><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144686">CVE-2026-144686</a></small></div><div class="why"><p>An authorization check is missing, but details are not public.</p></div></li>
 </ol>
 </details>
@@ -574,7 +573,7 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
 <div class="wrap">
 <p class="fb"><b><img src="../assets/favicon.svg?v=8ca1865e" alt="" width="22" height="22">Vulnerability Briefing</b><span lang="ko">보안 취약점 브리핑 · DAILY 08:30 KST</span></p>
 <p>Check newly disclosed security vulnerabilities, every day. Summaries are written automatically, so details may be wrong or missing. Always check the original advisory before you act.</p>
-<p>Last updated 2026-12-12 22:49 (Korea time). The daily lists are in the <a href="https://github.com/ai-turn/security-news">GitHub repository</a>.</p>
+<p>Last updated 2026-12-12 23:10 (Korea time). The daily lists are in the <a href="https://github.com/ai-turn/security-news">GitHub repository</a>.</p>
 </div>
 </footer>
 <script>
@@ -590,11 +589,13 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
   // fractions of the track: [notifications all in, opens from, opened at, grows from, grown at, last caption from]
   // (on a phone the grow is the bezel's fade). The gaps are holds, so a normal scroll lands on each: the notifications
   // shown, the email open, grown with the numbers strip outlined, then the first row outlined to the end.
-  // The shown progress closes most of its gap to the scroll's in TAU ms (a lerp, 1 - e^(-dt/TAU) of it per frame) and
-  // moves at most RATE of the track per second: a flick plays the whole scene in about 1 / RATE s instead of jumping
+  // The shown progress follows the scroll's through two lerps in a row, TAU / 2 ms each (1 - e^(-dt/(TAU/2)) of the gap
+  // per frame), so it gathers speed and slows down softly instead of jumping to its speed; it moves at most RATE of the
+  // track per second, so a flick plays the whole scene in about 1 / RATE s. Each stage runs on smootherstep, still at
+  // both ends. GLIDE: how long the outline takes to move from the numbers strip to the first row, in ms
   const TRACK = 2600, TRACK_NARROW = 1800;
-  const WIDE = [.20, .30, .38, .48, .64, .82], NARROW = [.20, .30, .38, .48, .54, .76];
-  const TAU = 100, RATE = .7;
+  const WIDE = [.20, .30, .42, .52, .68, .84], NARROW = [.20, .30, .42, .52, .60, .80];
+  const TAU = 220, RATE = .45, GLIDE = 450;
   const box = document.getElementById("mail");
   if (!box) return;
   const mails = JSON.parse(box.querySelector("#mail-data").textContent);
@@ -606,30 +607,45 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
   scene.style.setProperty("--track", TRACK + "px");
   scene.style.setProperty("--track-narrow", TRACK_NARROW + "px");
   const LEAD = .4;  // p starts when the track's top is 40% down the window, so the stage arrives as they drop in
-  const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+  const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * t * (t * (6 * t - 15) + 10);  // smootherstep
   const seg = (p, a, b) => ease(clamp((p - a) / (b - a)));
   const span = r => r.height - innerHeight + innerHeight * LEAD;
   const goal = () => { const r = scene.getBoundingClientRect(); return clamp((innerHeight * LEAD - r.top) / span(r)); };
-  let on = false, raf = 0, mark = null, want = "", q = 0, then = 0;
+  let on = false, raf = 0, ring = null, aim = "", last = null, glide = null, want = "", m = 0, q = 0, then = 0;
   // newsletter.py's numbers strip (three 33% cells) or first row (its 48px score cell)
   const target = kind => view.contentDocument?.querySelector(kind === "nums" ? 'td[width="33%"]' : 'td[width="48"]')
     ?.closest(kind === "nums" ? "table" : "tr");
-  const point = kind => {
-    if (mark) mark.style.outline = "";
-    mark = kind && target(kind);
-    if (!mark) return;
-    mark.style.outline = "2px solid " + ink;
-    mark.style.outlineOffset = "4px";
-    const win = view.contentWindow;
-    win.scrollTo({ top: Math.max(0, mark.getBoundingClientRect().top + win.scrollY - 48), behavior: "smooth" });
+  // where the outline goes, in the email's page: [left, top, width, height] 4px clear of the part it marks, then the
+  // email's scroll that puts that part 48px under the frame's top
+  const spot = kind => {
+    const el = target(kind), win = view.contentWindow;
+    if (!el) return null;
+    const r = el.getBoundingClientRect(), y = r.top + win.scrollY;
+    return [r.left + win.scrollX - 6, y - 6, r.width + 12, r.height + 12, Math.max(0, y - 48)];
+  };
+  // the outline: one box laid over the email's page, so it can glide from one part to the other
+  const paint = (box, fade) => {
+    const doc = view.contentDocument;
+    if (ring?.ownerDocument !== doc) {
+      ring = doc.createElement("div");
+      ring.style.cssText = "position: absolute; left: 0; top: 0; box-sizing: border-box; border-radius: 6px; "
+        + "pointer-events: none; border: 2px solid " + ink;
+      doc.documentElement.append(ring);
+    }
+    ring.style.transform = "translate(" + box[0] + "px, " + box[1] + "px)";
+    ring.style.width = box[2] + "px";
+    ring.style.height = box[3] + "px";
+    ring.style.opacity = fade;
   };
   const draw = now => {
     raf = 0;
     if (still.matches) return;
     const p = goal(), dt = Math.min(now - (then || now - 16), 50), back = p < q;  // a dropped frame counts 50 ms at most
     then = now;
-    q += Math.max(-RATE * dt / 1000, Math.min(RATE * dt / 1000, (p - q) * (1 - Math.exp(-dt / TAU))));
-    if (Math.abs(p - q) < .001) q = p;
+    const f = 1 - Math.exp(-dt / (TAU / 2)), most = RATE * dt / 1000;
+    m += (p - m) * f;
+    q += Math.max(-most, Math.min(most, (m - q) * f));
+    if (Math.abs(p - q) < .0002 && Math.abs(p - m) < .0002) q = m = p;  // under a pixel: settled
     const [all, o1, o2, g1, g2, cut] = narrow.matches ? NARROW : WIDE, b = seg(q, o1, o2), c = seg(q, g1, g2);
     const st = (all - .02) / (drops.length + 3);  // each drops in over 4 steps, one step after the one above it
     drops.forEach((n, i) => n.style.setProperty("--t", seg(q, .02 + i * st, .02 + (i + 4) * st)));
@@ -638,15 +654,32 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
     wall.style.visibility = b > .98 ? "hidden" : "";  // nothing focusable hides behind the email, or below it
     open.style.visibility = b < .02 ? "hidden" : "";
     view.style.pointerEvents = c > .98 ? "" : "none";  // the page scrolls on until the email is full size
+    // the captions cross-fade in CSS (.25s) as the shown progress crosses into each stage, so none rests half faded
     const k = q < o1 ? 0 : q < g1 ? 1 : q < cut ? 2 : 3;
     caps.forEach((s, i) => s.classList.toggle("on", i === k && q > .01));
-    const w = c > .98 ? (k < 3 ? "nums" : "item") : "";
-    if (w !== want) {
-      want = w;
-      point(w);
-      if (!w && back) view.contentWindow?.scrollTo(0, 0);  // rewound: the email starts at its top again
+    // the outline fades in over the grow's last tenth, on the numbers strip. Full size, moving to the first row (or back)
+    // it glides over GLIDE ms, the email scrolling along on the same curve, so it never runs ahead of the part it marks
+    const kind = k < 3 ? "nums" : "item", to = c > .9 && spot(kind), win = view.contentWindow;
+    if (to) {
+      if (c === 1 && aim && aim !== kind && last) glide = { from: [...last.slice(0, 4), win.scrollY], at: now };
+      aim = kind;
+      const s = glide ? ease(Math.min(1, (now - glide.at) / GLIDE)) : 1;
+      last = glide ? to.map((v, i) => glide.from[i] + (v - glide.from[i]) * s) : to;
+      paint(last, (c - .9) / .1);
+      if (glide) win.scrollTo(0, last[4]);
+      if (s === 1) glide = null;
+    } else {
+      if (ring) ring.style.opacity = 0;
+      aim = "";
+      glide = null;
     }
-    if (q !== p) schedule();
+    const w = c > .98 ? kind : "";
+    if (w !== want) {
+      if (w && !want) win.scrollTo({ top: to[4], behavior: "smooth" });  // grown: the numbers strip near the top
+      else if (!w && back) win?.scrollTo({ top: 0, behavior: "smooth" });  // rewound: the email back to its top
+      want = w;
+    }
+    if (q !== p || glide) schedule();
     else then = 0;
   };
   const schedule = () => { if (on && !raf) raf = requestAnimationFrame(draw); };
@@ -661,9 +694,9 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
     const r = scene.getBoundingClientRect(), [, , o2, g1] = narrow.matches ? NARROW : WIDE;
     scrollBy(0, r.top - innerHeight * LEAD + (o2 + g1) / 2 * span(r));  // to the open hold; smooth by html's scroll-behavior
   }));
-  view.addEventListener("load", () => { mark = null; want = ""; schedule(); });
+  view.addEventListener("load", () => { want = aim = ""; glide = null; schedule(); });
   // coming on screen, the scene starts where the scroll is: no replay of what was scrolled past off screen
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) q = goal(); then = 0; schedule(); }).observe(scene);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) q = m = goal(); then = 0; schedule(); }).observe(scene);
   addEventListener("scroll", schedule, { passive: true });
   addEventListener("resize", schedule, { passive: true });
   pick(0);
