@@ -226,15 +226,22 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
 .fold .items { border-top: 0; }
 .why p.fx { margin-top: 4px; color: var(--color-text-secondary); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 
-/* the example email: a scene driven by the page's own scroll, never hijacked. A tall track (.scene) holds a sticky
-   stage; the script turns how far the track has scrolled into --t per notification (it drops in), --b (the email slides
-   up and opens) and --c (the phone grows into a desktop-width email). Scrolling back rewinds. The track's length (--track)
-   is set by the script with its other tuning; no script: no track, the lock screen alone.
+/* the example email: a scene driven by the page's own scroll, never hijacked. The stage sticks to the window's top
+   while the page scrolls through the track (.scene's ::after) under it; the script turns how far the track has scrolled
+   into --t per notification (it drops in), --b (the email slides up and opens) and --c (the phone grows into a
+   desktop-width email). Scrolling back rewinds. The track's length (--track) is set by the script with its other tuning;
+   no script: no track, the lock screen alone.
+   Nothing scrolls inside the email: its frame is as tall as the whole email (--fh, measured by the script), so the stage
+   is that tall too and only its top shows while it sticks; past the track it scrolls on with the page, the rest of the
+   email in the page's flow. The stage's height never changes with --c (the phone's margin takes up the difference), so
+   nothing below it moves as the scene plays.
    The caption and the phone sit centred as one group in the window, on the page's own centre line; the phone's height
    (--ph) follows the window's, 400 to 720px, leaving about 70px above the caption and below the phone */
-.scene { position: relative; height: calc(100svh + var(--track)); }
-.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 28px; --b: 0; --c: 0; --ph: clamp(400px, 100svh - 220px, 720px); }
+.scene { position: relative; }
+.scene::after { content: ""; display: block; height: var(--track); }
+.stage { position: sticky; top: 0; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center;
+  padding-top: max(0px, (100svh - var(--ph)) / 2 - 37px); gap: 28px; --b: 0; --c: 0;
+  --ph: clamp(400px, 100svh - 220px, 720px); --fh: var(--ph); }
 /* the captions cross-fade in one slot, one line tall (two on a phone), sitting on its bottom edge over the phone */
 .cap { position: relative; flex: none; width: 100%; height: 1.4em; margin: 0; font-size: 1.125rem; line-height: 1.4; }
 .cap span { position: absolute; left: 16px; right: 16px; bottom: 0; text-align: center; font-weight: 650;
@@ -243,10 +250,11 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
 /* the step number before each caption, as the section labels: mono, in the accent */
 .cap b { margin-right: 10px; color: var(--color-accent); font: 700 0.8125rem/1 var(--font-mono); vertical-align: 2px; }
 /* the phone: a 1:2 screen and a 10px bezel (a shadow, so a margin holds its place); grown, the email alone at most
-   660px wide, as tall as the stage allows */
-.dev { position: relative; flex: none; overflow: hidden; background: var(--color-phone); margin: calc(10px - 10px * var(--c)) 0;
+   660px wide and as tall as the whole email (less what has moved up past the frame's top at the last step) */
+.dev { position: relative; flex: none; overflow: hidden; background: var(--color-phone);
+  margin: calc(10px - 10px * var(--c)) 0 calc(10px + 10px * var(--c) + (var(--fh) - var(--ph)) * (1 - var(--c)));
   width: calc(var(--ph) / 2 + (min(660px, 100vw - 32px) - var(--ph) / 2) * var(--c));
-  height: calc(var(--ph) + (100svh - 112px - var(--ph)) * var(--c));
+  height: calc(var(--ph) + (var(--fh) - var(--ph)) * var(--c));
   border-radius: calc(40px - 28px * var(--c));
   box-shadow: 0 0 0 calc(10px - 10px * var(--c)) var(--color-phone),
     0 calc(24px - 16px * var(--c)) 56px color-mix(in srgb, var(--color-phone) 22%, transparent); }
@@ -278,24 +286,27 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
 .open .bar { flex: none; display: flex; align-items: center; height: calc(40px - 40px * var(--c)); margin: 0; padding: 0 14px;
   overflow: hidden; border-bottom: calc(1px - 1px * var(--c)) solid var(--color-border-subtle); background: var(--color-bg-subtle);
   font-size: 0.8125rem; opacity: calc(1 - var(--c)); }
-/* the email reflows to the frame (its own phone layout below 600px) and scrolls inside it once full size */
-.open iframe { display: block; flex: 1; width: 100%; border: 0; }
+/* the email reflows to the frame (its own phone layout below 600px); the script sets its height to the whole email's
+   and moves it up (a transform) to bring a part near the frame's top: it never scrolls inside */
+.open iframe { display: block; flex: none; width: 100%; border: 0; }
 .get { padding-top: 64px; text-align: center; }
 .get h3 { margin: 0; color: var(--color-text); font-size: 1.75rem; font-weight: 750; letter-spacing: -.03em; line-height: 1.3; }
 .get .signup { margin: 20px auto 0; }
 /* a phone: the phone already fills the width, so it only drops its bezel as the email opens; a shorter track */
 @media (max-width: 600px) {
-  .scene { height: calc(100svh + var(--track-narrow)); }
-  .stage { gap: 20px; }
-  .dev { width: calc(100vw - 32px); height: calc(100svh - 112px); border-radius: calc(28px - 16px * var(--c));
-    margin: calc(6px - 6px * var(--c)) 0; box-shadow: 0 0 0 calc(6px - 6px * var(--c)) var(--color-phone); }
+  .scene::after { height: var(--track-narrow); }
+  .stage { gap: 20px; padding-top: 18px; --ph: calc(100svh - 112px); }
+  .dev { width: calc(100vw - 32px); border-radius: calc(28px - 16px * var(--c));
+    margin: calc(6px - 6px * var(--c)) 0 calc(6px + 6px * var(--c) + (var(--fh) - var(--ph)) * (1 - var(--c)));
+    box-shadow: 0 0 0 calc(6px - 6px * var(--c)) var(--color-phone); }
   .cap { height: 2.8em; font-size: 1rem; }
   .get h3 { font-size: 1.375rem; }
 }
-/* reduced motion: no scene; the notifications are a plain list of buttons over the latest email, open at full size */
+/* reduced motion: no scene; the notifications are a plain list of buttons over the latest email, open at full size
+   and full height in the page's flow */
 @media (prefers-reduced-motion: reduce) {
-  .scene { height: auto; }
-  .stage { position: static; height: auto; overflow: visible; }
+  .scene::after { display: none; }
+  .stage { position: static; min-height: 0; padding-top: 0; overflow: visible; }
   .cap, .wall .time, .wall .date, .more, .open .bar { display: none; }
   .dev, .wall, .stack, .open { position: static; width: auto; height: auto; max-width: 660px; margin: 0 auto;
     padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; opacity: 1; transform: none; }
@@ -304,7 +315,7 @@ button:disabled { background: var(--color-bg-muted); color: var(--color-text-sec
   .noti:focus-visible { outline-color: var(--color-focus-ring); }
   .noti[aria-pressed=true] { box-shadow: 0 0 0 1px var(--color-accent); border-color: var(--color-accent); }
   .open { margin-top: 12px; }
-  .open iframe { flex: none; height: clamp(480px, 80vh, 760px); border: 1px solid var(--color-border-subtle); border-radius: 12px; }
+  .open iframe { border: 1px solid var(--color-border-subtle); border-radius: 12px; }
 }
 main section { scroll-margin-top: 16px; }
 main > section + section { margin-top: 120px; }
@@ -577,17 +588,19 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
 <div class="wrap">
 <p class="fb"><b><img src="assets/favicon.svg?v=8ca1865e" alt="" width="22" height="22">보안 취약점 브리핑</b><span lang="en">VULNERABILITY BRIEFING · DAILY 08:30 KST</span></p>
 <p>매일, 공개되는 보안 취약점을 확인합니다. 요약은 자동으로 작성하므로 틀리거나 빠진 내용이 있을 수 있습니다. 조치할 때는 원문 권고를 꼭 확인해 주세요.</p>
-<p>마지막 갱신은 2026-12-12 23:10(한국 시간)입니다. 날짜별 목록은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
+<p>마지막 갱신은 2026-12-13 00:20(한국 시간)입니다. 날짜별 목록은 <a href="https://github.com/ai-turn/security-news">GitHub 저장소</a>에 있습니다.</p>
 </div>
 </footer>
 <script>
 // The example email (#mail): the page's scroll drives the scene. How far the track has scrolled (p) sets the custom
 // properties site.html's CSS reads: --t per notification, --b (the email opens), --c (the phone grows, or on a phone
 // only drops its bezel). Full size, an outline marks the numbers strip, then the first row, inside the email (a frame
-// with no scripts, same origin, so the page can measure it). The scene shows its own progress (q), which follows p a
+// with no scripts, same origin, so the page can measure it). The frame is as tall as the whole email, so nothing
+// scrolls inside it: to bring a part near the frame's top the email moves up, and after the last step the stage scrolls
+// on with the page, the rest of the email in its flow. The scene shows its own progress (q), which follows p a
 // frame at a time and at a capped speed, so a fast flick still plays every stage; the frames stop once q reaches p, and
 // none run while the scene is off screen. A notification opens its day's email and scrolls to the opened step.
-// Reduced motion: CSS shows the list over the open email and this only swaps emails
+// Reduced motion: CSS shows the list over the open email and this only swaps emails and sizes the frame
 (() => {
   // Tuning, all here. TRACK: the scroll past one window, in px (TRACK_NARROW at 600px wide or less). The stages as
   // fractions of the track: [notifications all in, opens from, opened at, grows from, grown at, last caption from]
@@ -596,7 +609,7 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
   // The shown progress follows the scroll's through two lerps in a row, TAU / 2 ms each (1 - e^(-dt/(TAU/2)) of the gap
   // per frame), so it gathers speed and slows down softly instead of jumping to its speed; it moves at most RATE of the
   // track per second, so a flick plays the whole scene in about 1 / RATE s. Each stage runs on smootherstep, still at
-  // both ends. GLIDE: how long the outline takes to move from the numbers strip to the first row, in ms
+  // both ends. GLIDE: how long the email and its outline take to move from one part to the next, in ms
   const TRACK = 2600, TRACK_NARROW = 1800;
   const WIDE = [.20, .30, .42, .52, .68, .84], NARROW = [.20, .30, .42, .52, .60, .80];
   const TAU = 220, RATE = .45, GLIDE = 450;
@@ -613,19 +626,32 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
   const LEAD = .4;  // p starts when the track's top is 40% down the window, so the stage arrives as they drop in
   const clamp = x => Math.min(1, Math.max(0, x)), ease = t => t * t * t * (t * (6 * t - 15) + 10);  // smootherstep
   const seg = (p, a, b) => ease(clamp((p - a) / (b - a)));
-  const span = r => r.height - innerHeight + innerHeight * LEAD;
-  const goal = () => { const r = scene.getBoundingClientRect(); return clamp((innerHeight * LEAD - r.top) / span(r)); };
-  let on = false, raf = 0, ring = null, aim = "", last = null, glide = null, want = "", m = 0, q = 0, then = 0;
+  // p runs from there to the track's end, where the stage stops sticking: the scene's top a track above the window's
+  const span = () => (narrow.matches ? TRACK_NARROW : TRACK) + innerHeight * LEAD;
+  const goal = () => clamp((innerHeight * LEAD - scene.getBoundingClientRect().top) / span());
+  let on = false, raf = 0, ring = null, was = "", shown = null, glide = null, m = 0, q = 0, then = 0;
   // newsletter.py's numbers strip (three 33% cells) or first row (its 48px score cell)
   const target = kind => view.contentDocument?.querySelector(kind === "nums" ? 'td[width="33%"]' : 'td[width="48"]')
     ?.closest(kind === "nums" ? "table" : "tr");
-  // where the outline goes, in the email's page: [left, top, width, height] 4px clear of the part it marks, then the
-  // email's scroll that puts that part 48px under the frame's top
+  // where the outline goes, in the email's page: [left, top, width, height] 4px clear of the part it marks, then how far
+  // the email moves up to put that part 48px under the frame's top
   const spot = kind => {
-    const el = target(kind), win = view.contentWindow;
+    const el = target(kind);
     if (!el) return null;
-    const r = el.getBoundingClientRect(), y = r.top + win.scrollY;
-    return [r.left + win.scrollX - 6, y - 6, r.width + 12, r.height + 12, Math.max(0, y - 48)];
+    const r = el.getBoundingClientRect();
+    return [r.left - 6, r.top - 6, r.width + 12, r.height + 12, Math.max(0, r.top - 48)];
+  };
+  // the frame as tall as the whole email, read at the grown width (CSS's own expression, set and reset before anything
+  // paints); --fh, the grown frame's height: the email less what has moved up past its top at the first row
+  const fit = () => {
+    const doc = view.contentDocument;
+    if (!doc?.body) return;
+    doc.documentElement.style.overflow = "hidden";  // nothing to scroll in it, should a part ever stick out
+    view.style.width = "min(660px, 100vw - 32px)";
+    const h = Math.ceil(doc.documentElement.getBoundingClientRect().height), y = spot("item")?.[4] || 0;
+    view.style.width = "";
+    view.style.height = h + view.offsetHeight - view.clientHeight + "px";  // plus its border, under reduced motion
+    stage.style.setProperty("--fh", h - y + "px");
   };
   // the outline: one box laid over the email's page, so it can glide from one part to the other
   const paint = (box, fade) => {
@@ -644,7 +670,7 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
   const draw = now => {
     raf = 0;
     if (still.matches) return;
-    const p = goal(), dt = Math.min(now - (then || now - 16), 50), back = p < q;  // a dropped frame counts 50 ms at most
+    const p = goal(), dt = Math.min(now - (then || now - 16), 50);  // a dropped frame counts 50 ms at most
     then = now;
     const f = 1 - Math.exp(-dt / (TAU / 2)), most = RATE * dt / 1000;
     m += (p - m) * f;
@@ -661,28 +687,18 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
     // the captions cross-fade in CSS (.25s) as the shown progress crosses into each stage, so none rests half faded
     const k = q < o1 ? 0 : q < g1 ? 1 : q < cut ? 2 : 3;
     caps.forEach((s, i) => s.classList.toggle("on", i === k && q > .01));
-    // the outline fades in over the grow's last tenth, on the numbers strip. Full size, moving to the first row (or back)
-    // it glides over GLIDE ms, the email scrolling along on the same curve, so it never runs ahead of the part it marks
-    const kind = k < 3 ? "nums" : "item", to = c > .9 && spot(kind), win = view.contentWindow;
-    if (to) {
-      if (c === 1 && aim && aim !== kind && last) glide = { from: [...last.slice(0, 4), win.scrollY], at: now };
-      aim = kind;
-      const s = glide ? ease(Math.min(1, (now - glide.at) / GLIDE)) : 1;
-      last = glide ? to.map((v, i) => glide.from[i] + (v - glide.from[i]) * s) : to;
-      paint(last, (c - .9) / .1);
-      if (glide) win.scrollTo(0, last[4]);
-      if (s === 1) glide = null;
-    } else {
-      if (ring) ring.style.opacity = 0;
-      aim = "";
-      glide = null;
-    }
-    const w = c > .98 ? kind : "";
-    if (w !== want) {
-      if (w && !want) win.scrollTo({ top: to[4], behavior: "smooth" });  // grown: the numbers strip near the top
-      else if (!w && back) win?.scrollTo({ top: 0, behavior: "smooth" });  // rewound: the email back to its top
-      want = w;
-    }
+    // the outline fades in over the grow's last tenth, on the numbers strip, the email at its top. Full size, the email
+    // moves up to put the numbers strip near the frame's top, then the first row (and back, rewinding): each move glides
+    // over GLIDE ms, the outline on the same curve, so it never runs ahead of the part it marks
+    const kind = k < 3 ? "nums" : "item", to = c > .9 && spot(kind), key = to ? kind + (c > .98) : "";
+    if (key !== was) { glide = was && shown ? { from: shown, at: now } : null; was = key; }
+    const aim = to ? [...to.slice(0, 4), c > .98 ? to[4] : 0] : [...(glide?.from || shown || [0, 0, 0, 0]).slice(0, 4), 0];
+    const s = glide ? ease(Math.min(1, (now - glide.at) / GLIDE)) : 1;
+    shown = glide ? aim.map((v, i) => glide.from[i] + (v - glide.from[i]) * s) : aim;
+    if (s === 1) glide = null;
+    view.style.transform = shown[4] ? "translateY(" + -shown[4] + "px)" : "";
+    if (to) paint(shown, (c - .9) / .1);
+    else if (ring) ring.style.opacity = 0;
     if (q !== p || glide) schedule();
     else then = 0;
   };
@@ -695,14 +711,15 @@ footer a:focus-visible { outline-color: var(--color-on-solid); }
   notis.forEach((n, i) => n.addEventListener("click", () => {
     pick(i);
     if (still.matches) return;
-    const r = scene.getBoundingClientRect(), [, , o2, g1] = narrow.matches ? NARROW : WIDE;
-    scrollBy(0, r.top - innerHeight * LEAD + (o2 + g1) / 2 * span(r));  // to the open hold; smooth by html's scroll-behavior
+    const [, , o2, g1] = narrow.matches ? NARROW : WIDE;  // to the open hold; smooth by html's scroll-behavior
+    scrollBy(0, scene.getBoundingClientRect().top - innerHeight * LEAD + (o2 + g1) / 2 * span());
   }));
-  view.addEventListener("load", () => { want = aim = ""; glide = null; schedule(); });
+  view.addEventListener("load", () => { was = ""; glide = null; fit(); schedule(); });
   // coming on screen, the scene starts where the scroll is: no replay of what was scrolled past off screen
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) q = m = goal(); then = 0; schedule(); }).observe(scene);
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { q = m = goal(); was = ""; } then = 0; schedule(); })
+    .observe(scene);
   addEventListener("scroll", schedule, { passive: true });
-  addEventListener("resize", schedule, { passive: true });
+  addEventListener("resize", () => { fit(); schedule(); }, { passive: true });
   pick(0);
 })();
 </script>
